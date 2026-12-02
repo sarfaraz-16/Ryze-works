@@ -127,15 +127,18 @@ export function IntroSequence() {
     return isExactReady;
   };
 
-  // 2. Preload responsive frames (mobile 720x1280 portrait vs desktop 1280x720)
+  // 2. Preload ALL responsive frames (mobile 720x1280 portrait vs desktop 1280x720) before launch
   useEffect(() => {
     if (isMobileView === null) return;
 
     let cancelled = false;
     const frameDir = isMobileView ? '/intro-frames-mobile' : '/intro-frames';
     const frameQuery = isMobileView ? '?v=2' : '';
-    const TIER_1_COUNT = 50;
-    let tier1LoadedCount = 0;
+    const win = window as Window & { __ryzeFramesReady?: boolean; __ryzeFramesProgress?: number };
+    win.__ryzeFramesReady = false;
+    win.__ryzeFramesProgress = 0;
+
+    let loadedCount = 0;
     const images: HTMLImageElement[] = new Array(TOTAL_FRAMES);
     imagesRef.current = images;
     lastRenderedFrameRef.current = -1;
@@ -147,84 +150,70 @@ export function IntroSequence() {
           lastRenderedFrameRef.current = activeFrame;
         }
       }
+      wakeRenderLoopRef.current?.();
     };
 
-    const loadTier2 = () => {
-      if (cancelled) return;
-      const BATCH_SIZE = 6;
-      let cursor = TIER_1_COUNT + 1;
+    const loadSingleFrame = (frameNum: number): Promise<void> =>
+      new Promise((resolve) => {
+        const img = new Image();
+        const padded = String(frameNum).padStart(3, '0');
+        img.src = `${frameDir}/ezgif-frame-${padded}.webp${frameQuery}`;
+        images[frameNum - 1] = img;
 
-      const scheduleNextBatch = () => {
-        if (cancelled || cursor > TOTAL_FRAMES) return;
-        const win = window as Window & {
-          requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-        };
-        if (typeof win.requestIdleCallback === 'function') {
-          win.requestIdleCallback(loadBatch, { timeout: 120 });
-        } else {
-          window.setTimeout(loadBatch, 16);
-        }
-      };
+        const finish = () => {
+          if (cancelled) {
+            resolve();
+            return;
+          }
+          loadedCount++;
+          win.__ryzeFramesProgress = loadedCount / TOTAL_FRAMES;
 
-      const loadBatch = () => {
-        if (cancelled || cursor > TOTAL_FRAMES) return;
-        const end = Math.min(TOTAL_FRAMES, cursor + BATCH_SIZE - 1);
-        let remaining = end - cursor + 1;
-
-        for (let i = cursor; i <= end; i++) {
-          const img = new Image();
-          const frameNum = String(i).padStart(3, '0');
-          img.src = `${frameDir}/ezgif-frame-${frameNum}.webp${frameQuery}`;
-          images[i - 1] = img;
-          img.decode().catch(() => {}).then(() => {
-            if (cancelled) return;
-            redrawIfActive(i);
-            remaining--;
-            if (remaining === 0) {
-              scheduleNextBatch();
-            }
-          });
-        }
-        cursor = end + 1;
-      };
-
-      scheduleNextBatch();
-    };
-
-    // Load Tier 1
-    for (let i = 1; i <= TIER_1_COUNT; i++) {
-      const img = new Image();
-      const frameNum = String(i).padStart(3, '0');
-      img.src = `${frameDir}/ezgif-frame-${frameNum}.webp${frameQuery}`;
-      images[i - 1] = img;
-
-      // Hardware pre-decode to eliminate scrub stutter
-      img.decode().catch(() => {}).then(() => {
-        if (cancelled) return;
-        tier1LoadedCount++;
-
-        if (!initialPreloadDoneRef.current) {
-          window.dispatchEvent(
-            new CustomEvent('ryze:frame-progress', {
-              detail: { loaded: tier1LoadedCount, total: TIER_1_COUNT }
-            })
-          );
-        }
-
-        redrawIfActive(i);
-
-        if (tier1LoadedCount === TIER_1_COUNT) {
-          setLoaded(true);
           if (!initialPreloadDoneRef.current) {
-            initialPreloadDoneRef.current = true;
-            window.dispatchEvent(new CustomEvent('ryze:frames-ready'));
+            window.dispatchEvent(
+              new CustomEvent('ryze:frame-progress', {
+                detail: { loaded: loadedCount, total: TOTAL_FRAMES }
+              })
+            );
           }
 
-          // Start streaming Tier 2 concurrently once Tier 1 is complete
-          loadTier2();
+          redrawIfActive(frameNum);
+
+          if (loadedCount === TOTAL_FRAMES) {
+            setLoaded(true);
+            win.__ryzeFramesReady = true;
+            if (!initialPreloadDoneRef.current) {
+              initialPreloadDoneRef.current = true;
+              window.dispatchEvent(new CustomEvent('ryze:frames-ready'));
+            }
+          }
+          resolve();
+        };
+
+        if (typeof img.decode === 'function') {
+          img.decode().then(finish, finish);
+        } else {
+          img.onload = finish;
+          img.onerror = finish;
         }
       });
-    }
+
+    // Prioritise frame 1 immediately, then load all remaining frames across a bounded 12-worker pool
+    let nextFrame = 2;
+    const CONCURRENCY = 12;
+
+    const worker = async () => {
+      while (!cancelled && nextFrame <= TOTAL_FRAMES) {
+        const current = nextFrame++;
+        await loadSingleFrame(current);
+      }
+    };
+
+    loadSingleFrame(1).then(() => {
+      if (cancelled) return;
+      for (let w = 0; w < CONCURRENCY; w++) {
+        void worker();
+      }
+    });
 
     return () => {
       cancelled = true;
@@ -288,11 +277,25 @@ export function IntroSequence() {
     }
   };
 
-  // Map Scroll Progress to Target Frame (hold last frame from 88% to 100%)
+  // Map Scroll Progress to Target Frame (deterministic DOM measurement + Framer listener so reloads never stick)
   useEffect(() => {
-    const initialProgress = scrollYProgress.get();
-    const initialEffective = Math.min(1, initialProgress / 0.88);
-    targetFrameRef.current = 1 + initialEffective * (TOTAL_FRAMES - 1);
+    const syncScrollTarget = () => {
+      const el = containerRef.current;
+      let progress = scrollYProgress.get();
+      if (el) {
+        const rect = el.getBoundingClientRect();
+        isInViewportRef.current = rect.bottom > -250 && rect.top < window.innerHeight + 250;
+        const scrollable = rect.height - window.innerHeight;
+        if (scrollable > 0) {
+          progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+        }
+      }
+      const effectiveProgress = Math.min(1, progress / 0.88);
+      targetFrameRef.current = 1 + effectiveProgress * (TOTAL_FRAMES - 1);
+      wakeRenderLoopRef.current?.();
+    };
+
+    syncScrollTarget();
 
     const unsubscribe = scrollYProgress.on('change', (progress) => {
       const effectiveProgress = Math.min(1, progress / 0.88);
@@ -300,7 +303,16 @@ export function IntroSequence() {
       wakeRenderLoopRef.current?.();
     });
 
-    return () => unsubscribe();
+    window.addEventListener('scroll', syncScrollTarget, { passive: true });
+    window.addEventListener('resize', syncScrollTarget, { passive: true });
+    window.addEventListener('ryze:preloader-reveal', syncScrollTarget);
+
+    return () => {
+      unsubscribe();
+      window.removeEventListener('scroll', syncScrollTarget);
+      window.removeEventListener('resize', syncScrollTarget);
+      window.removeEventListener('ryze:preloader-reveal', syncScrollTarget);
+    };
   }, [scrollYProgress]);
 
   // Smooth Lerping Render Loop (runs on demand; stops when settled or scrolled off-screen)

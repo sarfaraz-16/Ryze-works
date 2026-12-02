@@ -16,7 +16,6 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { motion } from "framer-motion";
 
 const WORDMARK = "RYZE WORKS";
-const STORAGE_KEY = "ryze:boot-completed";
 const EASE: [number, number, number, number] = [0.76, 0, 0.24, 1]; // brand easing
 
 const EXIT_S = 0.95; // split duration
@@ -38,11 +37,11 @@ function useReducedMotionPref(): boolean {
   );
 }
 
-/** true when the <head> gate script marked this session as "already seen" */
+/** true when the <head> gate script skipped the preloader (non-home routes) */
 function useSkipped(): boolean {
   return useSyncExternalStore(
     noopSubscribe,
-    () => document.documentElement.dataset.preloader === "skip" || (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('ryze:boot-completed') === 'true'),
+    () => document.documentElement.dataset.preloader === "skip",
     () => false
   );
 }
@@ -60,13 +59,11 @@ export default function Preloader() {
   const startExit = useCallback(() => {
     if (phaseRef.current !== "intro") return;
     phaseRef.current = "exit";
-    try {
-      sessionStorage.setItem(STORAGE_KEY, "true");
-    } catch {
-      /* private mode / blocked storage — fine */
-    }
     document.documentElement.dataset.preloader = "reveal";
     window.dispatchEvent(new Event("ryze:preloader-reveal"));
+    requestAnimationFrame(() => {
+      window.dispatchEvent(new Event("resize"));
+    });
     setPhase("exit");
   }, []);
 
@@ -97,9 +94,10 @@ export default function Preloader() {
     }
 
     // Tracking Variables
+    const win = window as Window & { __ryzeFramesReady?: boolean; __ryzeFramesProgress?: number };
     let domReady = false;
-    let framesFinished = false;
-    let framesProgress = 0; // 0 to 1
+    let framesFinished = Boolean(win.__ryzeFramesReady);
+    let framesProgress = framesFinished ? 1 : (win.__ryzeFramesProgress ?? 0); // 0 to 1
 
     const markDomReady = () => {
       domReady = true;
@@ -113,8 +111,8 @@ export default function Preloader() {
 
     const onFrameProgress = (e: Event) => {
       const ce = e as CustomEvent<{loaded: number, total: number}>;
-      if (ce.detail) {
-        framesProgress = ce.detail.loaded / ce.detail.total;
+      if (ce.detail && ce.detail.total > 0) {
+        framesProgress = Math.max(framesProgress, ce.detail.loaded / ce.detail.total);
       }
     };
     

@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   }
 };
 
-const preloaderGate = `(function(){try{var d=document.documentElement;var seen=sessionStorage.getItem("ryze:boot-completed")==="true";d.dataset.preloader=seen?"skip":"intro"}catch(e){d.dataset.preloader="skip"}})();`;
+const preloaderGate = `(function(){try{var d=document.documentElement;d.dataset.preloader=window.location.pathname==="/"?"intro":"skip"}catch(e){d.dataset.preloader="skip"}})();`;
 
 export default function RootLayout({
   children,
