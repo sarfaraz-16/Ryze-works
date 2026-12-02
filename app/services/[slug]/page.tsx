@@ -8,7 +8,24 @@ import { ProjectCard } from "@/components/projects/ProjectCard";
 import { SERVICES_DATA, FEATURED_PROJECTS } from "@/data/siteData";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 import { Project } from "@/types";
-import { ArrowLeft, ArrowRight, Sparkles, Layers, Brain, PenTool, Code2, TrendingUp, Zap, LucideIcon } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Sparkles,
+  Layers,
+  Video,
+  Share2,
+  PenTool,
+  Users,
+  TrendingUp,
+  Code2,
+  Clapperboard,
+  Target,
+  Brain,
+  Zap,
+  CheckCircle2,
+  LucideIcon
+} from "lucide-react";
 
 export const revalidate = 3600;
 
@@ -17,49 +34,54 @@ interface ServicePageProps {
 }
 
 const DISCIPLINE_GLOWS: Record<string, string> = {
-  strategy: "rgba(168, 85, 247, 0.22)",        // Violet
-  "brand-creative": "rgba(236, 72, 153, 0.20)", // Magenta / Rose
-  technology: "rgba(6, 182, 212, 0.20)",       // Electric Cyan / Blue
-  marketing: "rgba(16, 185, 129, 0.20)",        // Emerald / Growth Green
-  experiences: "rgba(245, 158, 11, 0.20)",      // Radiant Amber / Gold
+  "video-production": "rgba(168, 85, 247, 0.22)",
+  "social-media-handling": "rgba(6, 182, 212, 0.20)",
+  branding: "rgba(245, 158, 11, 0.20)",
+  "creative-design": "rgba(236, 72, 153, 0.20)",
+  "influencer-marketing": "rgba(16, 185, 129, 0.20)",
+  "performance-marketing": "rgba(245, 158, 11, 0.20)",
+  "website-building": "rgba(6, 182, 212, 0.20)",
+  "ad-films-commercial-production": "rgba(244, 63, 94, 0.20)",
+  "creative-strategy-campaign": "rgba(168, 85, 247, 0.22)",
+  "social-media-content-creation": "rgba(139, 92, 246, 0.22)",
 };
 
 const ICON_MAP: Record<string, LucideIcon> = {
-  Brain,
+  Video,
+  Share2,
+  Sparkles,
   PenTool,
-  Code2,
+  Users,
   TrendingUp,
+  Code2,
+  Clapperboard,
+  Target,
+  Layers,
+  Brain,
   Zap,
 };
 
-const FALLBACK_SERVICE_PROJECTS: Record<string, string[]> = {
-  strategy: ["project-nostic", "project-zepto", "project-cred"],
-  "brand-creative": ["project-zepto", "project-cred", "project-nostic"],
-  technology: ["project-razorpay", "project-yulu", "project-simpl"],
-  marketing: ["project-zepto", "project-simpl", "project-razorpay"],
-  experiences: ["project-yulu", "project-cred", "project-zepto"],
-};
-
 export async function generateStaticParams() {
+  const staticSlugs = SERVICES_DATA.map((service) => ({ slug: service.slug }));
   try {
     const supabase = createAdminClient() || (await createClient());
     if (supabase) {
       const { data } = await supabase.from("services").select("slug").eq("status", "published");
       if (data && data.length > 0) {
-        return data.map((s) => ({ slug: s.slug }));
+        const merged = new Set([...staticSlugs.map((s) => s.slug), ...data.map((s) => s.slug)]);
+        return Array.from(merged).map((slug) => ({ slug }));
       }
     }
   } catch (err) {
     console.warn("generateStaticParams services fallback:", err);
   }
-  return SERVICES_DATA.map((service) => ({
-    slug: service.slug,
-  }));
+  return staticSlugs;
 }
 
 export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const { slug } = await params;
-  let service = SERVICES_DATA.find((s) => s.slug === slug);
+  const staticService = SERVICES_DATA.find((s) => s.slug === slug);
+  let service = staticService;
 
   let linkedProjects: Array<{
     id: string;
@@ -70,6 +92,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     industry: string;
     description: string;
     hero_image?: string;
+    tags?: string[];
   }> = [];
 
   try {
@@ -84,20 +107,20 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
       if (!error && data) {
         service = {
+          ...(staticService || {}),
           id: data.id,
           slug: data.slug,
           name: data.name,
-          tagline: data.tagline || "",
-          group: data.group_name || data.group,
-          icon: data.icon || "Brain",
+          tagline: data.tagline || staticService?.tagline || "",
+          group: data.group_name || data.group || staticService?.group || "Strategy",
+          icon: data.icon || staticService?.icon || "Sparkles",
           description: data.description,
-          deliverables: data.deliverables || []
+          deliverables: data.deliverables || staticService?.deliverables || [],
         };
 
-        // Query dynamically joined projects via project_services junction (Acceptance Test B)
         const { data: psData } = await supabase
           .from("project_services")
-          .select("projects(id, title, slug, client, category, industry, description, hero_image)")
+          .select("projects(id, title, slug, client, category, industry, description, hero_image, tags)")
           .eq("service_id", data.id);
 
         if (psData && Array.isArray(psData)) {
@@ -117,14 +140,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
   const glowColor =
     DISCIPLINE_GLOWS[service.slug.toLowerCase()] || "rgba(168, 85, 247, 0.20)";
-  const IconComponent = ICON_MAP[service.icon || ""] || Brain;
-
-  // Curated project fallback when Supabase junction yields no records
-  const fallbackIds =
-    FALLBACK_SERVICE_PROJECTS[slug.toLowerCase()] || ["project-nostic", "project-zepto", "project-cred"];
-  const fallbackProjects = fallbackIds
-    .map((id) => FEATURED_PROJECTS.find((p) => p.id === id))
-    .filter(Boolean as any) as Project[];
+  const IconComponent = ICON_MAP[service.icon || ""] || Sparkles;
 
   const finalProjects: Project[] =
     linkedProjects.length > 0
@@ -133,15 +149,15 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           slug: p.slug,
           title: p.title || p.slug.toUpperCase(),
           client: p.client || p.title,
-          category: p.category || "Case Study",
-          industry: p.industry || "Technology",
+          category: p.category || "Portfolio",
+          industry: p.industry || "Brand",
           description: p.description || "",
           heroImage: p.hero_image || p.heroImage || `/images/projects/${p.slug}.jpg`,
-          tags: p.tags || ["Next.js", "Fullstack", "Production"],
+          tags: p.tags || [],
           isFeatured: true,
-          linkText: "Case Study →",
+          linkText: "Explore Project →",
         }))
-      : fallbackProjects;
+      : FEATURED_PROJECTS.slice(0, 2);
 
   return (
     <main className="min-h-[calc(100vh-80px)] bg-[#030014]/40 text-zinc-100 overflow-x-hidden relative selection:bg-[#7042FF]/30 selection:text-[#B896FF]">
@@ -157,56 +173,82 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           className="inline-flex items-center gap-2 text-xs font-mono font-medium text-zinc-400 hover:text-white transition-colors mb-8 group"
         >
           <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
-          <span>BACK TO SERVICES ARCHIVE</span>
+          <span>BACK TO ALL SERVICES</span>
         </Link>
 
-        {/* Eyebrow, Title & Luminous Discipline Emblem Badge */}
+        {/* Header & Emblem */}
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 mb-12 sm:mb-16">
           <div className="max-w-2xl">
             <div className="text-[11px] font-mono text-[#B896FF] uppercase tracking-widest mb-3 font-medium flex items-center gap-2">
               <Sparkles className="w-3.5 h-3.5 text-[#B896FF]" />
-              {service.tagline} {"//"} {service.group}
+              {service.category || service.group} {"//"} SERVICE OVERVIEW
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-bold leading-[1.08] tracking-[-0.01em] [word-spacing:0.1em] text-white mb-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-bold leading-[1.08] tracking-[-0.01em] text-white mb-4">
               {service.name}
             </h1>
+            <p className="text-base sm:text-lg text-violet-300 font-medium mb-4">
+              {service.tagline}
+            </p>
             <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed">
               {service.description}
             </p>
           </div>
 
-          {/* Luminous Discipline Emblem Accent Badge */}
+          {/* Luminous Discipline Emblem Badge */}
           <div className="relative rounded-3xl bg-[#0B0813]/60 backdrop-blur-xl border border-white/10 p-6 sm:p-8 flex flex-col items-center justify-center text-center shadow-2xl shadow-black/60 min-w-[280px] shrink-0 overflow-hidden group">
-            {/* Ambient Discipline Glow */}
             <div
               className="absolute inset-0 pointer-events-none rounded-3xl opacity-70 group-hover:opacity-100 transition-opacity duration-500"
               style={{
                 background: `radial-gradient(circle at 50% 50%, ${glowColor} 0%, transparent 70%)`,
               }}
             />
-
-            {/* Concentric Decorative Ring */}
             <div className="w-20 h-20 rounded-full border border-white/10 flex items-center justify-center relative mb-4">
               <div className="absolute inset-2 rounded-full border border-violet-500/30 animate-pulse" />
               <IconComponent className="w-9 h-9 text-[#B896FF]" />
             </div>
-
             <div className="font-mono text-[10px] tracking-widest uppercase text-[#B896FF] font-semibold mb-1">
-              {service.tagline} {"//"} DISCIPLINE
+              {service.category || service.group}
             </div>
             <div className="text-xs text-zinc-300 font-medium mb-3">
-              AI-Accelerated Studio Runtime
+              Ryzeworks Creative &amp; Strategy Practice
             </div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[10px] font-mono text-emerald-400">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping shrink-0" />
-              <span>PRACTICE ACTIVE</span>
+              <span>SERVICE AVAILABLE</span>
             </div>
           </div>
         </div>
 
-        {/* Asymmetrical 12-Column Grid: Methodology on Left (cols 1-5), Capabilities on Right (cols 7-12) */}
-        <div className="rounded-3xl bg-[#0B0813]/70 backdrop-blur-xl border border-white/10 hover:border-violet-500/40 shadow-2xl shadow-black/60 p-8 sm:p-12 mb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center transition-all duration-300 relative overflow-hidden group">
-          {/* Discipline-Specific Corner Glow */}
+        {/* Section 6 Problem, Target Clients & Approach Matrix */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
+          <div className="rounded-2xl bg-[#0B0813]/70 border border-white/10 p-6">
+            <span className="font-mono text-[10px] uppercase tracking-widest text-violet-400 block mb-2">
+              Problem / Client Need
+            </span>
+            <p className="text-sm text-zinc-200 leading-relaxed">
+              {service.problem || "Building a clear, consistent and high-impact market presence."}
+            </p>
+          </div>
+          <div className="rounded-2xl bg-[#0B0813]/70 border border-white/10 p-6">
+            <span className="font-mono text-[10px] uppercase tracking-widest text-violet-400 block mb-2">
+              Target Clients
+            </span>
+            <p className="text-sm text-zinc-200 leading-relaxed">
+              {service.targetClients || "Brands and growing businesses seeking strategic creative execution."}
+            </p>
+          </div>
+          <div className="rounded-2xl bg-[#0B0813]/70 border border-white/10 p-6">
+            <span className="font-mono text-[10px] uppercase tracking-widest text-violet-400 block mb-2">
+              Ryzeworks Approach
+            </span>
+            <p className="text-sm text-zinc-200 leading-relaxed">
+              {service.approach || "Align the work with brand objectives, audience and agreed scope."}
+            </p>
+          </div>
+        </div>
+
+        {/* Process & Typical Deliverables */}
+        <div className="rounded-3xl bg-[#0B0813]/70 backdrop-blur-xl border border-white/10 hover:border-violet-500/40 shadow-2xl shadow-black/60 p-8 sm:p-12 mb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start transition-all duration-300 relative overflow-hidden group">
           <div
             className="absolute inset-0 pointer-events-none rounded-3xl opacity-70 group-hover:opacity-100 transition-opacity duration-500 z-0"
             style={{
@@ -214,63 +256,68 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             }}
           />
 
-          {/* Left (cols 1-5): Numerical indicator, title, scope summary, obsidian action CTA */}
-          <div className="lg:col-span-5 flex flex-col justify-between relative z-10">
-            <div>
-              <div className="font-mono text-[11px] sm:text-[12px] font-medium tracking-wider uppercase text-[#B896FF] mb-2">
-                01 {"//"} {service.tagline} METHODOLOGY
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-3 leading-snug group-hover:text-violet-200 transition-colors">
-                AI-Native Methodology
-              </h2>
-              <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed mb-8">
-                We bypass traditional multi-month agency bloat by deploying AI-accelerated research frameworks, procedural design tokens, and rapid fullstack prototyping to test and validate outcomes in weeks.
-              </p>
+          {/* Left: Process Workflow */}
+          <div className="lg:col-span-6 relative z-10">
+            <div className="font-mono text-[11px] font-medium tracking-wider uppercase text-[#B896FF] mb-2">
+              PROPOSED WORKFLOW
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-6 leading-snug">
+              4-Stage Execution Process
+            </h2>
+            <div className="space-y-3 mb-8">
+              {(service.process && service.process.length > 0
+                ? service.process
+                : ["Discovery & brief", "Concept & strategy", "Production & execution", "Review & delivery"]
+              ).map((step, idx) => (
+                <div
+                  key={step}
+                  className="flex items-center gap-4 p-3.5 rounded-xl bg-white/[0.03] border border-white/10"
+                >
+                  <span className="w-7 h-7 rounded-lg bg-violet-500/15 border border-violet-500/30 text-violet-300 font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                    0{idx + 1}
+                  </span>
+                  <span className="text-sm font-medium text-zinc-200 capitalize">{step}</span>
+                </div>
+              ))}
             </div>
             <Link
-              href="/start-a-project"
+              href={service.ctaHref || "/contact"}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold tracking-wider bg-violet-600/20 border border-violet-500/40 text-violet-200 hover:bg-violet-600 hover:text-white transition-all shadow-[0_0_15px_rgba(139,92,246,0.2)] group/btn w-fit"
             >
-              <span>Initiate {service.name} Scope</span>
+              <span>{service.ctaText || "Discuss Your Project"}</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
             </Link>
           </div>
 
-          {/* Right (cols 7-12): 2x2 grid of frosted glass telemetry chips */}
-          <div className="lg:col-span-7 bg-black/30 backdrop-blur-md rounded-2xl p-6 sm:p-8 border border-white/5 relative z-10">
+          {/* Right: Typical Deliverables */}
+          <div className="lg:col-span-6 bg-black/30 backdrop-blur-md rounded-2xl p-6 sm:p-8 border border-white/5 relative z-10">
             <div className="text-[10px] font-mono font-medium uppercase tracking-wider text-zinc-400 mb-4 flex items-center gap-2">
               <Layers className="w-3.5 h-3.5 text-violet-400" />
-              <span>CAPABILITIES &amp; SYSTEM DELIVERABLES</span>
+              <span>TYPICAL DELIVERABLES</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-1 gap-3.5">
               {service.deliverables.map((d) => (
                 <div
                   key={d}
-                  className="bg-white/[0.04] border border-white/10 hover:border-violet-500/30 hover:bg-violet-950/20 rounded-xl p-4 transition-all group/chip flex items-start gap-3 shadow-sm"
+                  className="bg-white/[0.04] border border-white/10 hover:border-violet-500/30 hover:bg-violet-950/20 rounded-xl p-4 transition-all group/chip flex items-center gap-3 shadow-sm"
                 >
-                  {/* Glowing violet micro-dot */}
-                  <div className="w-1.5 h-1.5 rounded-full bg-violet-400 group-hover/chip:bg-violet-300 group-hover/chip:shadow-[0_0_8px_rgba(168,85,247,0.8)] transition-all shrink-0 mt-1.5" />
-                  <div className="flex-1 min-w-0">
-                    <span className="text-xs font-semibold text-white group-hover/chip:text-violet-200 transition-colors leading-snug block">
-                      {d}
-                    </span>
-                    <span className="text-[11px] text-zinc-400 leading-normal block mt-0.5 font-normal">
-                      Verified studio outcome
-                    </span>
-                  </div>
+                  <CheckCircle2 className="w-4 h-4 text-violet-400 shrink-0" />
+                  <span className="text-sm font-semibold text-white group-hover/chip:text-violet-200 transition-colors">
+                    {d}
+                  </span>
                 </div>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Dynamically Linked Featured Projects with Mockups & 3D Tilt */}
+        {/* Dynamically Linked Projects */}
         {finalProjects.length > 0 && (
           <div className="mb-16">
             <div className="flex items-center justify-between mb-8 pb-3 border-b border-white/[0.08]">
               <div className="text-[11px] font-mono uppercase tracking-widest text-[#B896FF] flex items-center gap-2 font-semibold">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>FEATURED CLIENT WORKS // {service.name.toUpperCase()} DISCIPLINE</span>
+                <span>RELEVANT PORTFOLIO WORK // {service.name.toUpperCase()}</span>
               </div>
               <Link
                 href="/projects"
@@ -300,18 +347,18 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
           <div className="relative z-10">
             <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white mb-2 leading-snug">
-              Ready to execute with {service.name}?
+              Interested in {service.name}?
             </h3>
             <p className="text-xs sm:text-sm text-zinc-300 font-normal">
-              Speak with a practice lead or generate an instant AI-native project brief.
+              Reach out to our Mandaveli, Chennai team to align scope, timeline, and objectives.
             </p>
           </div>
           <div className="flex items-center gap-3 shrink-0 relative z-10">
             <Link
-              href="/start-a-project"
+              href={service.ctaHref || "/contact"}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-semibold tracking-wider text-white bg-violet-600 hover:bg-violet-500 shadow-[0_0_20px_rgba(139,92,246,0.3)] transition-all"
             >
-              <span>Start Project Brief</span>
+              <span>{service.ctaText || "Discuss Your Project"}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

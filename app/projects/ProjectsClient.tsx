@@ -14,7 +14,7 @@ export function ProjectsClient({ initialProjects }: ProjectsClientProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedIndustry, setSelectedIndustry] = useState("ALL");
 
-  const industries = ["ALL", "Healthcare", "E-commerce", "Mobility", "Fintech"];
+  const industries = ["ALL", ...Array.from(new Set(initialProjects.map((p) => p.industry).filter(Boolean)))];
 
   const filteredProjects = initialProjects.filter((p) => {
     const matchesSearch =

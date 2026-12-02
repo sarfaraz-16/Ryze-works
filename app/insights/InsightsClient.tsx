@@ -11,8 +11,12 @@ interface InsightsClientProps {
   initialArticles: Article[];
 }
 
+import { INSIGHT_CATEGORIES } from "@/data/siteData";
+
 function CategoryVisual({ category }: { category: string }) {
-  switch (category) {
+  const upper = category.toUpperCase();
+  switch (upper) {
+    case "DIGITAL MARKETING":
     case "TECHNOLOGY":
       return (
         <svg className="absolute inset-0 w-full h-full opacity-60" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -23,6 +27,7 @@ function CategoryVisual({ category }: { category: string }) {
           <circle cx="50" cy="60" r="2" fill="currentColor" className="text-cyan-300" />
         </svg>
       );
+    case "CONTENT STRATEGY":
     case "BUSINESS":
       return (
         <svg className="absolute inset-0 w-full h-full opacity-60" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
@@ -32,6 +37,7 @@ function CategoryVisual({ category }: { category: string }) {
           <line x1="50" y1="50" x2="50" y2="80" stroke="currentColor" strokeWidth="0.5" className="text-violet-400" />
         </svg>
       );
+    case "BUSINESS GROWTH":
     case "GROWTH":
       return (
         <svg className="absolute inset-0 w-full h-full opacity-60" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -43,6 +49,7 @@ function CategoryVisual({ category }: { category: string }) {
         </svg>
       );
     case "BRANDING":
+    case "CREATIVE & DESIGN":
       return (
         <svg className="absolute inset-0 w-full h-full opacity-60" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
           <circle cx="50" cy="50" r="25" fill="none" stroke="currentColor" strokeWidth="0.5" className="text-pink-500" strokeDasharray="4 2" />
@@ -62,14 +69,15 @@ function ArticleCard({ article }: { article: Article }) {
   const { cardRef, onPointerEnter, onPointerMove, onPointerLeave, cardStyle, glareStyle } = useTilt3D();
 
   const gradientMap: Record<string, string> = {
-    TECHNOLOGY: "from-cyan-500/20 to-transparent",
-    BUSINESS: "from-violet-500/20 to-transparent",
-    GROWTH: "from-emerald-500/20 to-transparent",
+    "DIGITAL MARKETING": "from-cyan-500/20 to-transparent",
+    "CONTENT STRATEGY": "from-violet-500/20 to-transparent",
+    "BUSINESS GROWTH": "from-emerald-500/20 to-transparent",
     BRANDING: "from-pink-500/20 to-transparent",
+    "CREATIVE & DESIGN": "from-amber-500/20 to-transparent",
     ALL: "from-white/10 to-transparent",
   };
   
-  const bgGradient = gradientMap[article.category] || "from-white/10 to-transparent";
+  const bgGradient = gradientMap[article.category.toUpperCase()] || "from-white/10 to-transparent";
 
   return (
     <div
@@ -138,12 +146,15 @@ function ArticleCard({ article }: { article: Article }) {
 }
 
 export function InsightsClient({ initialArticles }: InsightsClientProps) {
-  const [selectedCategory, setSelectedCategory] = useState("ALL");
+  const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
 
-  const categories = ["ALL", "BRANDING", "GROWTH", "TECHNOLOGY", "BUSINESS"];
+  const categories = INSIGHT_CATEGORIES;
 
   const filteredArticles = initialArticles.filter((art) => {
-    return selectedCategory === "ALL" || art.category === selectedCategory;
+    if (selectedCategory === "ALL") return true;
+    const catMatch = art.category.toUpperCase() === selectedCategory;
+    const tagMatch = art.tags?.some((t) => t.toUpperCase() === selectedCategory);
+    return catMatch || tagMatch;
   });
 
   return (
@@ -169,11 +180,25 @@ export function InsightsClient({ initialArticles }: InsightsClientProps) {
       </div>
 
       {/* Articles Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
-        {filteredArticles.map((article) => (
-          <ArticleCard key={article.id} article={article} />
-        ))}
-      </div>
+      {filteredArticles.length === 0 ? (
+        <div className="bg-[#0B0813]/60 border border-white/10 rounded-3xl p-10 text-center my-8">
+          <p className="text-sm text-zinc-400 mb-4">
+            No articles published in <span className="text-white font-semibold">{selectedCategory}</span> yet.
+          </p>
+          <button
+            onClick={() => setSelectedCategory("ALL")}
+            className="px-4 py-2 rounded-xl text-xs font-mono text-white bg-violet-600/25 border border-violet-500 cursor-pointer"
+          >
+            Show All Articles
+          </button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
+          {filteredArticles.map((article) => (
+            <ArticleCard key={article.id} article={article} />
+          ))}
+        </div>
+      )}
     </>
   );
 }

@@ -11,8 +11,8 @@ import { Project } from "@/types";
 export const revalidate = 3600;
 
 export const metadata = {
-  title: "Projects & Selected Work | RYZE WORKS",
-  description: "Explore our verified client outcomes across hardware diagnostics, high-growth consumer e-commerce, urban EV fleets, and fintech platforms."
+  title: "Projects & Selected Work | Ryzeworks",
+  description: "Explore Ryzeworks branding, storytelling, content strategy, and campaign projects."
 };
 
 export default async function ProjectsPage() {
@@ -73,10 +73,10 @@ export default async function ProjectsPage() {
             FEATURED WORK &amp; CASE ARCHIVE
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-bold leading-[1.08] tracking-[-0.01em] [word-spacing:0.1em] text-white mb-6">
-            Selected projects that created real impact.
+            Selected projects and creative campaigns.
           </h1>
           <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed max-w-2xl">
-            Explore our verified client outcomes across hardware diagnostics, high-growth consumer e-commerce, urban EV fleets, and fintech platforms.
+            Explore how Ryzeworks partners with food, education, community, and B2B brands to craft strategic positioning and compelling visual storytelling.
           </p>
         </div>
 

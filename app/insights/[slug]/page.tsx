@@ -34,7 +34,7 @@ export async function generateStaticParams() {
 export default async function InsightDetailPage({ params }: InsightPageProps) {
   const { slug } = await params;
   let article = ARTICLES_DATA.find((a) => a.slug === slug);
-  let articleContent: string | null = null;
+  let articleContent: string | null = article?.content || null;
 
   try {
     const supabase = await createClient();
@@ -52,12 +52,14 @@ export default async function InsightDetailPage({ params }: InsightPageProps) {
           slug: data.slug,
           title: data.title,
           category: data.category,
-          readTime: data.read_time || "5 min read",
+          tags: data.tags || article?.tags || [],
+          readTime: data.read_time || "1 min read",
           summary: data.summary,
+          content: data.content || article?.content,
           coverImage: data.cover_image,
-          publishedAt: data.published_at ? data.published_at.split("T")[0] : "2026-09-01"
+          publishedAt: data.published_at ? data.published_at.split("T")[0] : "2026-12-01"
         };
-        articleContent = data.content || null;
+        articleContent = data.content || article?.content || null;
       }
     }
   } catch (err) {
@@ -76,19 +78,19 @@ export default async function InsightDetailPage({ params }: InsightPageProps) {
     "datePublished": article.publishedAt,
     "author": {
       "@type": "Organization",
-      "name": "Ryze Works Editorial"
+      "name": "Ryzeworks Editorial"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "Ryze Works",
+      "name": "Ryzeworks",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://ryzeworks.tech/logo.png"
+        "url": "https://ryze-works.vercel.app/logo.png"
       }
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `https://ryzeworks.tech/insights/${slug}`
+      "@id": `https://ryze-works.vercel.app/insights/${slug}`
     }
   };
 
@@ -148,87 +150,31 @@ export default async function InsightDetailPage({ params }: InsightPageProps) {
           </p>
 
           {/* Author Telemetry Card */}
-          <div className="inline-flex items-center gap-3 p-2 pr-4 rounded-full bg-white/[0.03] border border-white/10 mb-10">
+          <div className="inline-flex items-center gap-3 p-2 pr-4 rounded-full bg-white/[0.03] border border-white/10 mb-8">
             <div className="w-10 h-10 rounded-full bg-violet-500/20 border border-violet-500/30 flex items-center justify-center text-violet-300 font-bold text-sm shadow-[0_0_10px_rgba(139,92,246,0.2)]">
               RW
             </div>
             <div className="text-left flex flex-col">
-              <span className="text-sm font-semibold text-zinc-200 leading-none mb-1.5 mt-1">Ryze Works Editorial</span>
-              <span className="text-xs font-mono text-zinc-500 leading-none">Research &amp; Strategy</span>
+              <span className="text-sm font-semibold text-zinc-200 leading-none mb-1.5 mt-1">Ryzeworks Editorial</span>
+              <span className="text-xs font-mono text-zinc-500 leading-none">Branding &amp; Strategy</span>
             </div>
           </div>
-        </div>
 
-        {/* Feature Graphic / Cover Art */}
-        <div className="w-full max-w-4xl mx-auto rounded-3xl overflow-hidden bg-gradient-to-b from-[#130E24]/80 to-[#0B0813]/90 border border-white/10 p-6 sm:p-8 mb-12 shadow-[0_20px_50px_rgba(0,0,0,0.6)] relative">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 relative z-10">
-            <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-5 flex flex-col gap-3 relative overflow-hidden group hover:border-violet-500/40 transition-all">
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-[10px] font-mono text-cyan-400 w-fit">
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-                PHASE 01 (DAYS 1-7)
-              </div>
-              <h4 className="text-white font-bold text-sm">Core Metric Isolation</h4>
+          {article.tags && article.tags.length > 0 && (
+            <div className="flex flex-wrap gap-2 mb-8">
+              {article.tags.map((tag) => (
+                <span key={tag} className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-white/[0.04] border border-white/10 text-violet-300">
+                  #{tag}
+                </span>
+              ))}
             </div>
-            <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-5 flex flex-col gap-3 relative overflow-hidden group hover:border-violet-500/40 transition-all">
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-violet-500/10 border border-violet-500/20 text-[10px] font-mono text-violet-400 w-fit">
-                <span className="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse" />
-                PHASE 02 (DAYS 8-21)
-              </div>
-              <h4 className="text-white font-bold text-sm">Full-Stack Scaffolding & Edge Auth</h4>
-            </div>
-            <div className="bg-white/[0.03] border border-white/10 rounded-2xl p-5 flex flex-col gap-3 relative overflow-hidden group hover:border-violet-500/40 transition-all">
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-mono text-emerald-400 w-fit">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                PHASE 03 (DAYS 22-30)
-              </div>
-              <h4 className="text-white font-bold text-sm">Telemetry, Proof & Hardened Launch</h4>
-            </div>
-          </div>
+          )}
         </div>
 
         {/* Prose Reading Container */}
-        {articleContent ? (
-          <div className="max-w-3xl mx-auto text-zinc-200 font-sans leading-relaxed text-base sm:text-lg whitespace-pre-line">
-            {articleContent}
-          </div>
-        ) : (
-          <div className="max-w-3xl mx-auto text-zinc-200 font-sans leading-relaxed text-base sm:text-lg">
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-12 mb-4 flex items-center gap-2.5">
-              The Core Trap: Premature Over-Engineering
-            </h2>
-            <p className="text-base sm:text-lg text-zinc-300 leading-[1.8] mb-6 font-sans">
-              In the current landscape of AI acceleration, traditional agency frameworks that rely on multi-month discovery phases and siloed design documentation are rapidly becoming obsolete. Today&apos;s market demands continuous integration between creative direction and computational execution.
-            </p>
-
-            <div className="my-8 border-l-2 border-violet-500 bg-violet-950/20 p-6 rounded-r-2xl text-lg text-violet-200 italic">
-              &quot;Design for the API layer first. When your brand system is encoded into design tokens and component libraries, deploying AI agents and personalized user journeys becomes seamless rather than an architectural redesign.&quot;
-            </div>
-
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-12 mb-4 flex items-center gap-2.5">
-              The 30-Day Execution Matrix
-            </h2>
-            <p className="text-base sm:text-lg text-zinc-300 leading-[1.8] mb-6 font-sans">
-              Brands are no longer static collections of logos, fonts, and fixed color swatches. Instead, an AI-native brand is a living system — capable of adapting across personal interfaces, contextual notifications, and real-time interaction flows while maintaining strict identity coherence.
-            </p>
-
-            <ol className="my-6 space-y-4 pl-6 list-decimal text-zinc-300 text-base sm:text-lg leading-[1.8] font-sans">
-              <li><strong className="text-white">Core Metric Isolation:</strong> Establish the singular metric that matters for validation.</li>
-              <li><strong className="text-white">Full-Stack Scaffolding:</strong> Build the end-to-end user journey using robust architecture.</li>
-              <li><strong className="text-white">Hardened Launch:</strong> Implement telemetry and lock down security for scaled traffic.</li>
-            </ol>
-
-            <div className="my-8 p-6 rounded-2xl bg-[#0B0813]/80 backdrop-blur-xl border border-violet-500/30 shadow-[0_0_20px_rgba(139,92,246,0.15)] font-mono text-sm sm:text-base text-violet-200">
-              <strong className="text-violet-400">Key Principle:</strong> If your day-one launch requires complex microservices, you haven&apos;t identified your single value transaction.
-            </div>
-
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-12 mb-4 flex items-center gap-2.5">
-              Technical Foundation: Next.js + Edge Layer
-            </h2>
-            <p className="text-base sm:text-lg text-zinc-300 leading-[1.8] mb-6 font-sans">
-              Performance is no longer just about top-of-funnel click-through rates. With intelligent systems, we can instrument granular micro-interactions, predict user drop-offs, and dynamically adjust product flows to optimize for lifetime retention and enterprise trust.
-            </p>
-          </div>
-        )}
+        <div className="max-w-3xl mx-auto bg-[#0B0813]/70 border border-white/10 rounded-3xl p-8 sm:p-10 text-zinc-200 font-sans leading-relaxed text-base sm:text-lg whitespace-pre-line">
+          {articleContent || article.summary}
+        </div>
 
         {/* Footer info & Share block */}
         <div className="max-w-3xl mx-auto mt-16 p-4 rounded-2xl bg-white/[0.02] border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6">

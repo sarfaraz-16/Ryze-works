@@ -110,9 +110,9 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
           <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#B896FF] mb-4">
             <span className="bg-[#1E085A]/50 border border-[#7042FF]/30 px-3 py-1 rounded-full">{cs.client}</span>
             <span>•</span>
-            <span className="flex items-center gap-1.5 text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-3 py-1 rounded-full">
+            <span className="flex items-center gap-1.5 text-amber-300 bg-amber-950/40 border border-amber-500/30 px-3 py-1 rounded-full">
               <ShieldCheck className="w-3.5 h-3.5" />
-              Verified Performance Record
+              {cs.tag || "Case Study"}
             </span>
           </div>
 
@@ -132,9 +132,9 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
           </div>
           <div>
             <div className="font-mono text-[11px] font-medium tracking-wider uppercase text-[#B896FF] mb-1.5">
-              Verified Production Impact &amp; Metric
+              Engagement Status
             </div>
-            <div className="text-lg sm:text-xl font-bold text-white tracking-tight">
+            <div className="text-base sm:text-lg font-semibold text-white tracking-tight">
               {cs.results}
             </div>
           </div>
@@ -153,7 +153,7 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
 
           <div className="bg-[#0B0813]/70 backdrop-blur-xl border border-white/10 hover:border-violet-500/30 rounded-3xl p-7 sm:p-9 transition-all duration-300 relative group shadow-xl">
             <h2 className="text-xl sm:text-2xl font-bold text-white mb-4 flex items-center gap-3 tracking-tight">
-              <span className="text-violet-400/50">2.</span> The Strategic Direction
+              <span className="text-violet-400/50">2.</span> The Strategic Solution
             </h2>
             <p className="text-base text-zinc-300 leading-relaxed font-sans">
               {cs.strategy}
@@ -162,18 +162,11 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
 
           <div className="bg-[#0B0813]/70 backdrop-blur-xl border border-white/10 hover:border-violet-500/30 rounded-3xl p-7 sm:p-9 transition-all duration-300 relative group shadow-xl">
             <h2 className="text-xl sm:text-2xl font-bold text-white mb-4 flex items-center gap-3 tracking-tight">
-              <span className="text-violet-400/50">3.</span> Technical Execution
+              <span className="text-violet-400/50">3.</span> Execution Flow
             </h2>
-            <p className="text-base text-zinc-300 leading-relaxed font-sans mb-6">
+            <p className="text-base text-zinc-300 leading-relaxed font-sans">
               {cs.execution}
             </p>
-            <div className="flex flex-wrap gap-2 pt-6 mt-6 border-t border-white/10">
-              {["Next.js", "TypeScript", "Tailwind CSS", "Supabase PostgreSQL", "Edge AI Gateway"].map(tech => (
-                <span key={tech} className="px-3 py-1.5 rounded-lg text-xs font-mono text-cyan-300 bg-white/[0.04] border border-white/10 flex items-center gap-1.5">
-                  {tech}
-                </span>
-              ))}
-            </div>
           </div>
         </div>
 
@@ -181,17 +174,17 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
         <div className="bg-[#0B0813]/80 backdrop-blur-2xl border border-white/10 rounded-3xl p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xl">
           <div>
             <h3 className="text-xl sm:text-2xl font-bold text-white mb-2 tracking-tight">
-              Want similar results for your product?
+              Ready to build your brand narrative?
             </h3>
             <p className="text-sm text-zinc-300 font-sans">
-              Schedule an executive discovery call or generate a structured brief.
+              Reach out to Ryzeworks to discuss your brand strategy, content, or campaign goals.
             </p>
           </div>
           <Link
-            href="/start-a-project"
+            href="/contact"
             className="bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-semibold rounded-xl px-6 py-3.5 shadow-[0_0_25px_rgba(139,92,246,0.35)] transition-all shrink-0 flex items-center gap-2"
           >
-            <span>Start a Project Brief</span>
+            <span>Discuss Your Project</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

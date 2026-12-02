@@ -42,102 +42,82 @@ flowchart TD
 
 ---
 
-### Section 3: Home Page Sections `[STATUS: 🟡 PARTIALLY INGESTED — PENDING ASSETS & PROJECTS]`
+### Section 3: Home Page Sections `[STATUS: ✅ INGESTED PER SRS v0.2]`
 
-> **Client Document Source:** `section 3,4,5.pdf`
+> **Client Document Source:** `Ryzeworks_SRS_Updated.pdf` (01 December 2026 | Draft v0.2)
 
 | SRS Subsection | Content Received / Status | Destination Codebase File(s) | Status |
 | :--- | :--- | :--- | :--- |
-| **3.1 Hero Section** | **Headline:** "From Brand Recognition to Business Conversion."<br/>**Subtitle:** "Strategic branding, purposeful content, cinematic creativity and performance-driven marketing..."<br/>**CTAs:** "Let's Turn Your Brand Into Your Competitive Edge" & "Explore Our Creative Work" | [`components/sections/IntroSequence.tsx`](file:///d:/RYZE%20WEBSITE/components/sections/IntroSequence.tsx) | ✅ Ingested |
-| **3.2 Company Introduction** | What RYZE does, 6 Target Industries, 6 Differentiators, Positioning statement | [`components/sections/WhatWeDo.tsx`](file:///d:/RYZE%20WEBSITE/components/sections/WhatWeDo.tsx), [`app/about/page.tsx`](file:///d:/RYZE%20WEBSITE/app/about/page.tsx) | ✅ Ingested |
-| **3.3 Trusted By / Clients** | 7 Client Names: `Velve unisex salon`, `Eththisai`, `Happy Break`, `Hair Mechanix`, `SAS Fitness`, `Reybha Couture`, `MRL solutions` | [`data/siteData.ts`](file:///d:/RYZE%20WEBSITE/data/siteData.ts) (`TRUSTED_CLIENTS`), [`components/sections/TrustedBy.tsx`](file:///d:/RYZE%20WEBSITE/components/sections/TrustedBy.tsx) | 🟡 Names Ingested (Logos & permissions pending) |
-| **3.4 Homepage Services** | 10 Services (Video Production, Social Media Handling, Branding, Creative & Design, Influencer Mktg, Performance Mktg, Website Building, Ad Films, Creative Strategy, Content Creation) | [`data/siteData.ts`](file:///d:/RYZE%20WEBSITE/data/siteData.ts) (`SERVICES_DATA`), [`components/sections/WhatWeDo.tsx`](file:///d:/RYZE%20WEBSITE/components/sections/WhatWeDo.tsx) | 🟡 10 Services received |
-| **3.5 Featured Projects** | *Not provided yet in PDF* | [`data/siteData.ts`](file:///d:/RYZE%20WEBSITE/data/siteData.ts) (`FEATURED_PROJECTS`), [`components/sections/FeaturedWork.tsx`](file:///d:/RYZE%20WEBSITE/components/sections/FeaturedWork.tsx) | ❌ PENDING FROM CLIENT |
-| **3.6 Testimonials** | Explicitly marked `Testimonials: NA` | [`data/siteData.ts`](file:///d:/RYZE%20WEBSITE/data/siteData.ts) (`TESTIMONIALS_DATA`), [`components/sections/Testimonials.tsx`](file:///d:/RYZE%20WEBSITE/components/sections/Testimonials.tsx) | ⚠️ Marked NA (Needs confirmation if hidden) |
-| **3.7 Latest Insights** | 5 Categories (Branding, Business Growth, Creative & Design, Digital Marketing, Content Strategy) | [`data/siteData.ts`](file:///d:/RYZE%20WEBSITE/data/siteData.ts) (`ARTICLES_DATA`), [`components/sections/LatestInsights.tsx`](file:///d:/RYZE%20WEBSITE/components/sections/LatestInsights.tsx) | 🟡 Categories added (Articles pending) |
+| **3.1 Hero Section** | **Headline:** "From Brand Recognition to Business Conversion."<br/>**CTAs:** "Let's Turn Your Brand Into Your Competitive Edge" (`/contact`) & "Explore Our Creative Work" (`/work`) | [`components/sections/IntroSequence.tsx`](file:///d:/RYZE%20WEBSITE/components/sections/IntroSequence.tsx) | ✅ Ingested |
+| **3.2 Company Introduction** | What Ryzeworks does, 6 Target Industries, 6 Key Differentiators, Positioning statement | [`components/sections/WhatWeDo.tsx`](file:///d:/RYZE%20WEBSITE/components/sections/WhatWeDo.tsx), [`app/about/page.tsx`](file:///d:/RYZE%20WEBSITE/app/about/page.tsx) | ✅ Ingested |
+| **3.3 Trusted By / Clients** | 10 Client Names: `Velve unisex salon`, `Eththisai`, `Happy Break`, `Hair Mechanix`, `SAS Fitness`, `Reybha Couture`, `MRL solutions`, `Sri Pragyaa CA institute`, `Narchuvai foods`, `Studio madras` | [`data/siteData.ts`](file:///d:/RYZE%20WEBSITE/data/siteData.ts) (`TRUSTED_CLIENTS`), [`components/sections/TrustedBy.tsx`](file:///d:/RYZE%20WEBSITE/components/sections/TrustedBy.tsx) | ✅ Ingested (Logos pending) |
+| **3.4 Homepage Services** | All 10 Services linking via `"Explore Service →"` to `/services/[slug]` | [`data/siteData.ts`](file:///d:/RYZE%20WEBSITE/data/siteData.ts), [`components/sections/WhatWeDo.tsx`](file:///d:/RYZE%20WEBSITE/components/sections/WhatWeDo.tsx), Supabase `services` | ✅ Ingested |
+| **3.5 Featured Projects** | 4 Candidate Projects: `Narchuvai Foods`, `Sri Pragyaa`, `Eththisai`, `China India Business Bridge (CIBB)` | [`data/siteData.ts`](file:///d:/RYZE%20WEBSITE/data/siteData.ts), [`components/sections/FeaturedWork.tsx`](file:///d:/RYZE%20WEBSITE/components/sections/FeaturedWork.tsx), Supabase `projects` | ✅ Ingested |
+| **3.6 Testimonials** | Marked `N/A — Testimonials, as supplied. Hide homepage section.` | [`app/page.tsx`](file:///d:/RYZE%20WEBSITE/app/page.tsx) (Hidden), [`components/layout/Navbar.tsx`](file:///d:/RYZE%20WEBSITE/components/layout/Navbar.tsx) | ✅ Hidden |
+| **3.7 Latest Insights** | Marked `N/A` on homepage (`Articles` available on `/insights` per Section 10) | [`app/page.tsx`](file:///d:/RYZE%20WEBSITE/app/page.tsx) (Hidden on home) | ✅ Hidden |
 
 ---
 
-### Section 4: About Page `[STATUS: 🟡 PARTIALLY INGESTED — PENDING TEAM & STATS]`
-
-> **Client Document Source:** `section 3,4,5.pdf`
+### Section 4: About Page `[STATUS: ✅ INGESTED PER SRS v0.2]`
 
 | SRS Field | Content Received / Status | Destination Codebase File(s) | Status |
 | :--- | :--- | :--- | :--- |
-| **Company Narrative & Why Established** | Redefining creativity and marketing in the Indian market; challenging conventions | [`app/about/page.tsx`](file:///d:/RYZE%20WEBSITE/app/about/page.tsx) | ✅ Ingested |
+| **Company Narrative & Why Established** | Redefining creativity and marketing in India; challenging conventions | [`app/about/page.tsx`](file:///d:/RYZE%20WEBSITE/app/about/page.tsx) | ✅ Ingested |
 | **Mission & Vision** | Mission: Redefine standards & empower talent. Vision: Build pioneering Creative Infrastructure | [`app/about/page.tsx`](file:///d:/RYZE%20WEBSITE/app/about/page.tsx) | ✅ Ingested |
-| **8 Core Values** | 1. Think Beyond Convention, 2. Ownership in Everything, 3. Integrity Over Convenience, 4. People Before Hierarchy, 5. Create With Purpose, 6. Courage to Create Differently, 7. Grow Through Learning, 8. Collective Progress | [`app/about/page.tsx`](file:///d:/RYZE%20WEBSITE/app/about/page.tsx) | ✅ Ingested |
-| **Positioning** | Current: Creative & Marketing Agency. Long-term: Creative Infrastructure | [`app/about/page.tsx`](file:///d:/RYZE%20WEBSITE/app/about/page.tsx) | ✅ Ingested |
-| **7 Key Differentiators** | Strategy Before Aesthetics, Cinematic Excellence, Marketing with Business Intent, People-Centred Culture, etc. | [`app/about/page.tsx`](file:///d:/RYZE%20WEBSITE/app/about/page.tsx) | ✅ Ingested |
-| **Leadership / Team Profiles** | Director Shanmuga Priya G named; *other team members, photos, bios, LinkedIn links not sent* | [`app/about/page.tsx`](file:///d:/RYZE%20WEBSITE/app/about/page.tsx) | ❌ PENDING FROM CLIENT |
-| **Company Statistics** | *No verified metrics/numbers provided* | [`app/about/page.tsx`](file:///d:/RYZE%20WEBSITE/app/about/page.tsx) | ❌ PENDING FROM CLIENT |
+| **8 Core Values** | 1–8 values displayed (`Think Beyond Convention` to `Collective Progress`) | [`app/about/page.tsx`](file:///d:/RYZE%20WEBSITE/app/about/page.tsx) | ✅ Ingested |
+| **Positioning & Differentiators** | Current: Creative & Marketing Agency. Long-term: Creative Infrastructure | [`app/about/page.tsx`](file:///d:/RYZE%20WEBSITE/app/about/page.tsx) | ✅ Ingested |
+| **Leadership** | **Shanmuga Priya G — Director, CEO** | [`app/about/page.tsx`](file:///d:/RYZE%20WEBSITE/app/about/page.tsx), [`data/siteData.ts`](file:///d:/RYZE%20WEBSITE/data/siteData.ts) | ✅ Ingested |
 
 ---
 
-### Sections 5 & 6: Services & Individual Service Pages `[STATUS: 🟡 SERVICE CATALOGUE OUTLINED]`
-
-> **Client Document Source:** `section 3,4,5.pdf`
+### Sections 5 & 6: Services & Individual Service Pages `[STATUS: ✅ INGESTED PER SRS v0.2]`
 
 | SRS Field | Content Received / Status | Destination Codebase File(s) | Status |
 | :--- | :--- | :--- | :--- |
-| **10 Service Names & Short Descriptions** | Outlined: Video Production, Social Media Handling, Branding, Creative & Design, Influencer Mktg, Performance Mktg, Website Building, Ad Films, Creative Strategy, Content Creation | [`app/services/page.tsx`](file:///d:/RYZE%20WEBSITE/app/services/page.tsx), [`data/siteData.ts`](file:///d:/RYZE%20WEBSITE/data/siteData.ts) | 🟡 Outlined |
-| **Detailed Deliverables per Service** | *Not provided yet (needs bulleted deliverable list for each service)* | [`components/services/ServiceCapabilityCard.tsx`](file:///d:/RYZE%20WEBSITE/components/services/ServiceCapabilityCard.tsx) | ❌ PENDING FROM CLIENT |
-| **Process / Workflow Stages** | *Not provided yet (needs workflow step breakdown)* | [`app/services/[slug]/page.tsx`](file:///d:/RYZE%20WEBSITE/app/services/[slug]/page.tsx) | ❌ PENDING FROM CLIENT |
-| **Technologies & Tools Used** | *Not provided yet* | [`app/services/[slug]/page.tsx`](file:///d:/RYZE%20WEBSITE/app/services/[slug]/page.tsx) | ❌ PENDING FROM CLIENT |
-| **Related Projects per Service** | *Not provided yet* | Supabase table: `project_services` | ❌ PENDING FROM CLIENT |
+| **10 Service Pages** (`/services/[slug]`) | Full Category, Problem/Client Need, Target Clients, Ryzeworks Approach, 4-Step Proposed Process, Typical Deliverables, and CTA (`Discuss Your Project → /contact`) for all 10 services | [`app/services/page.tsx`](file:///d:/RYZE%20WEBSITE/app/services/page.tsx), [`app/services/[slug]/page.tsx`](file:///d:/RYZE%20WEBSITE/app/services/[slug]/page.tsx), [`data/siteData.ts`](file:///d:/RYZE%20WEBSITE/data/siteData.ts), Supabase `services` | ✅ Ingested |
 
 ---
 
-### Sections 7 & 8: Projects, Work & Case Studies
-| SRS Field Requested | Destination Codebase File(s) | Destination Database / Storage |
+### Sections 7 & 8: Projects, Work & Case Studies `[STATUS: ✅ INGESTED PER SRS v0.2]`
+| SRS Field Requested | Destination Codebase File(s) | Destination Database / Status |
 | :--- | :--- | :--- |
-| **Full Portfolio Projects Listing** | `app/projects/page.tsx`, `app/work/page.tsx`, `app/projects/ProjectsClient.tsx` | Supabase table: `projects` |
-| **Project Details** (Description, requirement, contribution, URL, year) | `app/projects/[slug]/page.tsx` | Supabase table: `projects` |
-| **Project Media** (Hero image, gallery, videos) | `components/projects/ProjectDetailHero.tsx` | `public/images/projects/` |
-| **Case Study Deep-Dives** | `app/case-studies/page.tsx`, `app/case-studies/[slug]/page.tsx` | Supabase table: `case_studies` |
-| **Challenge, Strategy, Execution, Results** | `app/case-studies/[slug]/page.tsx`, `data/siteData.ts` (`CASE_STUDIES`) | `case_studies` columns |
-| **Verified Metrics & Data Points** | `components/sections/CaseStudies.tsx` | `case_studies.results` |
-| **NDA & Confidentiality Filtering** | `supabase/schema.sql` (RLS policies) | Filter: `status = 'published'` & `is_verified = true` |
+| **Projects Listing & Detail** (`Narchuvai Foods`, `Sri Pragyaa`, `Eththisai`, `CIBB`) | [`app/projects/page.tsx`](file:///d:/RYZE%20WEBSITE/app/projects/page.tsx), [`app/projects/[slug]/page.tsx`](file:///d:/RYZE%20WEBSITE/app/projects/[slug]/page.tsx) | ✅ Ingested in Supabase `projects` & `project_services` |
+| **Case Study Narrative** (`Narchuvai Foods` in-progress draft) | [`app/case-studies/page.tsx`](file:///d:/RYZE%20WEBSITE/app/case-studies/page.tsx), [`app/case-studies/[slug]/page.tsx`](file:///d:/RYZE%20WEBSITE/app/case-studies/[slug]/page.tsx) | ✅ Ingested in Supabase `case_studies` |
 
 ---
 
-### Section 9: Testimonials Page
-| SRS Field Requested | Destination Codebase File(s) | Destination Database / Storage |
-| :--- | :--- | :--- |
-| **Approved Testimonials Grid** | `app/testimonials/page.tsx`, `app/testimonials/TestimonialCard.tsx` | Supabase: `testimonials` (`status = 'approved'`) |
-| **Public Submission Form** | `app/testimonials/TestimonialsSubmissionForm.tsx`, `app/api/testimonials/route.ts` | Inserts into `testimonials` with `status = 'pending'` |
-| **Admin Moderation & Verification** | `app/admin/testimonials/page.tsx`, `app/admin/testimonials/actions.ts` | Admin CRUD (Approve / Reject / Toggle Verified) |
+### Section 9: Testimonials Page `[STATUS: ⛔ N/A — HIDDEN FROM NAV/FOOTER/HOME]`
+- Marked `N/A` in `Ryzeworks_SRS_Updated.pdf`. Removed from `Navbar`, `Footer`, `Home`, and `sitemap.ts`; placeholder rows quarantined in Supabase.
 
 ---
 
-### Section 10: Insights / Blog / Articles
-| SRS Field Requested | Destination Codebase File(s) | Destination Database / Storage |
-| :--- | :--- | :--- |
-| **Articles Directory & Filter** | `app/insights/page.tsx`, `app/insights/InsightsClient.tsx` | Supabase table: `articles` (`status = 'published'`) |
-| **Article Detail Page** (Markdown/HTML content, reading time, SEO) | `app/insights/[slug]/page.tsx` | `articles.content`, `articles.seo_title` |
-| **Admin Article Publishing Desk** | `app/admin/articles/page.tsx`, `app/admin/articles/ArticleEditorForm.tsx` | Full Server Actions: `createArticle`, `updateArticle` |
-| **Reports (Downloadable Gated Research)** | `app/reports/page.tsx`, `data/reportsData.ts` | Lead capture via `components/reports/ReportDownloadForm.tsx` |
-| **Resources & Playbooks** | `app/resources/page.tsx`, `data/resourcesData.ts` | Lead capture via `components/resources/ResourceDownloadForm.tsx` |
+### Section 10: Insights / Blog / Articles `[STATUS: ✅ INGESTED PER SRS v0.2]`
+- 5 Categories (`Branding`, `Business Growth`, `Creative & Design`, `Digital Marketing`, `Content Strategy`) and 3 full article drafts ingested into [`data/siteData.ts`](file:///d:/RYZE%20WEBSITE/data/siteData.ts), [`app/insights/InsightsClient.tsx`](file:///d:/RYZE%20WEBSITE/app/insights/InsightsClient.tsx), and Supabase `articles`.
 
 ---
 
-### Sections 11 & 12: Ryze AI & AI Lab
-| SRS Field Requested | Destination Codebase File(s) | Destination Database / Engine |
-| :--- | :--- | :--- |
-| **Product Overview & Capabilities** | `app/ai/page.tsx`, `components/sections/RyzeAIPanel.tsx` | Gemini 3.6 Flash |
-| **3D AI Neural Core Visualizer** | `components/ai/AiNeuralCore3D.tsx` | Three.js / WebGL |
-| **AI Project Advisor / Consultation Chat** | `app/api/ai/chat/route.ts` | Grounded RAG with Supabase `knowledge_documents` |
-| **AI Brief Generator** | `app/api/ai/brief/route.ts` | Generates AI scope & saves to `leads.ai_brief` |
-| **Semantic Knowledge Search** | `app/api/ai/search/route.ts` | Vector search via `match_knowledge()` RPC (`pgvector`) |
-| **AI Lab Initiatives & Research** | `app/ai/lab/page.tsx` | Static lab projects & experiments |
+### Sections 11 & 12: Ryzeworks AI & AI Lab `[STATUS: ⛔ N/A — HIDDEN FROM NAV/FOOTER/HOME]`
+- Marked `N/A` in `Ryzeworks_SRS_Updated.pdf`. Removed from `Navbar`, `Footer`, `Home`, and `sitemap.ts`.
 
 ---
 
-### Section 13: Careers Page
-| SRS Field Requested | Destination Codebase File(s) | Destination Database / Storage |
-| :--- | :--- | :--- |
-| **Culture, Perks & Work Model** | `app/careers/page.tsx` | Static culture & benefit cards |
-| **Open Positions Listing** | `app/careers/CareerRoleCard.tsx` | Supabase table: `career_roles` (`status = 'published'`) |
+### Section 13: Careers Page `[STATUS: ✅ INGESTED PER SRS v0.2]`
+- 4 Chennai roles (`Business Development Executive`, `Video Editor`, `Graphic Designer`, `Content Writer`) with Required Skills, Responsibilities, Preferred Skills, and 4-stage Application Process ingested into [`app/careers/page.tsx`](file:///d:/RYZE%20WEBSITE/app/careers/page.tsx) and Supabase `career_roles`.
+
+---
+
+### Section 14: Contact Page `[STATUS: ✅ INGESTED PER SRS v0.2]`
+- Updated [`app/contact/page.tsx`](file:///d:/RYZE%20WEBSITE/app/contact/page.tsx) with Section 14 headline, 10-service dropdown, required/optional fields, Privacy notice consent, `?type=partnership` routing, and official auto-reply confirmation message.
+
+---
+
+### Section 15: Partnerships Page `[STATUS: ✅ INGESTED PER SRS v0.2]`
+- Updated [`app/partners/page.tsx`](file:///d:/RYZE%20WEBSITE/app/partners/page.tsx) with 4 partnership tracks, eligibility, benefits, 4-step workflow, and CTA `Explore a Partnership → /contact?type=partnership`.
+
+---
+
+### Sections 16 & 17: Advertise / Media Kit & Social Media `[STATUS: ⛔ N/A — REMOVED / TEMPORARILY HIDDEN]`
+- Removed `Advertise` and `Media Kit` links and temporarily hid social media links from [`components/layout/Footer.tsx`](file:///d:/RYZE%20WEBSITE/components/layout/Footer.tsx) and `sitemap.ts`.
 | **Application Submission Form** | `app/careers/page.tsx`, `app/api/careers/apply/route.ts` | Supabase table: `job_applications` |
 | **Resume Upload Storage** | `app/api/careers/apply/route.ts` | Supabase Storage Bucket: `resumes` (Private RLS) |
 | **Admin Hiring Desk** | `app/admin/careers/page.tsx`, `app/admin/careers/ApplicationsDeskClient.tsx` | Admin management (`submitted`, `reviewing`, `hired`) |

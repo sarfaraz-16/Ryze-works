@@ -152,7 +152,7 @@ export default function AboutPage() {
                 Established in 2025, Ryzeworks operates as the creative and brand innovation arm of AINTRIX Global Pvt. Ltd., headquartered in Chennai, Tamil Nadu.
               </p>
               <div className="space-y-2 text-xs text-zinc-400 font-mono">
-                <div><strong className="text-white">Director:</strong> Shanmuga Priya G</div>
+                <div><strong className="text-white">Leadership:</strong> Shanmuga Priya G — Director, CEO</div>
                 <div><strong className="text-white">Founded:</strong> 2025</div>
                 <div><strong className="text-white">Headquarters:</strong> Mandaveli, Chennai, Tamil Nadu - 600028</div>
               </div>
@@ -165,7 +165,7 @@ export default function AboutPage() {
                 </div>
                 <div>
                   <h3 className="text-base font-bold text-white">Shanmuga Priya G</h3>
-                  <span className="text-xs text-violet-400 font-mono">Director, Ryzeworks</span>
+                  <span className="text-xs text-violet-400 font-mono">Director, CEO — Ryzeworks</span>
                 </div>
               </div>
               <p className="text-xs text-zinc-300 leading-relaxed italic">

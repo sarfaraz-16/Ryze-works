@@ -16,12 +16,12 @@ export const ClosingCTA: React.FC = () => {
   const arrowRef = useRef<HTMLDivElement>(null);
   
   const marqueeItems = [
-    "AI-NATIVE ARCHITECTURE",
-    "10X VELOCITY",
-    "ZERO BLOAT",
-    "FULL-STACK CRAFT",
-    "COMPOUNDING VALUE",
-    "CATEGORY LEADERSHIP"
+    "BRAND STRATEGY",
+    "VIDEO PRODUCTION",
+    "CREATIVE DIRECTION",
+    "PERFORMANCE MARKETING",
+    "DIGITAL EXPERIENCES",
+    "CREATIVE INFRASTRUCTURE"
   ];
 
   useEffect(() => {
@@ -129,16 +129,16 @@ export const ClosingCTA: React.FC = () => {
           {/* Agency Metadata & Availability */}
           <div className="text-xs font-mono tracking-widest uppercase text-emerald-400 flex items-center justify-center gap-2 mb-8">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#10b981]" />
-            ACCEPTING SELECT Q4 2026 PROJECTS
+            VISION INTO INFLUENCE · CREATIVITY INTO DISTINCTION
           </div>
 
           {/* Giant Display Typography */}
           <div className="flex flex-col items-center justify-center gap-2 md:gap-4 mb-16 relative pointer-events-none">
-            <h2 className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter leading-[0.95] text-white uppercase text-center">
-              HAVE A VISION?
+            <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[0.95] text-white uppercase text-center">
+              LET&apos;S TURN YOUR BRAND
             </h2>
-            <h2 className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter leading-[0.95] uppercase text-center bg-gradient-to-r from-white via-[#c7d2fe] to-[#7042FF] bg-clip-text text-transparent">
-              LET&apos;S BUILD IT.
+            <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[0.95] uppercase text-center bg-gradient-to-r from-white via-[#c7d2fe] to-[#7042FF] bg-clip-text text-transparent">
+              INTO YOUR EDGE.
             </h2>
           </div>
 
@@ -147,7 +147,7 @@ export const ClosingCTA: React.FC = () => {
             <Link href="/contact" className="block relative group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7042FF] rounded-full" aria-label="Start a project">
               <div className="w-36 h-36 md:w-44 md:h-44 rounded-full bg-[#120a2e]/90 border-2 border-[#7042FF]/40 shadow-[0_0_40px_rgba(112,66,255,0.25)] hover:border-[#38bdf8] hover:shadow-[0_0_60px_rgba(56,189,248,0.35)] transition-all duration-300 flex flex-col items-center justify-center">
                 <span className="text-[12px] font-mono tracking-widest text-slate-200 font-semibold group-hover:text-white uppercase mb-2">
-                  START
+                  ENQUIRE
                 </span>
                 {/* Center dot/pivot */}
                 <div className="relative flex items-center justify-center w-8 h-8 rounded-full bg-white/10 group-hover:bg-[#38bdf8]/30 transition-colors">
@@ -164,8 +164,8 @@ export const ClosingCTA: React.FC = () => {
           </div>
 
           {/* Quick-access email */}
-          <a href="mailto:hello@ryzeworks.com" className="text-slate-400 hover:text-white hover:underline underline-offset-4 transition-colors font-mono text-sm tracking-wide z-20 relative">
-            HELLO@RYZEWORKS.COM
+          <a href="mailto:teamryzeworks@gmail.com" className="text-slate-400 hover:text-white hover:underline underline-offset-4 transition-colors font-mono text-sm tracking-wide z-20 relative">
+            TEAMRYZEWORKS@GMAIL.COM
           </a>
           
         </div>

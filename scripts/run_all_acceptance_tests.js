@@ -16,7 +16,7 @@ const admin = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE_RO
 
 const anon = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 
-const BASE_URL = "http://localhost:3000";
+const BASE_URL = process.env.BASE_URL || "http://localhost:3000";
 
 async function runTestA() {
   console.log("\n================================================================================");
@@ -94,33 +94,33 @@ async function runTestB() {
   }
   console.log(`  ✓ Verified: ${psData.length} project-to-service links verified in database.`);
 
-  // 2. Verify Strategy discipline links to NOSTIC
-  const strategyLinks = psData.filter((r) => r.services?.slug === "strategy");
-  const hasNosticStrategy = strategyLinks.some((r) => r.projects?.slug === "nostic");
-  if (!hasNosticStrategy) {
-    throw new Error("Test B: Strategy service is not linked to NOSTIC project");
+  // 2. Verify Branding discipline links to Narchuvai Foods
+  const brandingLinks = psData.filter((r) => r.services?.slug === "branding");
+  const hasNarchuvaiBranding = brandingLinks.some((r) => r.projects?.slug === "narchuvai-foods");
+  if (!hasNarchuvaiBranding) {
+    throw new Error("Test B: Branding service is not linked to Narchuvai Foods project");
   }
-  console.log("  ✓ Verified: Strategy service links to NOSTIC in database junction.");
+  console.log("  ✓ Verified: Branding service links to Narchuvai Foods in database junction.");
 
   // 3. Verify live route dynamic rendering
-  console.log("  2. Verifying dynamic project rendering on live /services/strategy route...");
-  const strategyRes = await fetch(`${BASE_URL}/services/strategy`);
-  const strategyHtml = await strategyRes.text();
+  console.log("  2. Verifying dynamic project rendering on live /services/branding route...");
+  const brandingRes = await fetch(`${BASE_URL}/services/branding`);
+  const brandingHtml = await brandingRes.text();
 
-  if (!strategyHtml.includes("FEATURED CLIENT WORKS") || !strategyHtml.includes("NOSTIC")) {
-    throw new Error("Test B: /services/strategy does not render dynamically linked NOSTIC project");
+  if (!brandingHtml.includes("RELEVANT PORTFOLIO WORK") || !brandingHtml.includes("Narchuvai Foods")) {
+    throw new Error("Test B: /services/branding does not render dynamically linked Narchuvai Foods project");
   }
-  console.log("  ✓ Verified: /services/strategy dynamically displays linked NOSTIC project card.");
+  console.log("  ✓ Verified: /services/branding dynamically displays linked Narchuvai Foods project card.");
 
-  // 4. Verify Marketing discipline links to ZEPTO
-  console.log("  3. Verifying dynamic project rendering on live /services/marketing route...");
-  const marketingRes = await fetch(`${BASE_URL}/services/marketing`);
-  const marketingHtml = await marketingRes.text();
+  // 4. Verify Video Production discipline links to Narchuvai Foods
+  console.log("  3. Verifying dynamic project rendering on live /services/video-production route...");
+  const videoRes = await fetch(`${BASE_URL}/services/video-production`);
+  const videoHtml = await videoRes.text();
 
-  if (!marketingHtml.includes("FEATURED CLIENT WORKS") || !marketingHtml.includes("ZEPTO")) {
-    throw new Error("Test B: /services/marketing does not render dynamically linked ZEPTO project");
+  if (!videoHtml.includes("RELEVANT PORTFOLIO WORK") || !videoHtml.includes("Narchuvai Foods")) {
+    throw new Error("Test B: /services/video-production does not render dynamically linked Narchuvai Foods project");
   }
-  console.log("  ✓ Verified: /services/marketing dynamically displays linked ZEPTO project card.");
+  console.log("  ✓ Verified: /services/video-production dynamically displays linked Narchuvai Foods project card.");
   return true;
 }
 
@@ -130,24 +130,24 @@ async function runTestC() {
   console.log("================================================================================");
 
   // 1. Grounded query
-  console.log("  1. Testing Grounded Vector Retrieval (Nostic Branding)...");
+  console.log("  1. Testing Grounded Vector Retrieval (Narchuvai Foods)...");
   const groundedRes = await fetch(`${BASE_URL}/api/ai/chat`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ message: "Tell me about Nostic's branding" }),
+    body: JSON.stringify({ message: "Tell me about Narchuvai Foods branding and storytelling" }),
   });
   const groundedData = await groundedRes.json();
   if (!groundedRes.ok || !groundedData.content) {
     throw new Error("Test C: Grounded query failed");
   }
   const contentLower = groundedData.content.toLowerCase();
-  if (!contentLower.includes("nostic")) {
-    throw new Error("Test C: Grounded response missing Nostic context");
+  if (!contentLower.includes("narchuvai")) {
+    throw new Error("Test C: Grounded response missing Narchuvai Foods context");
   }
   const hasCitation =
-    groundedData.content.includes("/case-studies/nostic-transformation") ||
-    groundedData.content.includes("/projects/nostic") ||
-    groundedData.sources?.some((s) => s.includes("nostic"));
+    groundedData.content.includes("/case-studies/narchuvai-foods-heritage-storytelling") ||
+    groundedData.content.includes("/projects/narchuvai-foods") ||
+    groundedData.sources?.some((s) => s.includes("narchuvai"));
   if (!hasCitation) {
     throw new Error("Test C: Grounded response missing citation link");
   }

@@ -11,8 +11,8 @@ import { Article } from "@/types";
 export const revalidate = 3600;
 
 export const metadata = {
-  title: "Insights, Research & Perspectives | RYZE WORKS",
-  description: "Ideas, research and perspectives driving growth for modern brands building in the AI era."
+  title: "Insights & Perspectives | Ryzeworks",
+  description: "Ideas and perspectives on branding, business growth, creative & design, digital marketing, and content strategy."
 };
 
 export default async function InsightsPage() {
@@ -28,8 +28,10 @@ export default async function InsightsPage() {
           slug,
           title,
           category,
+          tags,
           read_time,
           summary,
+          content,
           cover_image,
           published_at
         `)
@@ -42,8 +44,10 @@ export default async function InsightsPage() {
           slug: a.slug,
           title: a.title,
           category: a.category,
-          readTime: a.read_time || "5 min read",
+          tags: a.tags || [],
+          readTime: a.read_time || "1 min read",
           summary: a.summary,
+          content: a.content,
           coverImage: a.cover_image,
           publishedAt: a.published_at || new Date().toISOString()
         }));
@@ -68,10 +72,10 @@ export default async function InsightsPage() {
             EDITORIAL &amp; PERSPECTIVES
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-bold leading-[1.08] tracking-[-0.01em] [word-spacing:0.1em] text-white mb-6">
-            Ideas, research and perspectives that drive growth.
+            Perspectives on branding, strategy and business growth.
           </h1>
           <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed max-w-2xl">
-            Thought leadership, technical architectural teardowns, and actionable agency playbooks for founders building in the AI era.
+            Practical frameworks and insights on brand positioning, content strategy, creative design, and digital marketing.
           </p>
         </div>
 

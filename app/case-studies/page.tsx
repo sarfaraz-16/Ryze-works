@@ -11,8 +11,8 @@ import { Sparkles, Award } from "lucide-react";
 export const revalidate = 3600;
 
 export const metadata = {
-  title: "Case Studies & Client Outcomes | RYZE WORKS",
-  description: "Deep dives into strategy, execution, and verified results for Nostic, Razorpay, and Simpl."
+  title: "Case Studies & Client Narratives | Ryzeworks",
+  description: "Deep dives into brand strategy, storytelling, and execution at Ryzeworks."
 };
 
 export default async function CaseStudiesPage() {
@@ -78,13 +78,13 @@ export default async function CaseStudiesPage() {
         <div className="max-w-3xl mb-12 sm:mb-16">
           <div className="text-[11px] font-mono text-[#B896FF] uppercase tracking-widest mb-3 font-medium flex items-center gap-2">
             <Sparkles className="w-3.5 h-3.5 text-[#B896FF]" />
-            VERIFIED CLIENT OUTCOMES
+            BRAND STORYTELLING &amp; STRATEGY
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-bold leading-[1.08] tracking-[-0.01em] [word-spacing:0.1em] text-white mb-6">
-            Deep dives into strategy, execution and results.
+            Deep dives into strategy, storytelling and execution.
           </h1>
           <p className="text-sm sm:text-base text-zinc-300 font-normal leading-relaxed max-w-2xl">
-            Every case study in this archive is tied to a real client engagement with verified consent and audited performance figures.
+            How Ryzeworks translates brand heritage, positioning, and audience insight into cohesive content and visual execution.
           </p>
         </div>
 
@@ -112,7 +112,7 @@ export default async function CaseStudiesPage() {
                 <div className="bg-violet-600/10 border border-violet-500/30 rounded-xl p-4 my-4 flex items-center gap-3 text-xs sm:text-sm font-mono text-violet-200 shadow-[0_0_15px_rgba(139,92,246,0.15)] mb-6">
                   <Award className="w-5 h-5 text-amber-400 shrink-0" />
                   <div>
-                    <span className="block text-[10px] text-violet-400 mb-0.5 tracking-widest uppercase font-semibold">Key Verified Impact</span>
+                    <span className="block text-[10px] text-violet-400 mb-0.5 tracking-widest uppercase font-semibold">Engagement Status &amp; Scope</span>
                     <span>{cs.results}</span>
                   </div>
                 </div>

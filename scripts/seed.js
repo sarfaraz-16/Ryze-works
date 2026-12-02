@@ -1,9 +1,11 @@
 const { createClient } = require("@supabase/supabase-js");
 const fs = require("fs");
+const path = require("path");
 
-const envContent = fs.readFileSync("d:\\RYZE WEBSITE\\.env.local", "utf8");
+const envPath = path.resolve(__dirname, "../.env.local");
+const envContent = fs.readFileSync(envPath, "utf8");
 const env = {};
-envContent.split("\n").forEach(l => {
+envContent.split("\n").forEach((l) => {
   const p = l.split("=");
   if (p.length >= 2) env[p[0].trim()] = p.slice(1).join("=").trim();
 });
@@ -14,289 +16,369 @@ const supabase = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE
 
 const SERVICES = [
   {
-    slug: "strategy",
-    name: "Strategy",
-    tagline: "THINK",
-    group_name: "Strategy",
-    description: "Strategy, research and positioning that create clarity.",
-    deliverables: [
-      "Brand Positioning & Architecture",
-      "Market & User Research",
-      "GTM Strategy",
-      "AI Opportunity Mapping"
-    ],
-    icon: "Brain",
+    slug: "video-production",
+    name: "Video Production",
+    tagline: "Content that brings your brand to life.",
+    group_name: "Experiences",
+    description:
+      "We produce high-quality short-form and long-form videos—from Reels and Shorts to YouTube and business content—covering everything from planning and shooting to editing and final delivery.",
+    deliverables: ["Reels", "Shorts", "YouTube videos", "Business videos"],
+    icon: "Video",
     display_order: 1,
     status: "published"
   },
   {
-    slug: "brand-creative",
-    name: "Brand + Creative",
-    tagline: "CREATE",
-    group_name: "Brand + Creative",
-    description: "Branding, design and content that builds impact.",
-    deliverables: [
-      "Visual Identity Systems",
-      "Design Systems & Guidelines",
-      "High-Impact Creative Content",
-      "Brand Collateral & Motion"
-    ],
-    icon: "PenTool",
+    slug: "social-media-handling",
+    name: "Social Media Handling",
+    tagline: "We keep your social presence active and consistent.",
+    group_name: "Marketing",
+    description:
+      "We manage the publishing side of your social media by scheduling and posting your content across the agreed platforms, while handling captions, hashtags and content coordination.",
+    deliverables: ["Publishing calendar", "Captions", "Hashtags", "Scheduled posts"],
+    icon: "Share2",
     display_order: 2,
     status: "published"
   },
   {
-    slug: "technology",
-    name: "Technology",
-    tagline: "BUILD",
-    group_name: "Technology",
-    description: "Digital products, web, AI and automation.",
-    deliverables: [
-      "Next.js & React Web Apps",
-      "Fullstack Supabase & Postgres",
-      "Custom AI Assistants & RAG",
-      "Mobile Applications"
-    ],
-    icon: "Code2",
+    slug: "branding",
+    name: "Branding",
+    tagline: "Build a brand people remember.",
+    group_name: "Brand + Creative",
+    description:
+      "We create meaningful brand identities that bring together strategy, positioning, messaging and visual identity—helping your brand establish a distinct and consistent presence.",
+    deliverables: ["Positioning", "Messaging", "Visual identity", "Brand guidelines"],
+    icon: "Sparkles",
     display_order: 3,
     status: "published"
   },
   {
-    slug: "marketing",
-    name: "Marketing",
-    tagline: "GROW",
-    group_name: "Marketing",
-    description: "Growth marketing, performance and optimization.",
-    deliverables: [
-      "Paid Performance Campaigns",
-      "Conversion Rate Optimization",
-      "Funnel & Data Analytics",
-      "Content & SEO Distribution"
-    ],
-    icon: "TrendingUp",
+    slug: "creative-design",
+    name: "Creative & Design",
+    tagline: "Ideas turned into compelling visuals.",
+    group_name: "Brand + Creative",
+    description:
+      "From social media creatives and posters to brochures, menus, standees, packaging and other digital or print assets, we design visuals that communicate your brand effectively.",
+    deliverables: ["Posters", "Social creatives", "Brochures & Menus", "Standees & Packaging designs"],
+    icon: "PenTool",
     display_order: 4,
     status: "published"
   },
   {
-    slug: "experiences",
-    name: "Experiences",
-    tagline: "ACTIVATE",
-    group_name: "Experiences",
-    description: "Campaigns and experiences that drive engagement.",
-    deliverables: [
-      "Interactive Web Experiences",
-      "Product Launch Activations",
-      "Immersive 3D & WebGL",
-      "Community Engagement Programs"
-    ],
-    icon: "Zap",
+    slug: "influencer-marketing",
+    name: "Influencer Marketing",
+    tagline: "The right creators. The right audience. The right execution.",
+    group_name: "Marketing",
+    description:
+      "We connect brands with relevant influencers, negotiate collaborations, coordinate creators and manage the campaign from start to finish—so you don't have to chase or coordinate multiple people.",
+    deliverables: ["Creator shortlist", "Collaboration coordination", "Campaign tracking"],
+    icon: "Users",
     display_order: 5,
+    status: "published"
+  },
+  {
+    slug: "performance-marketing",
+    name: "Performance Marketing",
+    tagline: "Turn attention into measurable results.",
+    group_name: "Marketing",
+    description:
+      "We plan, launch and optimise paid campaigns across platforms such as Meta and Google, focusing on meaningful outcomes like leads, enquiries, sales and customer acquisition.",
+    deliverables: ["Meta campaign setup", "Google campaign setup", "Optimisation and reports"],
+    icon: "TrendingUp",
+    display_order: 6,
+    status: "published"
+  },
+  {
+    slug: "website-building",
+    name: "Website Building",
+    tagline: "Your digital home, built to work for your brand.",
+    group_name: "Technology",
+    description:
+      "We design and build responsive, user-friendly websites for businesses—from landing pages and company websites to e-commerce and custom web experiences.",
+    deliverables: ["Landing pages", "Company websites", "E-commerce", "Custom web experiences"],
+    icon: "Code2",
+    display_order: 7,
+    status: "published"
+  },
+  {
+    slug: "ad-films-commercial-production",
+    name: "Ad Films & Commercial Cinematic Production",
+    tagline: "Big ideas deserve cinematic execution.",
+    group_name: "Experiences",
+    description:
+      "We conceptualise and produce commercial films that combine storytelling, visual direction and professional production to create memorable advertising content for brands.",
+    deliverables: ["Commercial films", "Ad films", "Agreed final cuts"],
+    icon: "Clapperboard",
+    display_order: 8,
+    status: "published"
+  },
+  {
+    slug: "creative-strategy-campaign",
+    name: "Creative Strategy & Campaign",
+    tagline: "One powerful idea. An entire campaign built around it.",
+    group_name: "Strategy",
+    description:
+      "We develop campaign concepts rooted in strategy and audience insight, then turn the core idea into a complete creative direction and, when required, take care of the execution from concept to completion.",
+    deliverables: ["Campaign concept", "Creative direction", "Execution plan"],
+    icon: "Target",
+    display_order: 9,
+    status: "published"
+  },
+  {
+    slug: "social-media-content-creation",
+    name: "Social Media Content Creation",
+    tagline: "Consistent content with a clear creative direction.",
+    group_name: "Brand + Creative",
+    description:
+      "We create platform-ready social content for brands, including Reels, posts, carousels, stories and other content formats—built around your brand, audience and communication goals.",
+    deliverables: ["Reels", "Posts", "Carousels", "Stories"],
+    icon: "Layers",
+    display_order: 10,
     status: "published"
   }
 ];
 
 const PROJECTS = [
   {
-    slug: "nostic",
-    title: "NOSTIC",
-    client: "Nostic Diagnostics",
-    category: "Branding, Website, Marketing",
-    industry: "Healthcare",
-    description: "Transforming next-generation diagnostic device hardware with an intuitive, trusted digital-first identity.",
-    hero_image: "/images/projects/nostic.jpg",
-    tags: ["Branding", "Next.js", "Hardware UX"],
+    slug: "narchuvai-foods",
+    title: "Narchuvai Foods",
+    client: "Narchuvai Foods",
+    category: "Brand Strategy, Content & Production",
+    industry: "Food & Consumer Products",
+    description:
+      "Ryzeworks partnered with Narchuvai to strengthen its digital brand presence by blending authentic Chettinad heritage with contemporary storytelling—communicating product authenticity, building consumer trust and driving product demand.",
+    hero_image: "/images/projects/narchuvai-foods.jpg",
+    tags: [
+      "Brand Strategy & Positioning",
+      "Market & Competitor Research",
+      "Content Strategy & Planning",
+      "Creative Direction",
+      "Scriptwriting & Storytelling",
+      "Video Production & Editing",
+      "Graphic Design",
+      "Social Media Management",
+      "Digital Marketing & Campaign Strategy"
+    ],
     is_featured: true,
     is_verified: true,
     status: "published"
   },
   {
-    slug: "zepto",
-    title: "ZEPTO",
-    client: "Zepto India",
-    category: "Branding, Campaign, Content",
-    industry: "E-commerce",
-    description: "End-to-end launch campaigns, brand identity expansion, and hyper-growth product storytelling across India.",
-    hero_image: "/images/projects/zepto.jpg",
-    tags: ["Campaign", "3D Art", "Growth Design"],
+    slug: "sri-pragyaa",
+    title: "Sri Pragyaa",
+    client: "Sri Pragyaa CA Institute",
+    category: "Storytelling & Content Planning",
+    industry: "Education",
+    description:
+      "Communicating founder philosophy, academy identity and aspirant-focused CA and CMA coaching education through structured storytelling scripts and content planning.",
+    hero_image: "/images/projects/sri-pragyaa.jpg",
+    tags: ["Storytelling Scripts", "Content Planning", "Education Brand"],
     is_featured: true,
     is_verified: true,
     status: "published"
   },
   {
-    slug: "yulu",
-    title: "YULU",
-    client: "Yulu Mobility",
-    category: "Branding, App, Campaign",
-    industry: "Mobility",
-    description: "Re-imagining urban clean mobility through smart IoT app experiences, visual systems, and urban fleet campaigns.",
-    hero_image: "/images/projects/yulu.jpg",
-    tags: ["Mobile UX", "IoT Platform", "EV Mobility"],
+    slug: "eththisai",
+    title: "Eththisai",
+    client: "Eththisai",
+    category: "Social Content & Event Communication",
+    industry: "Community & Events",
+    description:
+      "Communicating a global Tamil community and event initiatives through cohesive social content and structured event communication planning.",
+    hero_image: "/images/projects/eththisai.jpg",
+    tags: ["Social Content", "Event Communication", "Community"],
     is_featured: true,
     is_verified: true,
     status: "published"
   },
   {
-    slug: "cred",
-    title: "CRED",
-    client: "Dreamplug Technologies",
-    category: "Brand System, App, Campaign",
-    industry: "Fintech",
-    description: "Crafting iconic dark-mode fintech aesthetics, reward animations, and high-trust financial interfaces.",
-    hero_image: "/images/projects/cred.jpg",
-    tags: ["Fintech UI", "Design System", "Motion"],
+    slug: "china-india-business-bridge",
+    title: "China India Business Bridge (CIBB)",
+    client: "China India Business Bridge (CIBB)",
+    category: "Reel, Post & Story Planning",
+    industry: "Business Community",
+    description:
+      "Communicating community value and cross-border business-related content through structured Reel, post and story planning.",
+    hero_image: "/images/projects/cibb.jpg",
+    tags: ["Reel Planning", "Content Strategy", "Business Community"],
     is_featured: true,
-    is_verified: true,
-    status: "published"
-  },
-  {
-    slug: "simpl",
-    title: "SIMPL",
-    client: "Simpl Technologies",
-    category: "Branding, App, Campaign",
-    industry: "Fintech",
-    description: "Simplifying 1-tap checkout experiences, cardless credit interfaces, and user conversion funnels.",
-    hero_image: "/images/projects/simpl.jpg",
-    tags: ["Checkout UX", "Conversion Funnel", "Fintech"],
-    is_featured: true,
-    is_verified: true,
-    status: "published"
-  },
-  {
-    slug: "razorpay",
-    title: "RAZORPAY",
-    client: "Razorpay",
-    category: "Enterprise Fintech, Branding, Scale",
-    industry: "Fintech",
-    description: "Scaling national brand trust and enterprise financial awareness across India for 40M+ daily transactions.",
-    hero_image: "/images/projects/razorpay.jpg",
-    tags: ["Fintech", "Brand Architecture", "Scale"],
-    is_featured: false,
     is_verified: true,
     status: "published"
   }
 ];
 
+const PROJECT_SERVICE_MAPPINGS = [
+  {
+    project_slug: "narchuvai-foods",
+    service_slugs: [
+      "branding",
+      "creative-strategy-campaign",
+      "video-production",
+      "creative-design",
+      "social-media-handling",
+      "performance-marketing",
+      "social-media-content-creation"
+    ]
+  },
+  {
+    project_slug: "sri-pragyaa",
+    service_slugs: ["creative-strategy-campaign", "social-media-content-creation"]
+  },
+  {
+    project_slug: "eththisai",
+    service_slugs: ["social-media-content-creation", "creative-strategy-campaign"]
+  },
+  {
+    project_slug: "china-india-business-bridge",
+    service_slugs: ["social-media-content-creation", "video-production"]
+  }
+];
+
 const CASE_STUDIES = [
   {
-    slug: "nostic-transformation",
-    project_slug: "nostic",
-    client: "nostic",
-    title: "How Nostic transformed diagnostics with a digital-first brand experience.",
-    headline: "Transforming Diagnostics with Human-Centered Technology",
-    challenge: "Traditional medical diagnostic systems were opaque, clinical, and intimidating for patients.",
-    strategy: "Developed an approachable, luminous brand identity coupled with intuitive hardware-interfacing web software.",
-    execution: "Created unified industrial UI, clinician portal, and patient result mobile experiences with Next.js and Supabase.",
-    results: "+280% user engagement, certified FDA usability standards, and 12 hospital network deployments.",
-    accent_color: "from-blue-900/40 via-purple-900/20 to-slate-900/60",
-    hero_image: "/images/case-studies/diagnostic.jpg",
-    tag: "Diagnostics & Healthtech",
-    status: "published"
-  },
-  {
-    slug: "razorpay-scale",
-    project_slug: "razorpay",
-    client: "Razorpay",
-    title: "How Razorpay scaled brand trust and awareness across India.",
-    headline: "Scaling Enterprise Trust for India's Leading Payment Gateway",
-    challenge: "Expanding from developer-centric payments into national enterprise banking and payroll awareness.",
-    strategy: "High-octane design architecture emphasizing bulletproof stability, speed, and modern financial sovereignty.",
-    execution: "Interactive microsites, scalable brand asset libraries, and animated data storytelling for annual flagship summits.",
-    results: "Over 40M daily impressions, 35% lift in enterprise inbound leads, and benchmark visual standards.",
-    accent_color: "from-sky-950/60 via-indigo-950/40 to-slate-950/80",
-    hero_image: "/images/case-studies/razorpay-wide.jpg",
-    tag: "Payments Infrastructure",
-    status: "published"
-  },
-  {
-    slug: "simpl-engagement",
-    project_slug: "simpl",
-    client: "Simpl",
-    title: "How Simpl increased engagement through design and performance.",
-    headline: "Designing Frictionless 1-Tap Financial Journeys",
-    challenge: "High cart-abandonment on Indian e-commerce merchant checkouts requiring OTPs and multi-step verifications.",
-    strategy: "Zero-friction 1-tap checkout interaction design with lightning-fast biometric and predictive authentication.",
-    execution: "Ultra-lean SDK interfaces, instant feedback micro-interactions, and real-time merchant analytics dashboards.",
-    results: "99.4% checkout success rate, 1.8x repeat transaction frequency, and 26,000+ merchant integrations.",
-    accent_color: "from-emerald-950/60 via-teal-950/30 to-slate-950/80",
-    hero_image: "/images/case-studies/simpl-wide.jpg",
-    tag: "1-Tap Checkout UX",
+    slug: "narchuvai-foods-heritage-storytelling",
+    project_slug: "narchuvai-foods",
+    client: "Narchuvai Foods",
+    title: "Narchuvai Foods — Translating heritage into contemporary food storytelling.",
+    headline: "Connecting Chettinad Culinary Heritage with Modern Consumers",
+    challenge:
+      "Communicate authentic Chettinad-inspired heritage, product appeal (ghee, millet laddoos and health mix) and everyday relevance in social-first formats.",
+    strategy:
+      "Proposed content pillars around heritage, product preparation, ingredient storytelling and everyday consumption paired with short-form video concepts built on a clear narrative.",
+    execution: "Discovery -> content planning -> scripting -> shoot -> edit -> publishing.",
+    results:
+      "Draft narrative for a project in progress — verified campaign performance metrics will be published upon completion.",
+    accent_color: "from-amber-950/50 via-purple-950/30 to-slate-950/80",
+    hero_image: "/images/case-studies/narchuvai-wide.jpg",
+    tag: "Food & Consumer Products · In Progress",
     status: "published"
   }
 ];
 
 const ARTICLES = [
   {
-    slug: "future-of-brand-building-in-ai-world",
-    title: "The Future of Brand Building in an AI World",
+    slug: "why-a-brand-needs-more-than-consistent-posting",
+    title: "Why a brand needs more than consistent posting",
     category: "BRANDING",
-    read_time: "5 min read",
-    summary: "Why AI-native brands require dynamic generative visual systems rather than static corporate guidelines.",
+    read_time: "1 min read",
+    summary:
+      "A consistent posting schedule can keep a business visible, but visibility alone does not explain why customers should choose it.",
     cover_image: "/images/insights/branding.jpg",
-    content: "The landscape of brand building is undergoing a seismic shift. Traditional brand guidelines with rigid color palettes and static typography were built for a world of printed letterheads and fixed desktop viewports. Today, category-defining brands operate as living software systems that adapt in real time across conversational interfaces, dynamic media, and algorithmic feeds.\n\nAt Ryze Works, we design identity systems that are inherently fluid and AI-native. Rather than producing fixed guidelines, we engineer dynamic design tokens, algorithmic asset generation pipelines, and generative visual languages that scale effortlessly.",
-    tags: ["Branding", "Generative AI", "Design Systems"],
-    seo_title: "The Future of Brand Building in an AI World | RYZE WORKS",
-    seo_description: "Explore why modern AI-native brands require adaptive generative design systems.",
+    content:
+      "A consistent posting schedule can keep a business visible, but visibility alone does not explain why customers should choose it.\n\nStart with the audience, the problem the business solves and the promise it can deliver. Translate those decisions into messaging, visual identity and content pillars. Then measure whether the audience understands the offer and takes the intended next step.\n\nConsistency works best when it reinforces a clear position.",
+    tags: ["Branding", "Business Growth"],
+    seo_title: "Why a Brand Needs More Than Consistent Posting | Ryzeworks",
+    seo_description:
+      "Discover why visibility alone is not enough and how clear brand positioning turns consistent posting into measurable customer preference.",
     status: "published",
-    published_at: "2026-08-15T00:00:00Z"
+    published_at: "2026-12-01T00:00:00Z"
   },
   {
-    slug: "growth-strategies-that-actually-work-in-2026",
-    title: "Growth Strategies That Actually Work in 2026",
-    category: "GROWTH",
-    read_time: "6 min read",
-    summary: "A tactical breakdown of why programmatic distribution and AI-driven conversion loops outpace traditional paid acquisition.",
-    cover_image: "/images/insights/growth.jpg",
-    content: "Customer acquisition costs across Meta, Google, and traditional ad networks have surged significantly over the past 24 months. Brands relying purely on arbitrage and performance marketing without organic brand equity or automated retention funnels are seeing diminishing returns.\n\nModern growth engineering requires fusing product-led loops with high-velocity programmatic content distribution. In this deep dive, we outline our 4-stage growth framework that helped consumer brands achieve compounding retention with lower blended CAC.",
-    tags: ["Growth", "Performance Marketing", "Funnel Optimization"],
-    seo_title: "Growth Strategies That Actually Work in 2026 | RYZE WORKS",
-    seo_description: "Proven tactical growth strategies combining programmatic distribution and product loops.",
+    slug: "designing-content-around-business-objectives",
+    title: "Designing content around business objectives",
+    category: "CONTENT STRATEGY",
+    read_time: "1 min read",
+    summary: "Before producing a reel or graphic, identify what it should achieve.",
+    cover_image: "/images/insights/content-strategy.jpg",
+    content:
+      "Before producing a reel or graphic, identify what it should achieve. Awareness content introduces a problem or idea; consideration content explains value and answers objections; conversion content makes the next step clear.\n\nA balanced content plan connects these stages rather than treating every post as a sales pitch. Review performance against the purpose of each piece and use the findings to improve the next cycle.",
+    tags: ["Content Strategy", "Business Growth"],
+    seo_title: "Designing Content Around Business Objectives | Ryzeworks",
+    seo_description:
+      "Learn how to connect awareness, consideration, and conversion content around clear business goals rather than treating every post as a sales pitch.",
     status: "published",
-    published_at: "2026-08-22T00:00:00Z"
+    published_at: "2026-12-01T00:00:00Z"
   },
   {
-    slug: "how-ai-is-transforming-digital-products",
-    title: "How AI is Transforming Digital Products",
-    category: "TECHNOLOGY",
-    read_time: "7 min read",
-    summary: "From passive UI dashboards to proactive agentic workflows — how modern web applications are evolving.",
-    cover_image: "/images/insights/technology.jpg",
-    content: "For the last fifteen years, software design has centered around the CRUD paradigm — users navigate menus, fill out forms, and inspect tables. The rise of large language models and reasoning agents is fundamentally altering this user interface contract.\n\nNext-generation digital products are not passive dashboards; they are collaborative workspaces where intelligent agents anticipate user intent, synthesize fragmented datasets, and execute multi-step automations autonomously. Here is how we architect agent-native workflows using Next.js, Supabase pgvector, and Google Gemini.",
-    tags: ["AI", "Next.js", "Software Architecture", "UX"],
-    seo_title: "How AI is Transforming Digital Products | RYZE WORKS",
-    seo_description: "A deep architectural perspective on transitioning from CRUD dashboards to agentic software workflows.",
+    slug: "what-makes-a-website-a-useful-business-asset",
+    title: "What makes a website a useful business asset?",
+    category: "DIGITAL MARKETING",
+    read_time: "1 min read",
+    summary:
+      "A useful website helps visitors understand what a company does, whether it can solve their problem and how to get in touch.",
+    cover_image: "/images/insights/digital-marketing.jpg",
+    content:
+      "A useful website helps visitors understand what a company does, whether it can solve their problem and how to get in touch.\n\nClear service pages, relevant proof, accessible navigation and a simple enquiry process matter more than decorative complexity. Define the desired visitor action before designing the page, then measure whether users can complete it. A website should evolve as the business learns more about its customers.",
+    tags: ["Digital Marketing", "Business Growth"],
+    seo_title: "What Makes a Website a Useful Business Asset? | Ryzeworks",
+    seo_description:
+      "Explore how clear service pages, accessible navigation, and focused enquiry flows turn a company website into a practical business asset.",
     status: "published",
-    published_at: "2026-08-29T00:00:00Z"
-  },
-  {
-    slug: "from-idea-to-execution-for-startup-founders",
-    title: "From Idea To Execution for Startups Founders",
-    category: "BUSINESS",
-    read_time: "6 min read",
-    summary: "The practical 30-day playbook for early-stage founders navigating product definition, tech stack, and launch.",
-    cover_image: "/images/insights/business.jpg",
-    content: "The biggest pitfall facing technical founders is over-engineering before market validation. Conversely, non-technical founders often burn critical runway on fragmented agency contracts and unmaintainable nocode prototypes.\n\nAt Ryze Works, we guide founders through our proven 30-day MVP build sequence: defining the single core value metric, scaffolding an uncompromised fullstack foundation, integrating verified client proof, and launching with grounded intelligence.",
-    tags: ["Startups", "Product Strategy", "Founder Playbook"],
-    seo_title: "From Idea To Execution for Startups Founders | RYZE WORKS",
-    seo_description: "The complete 30-day roadmap for early-stage startup founders from concept to verified launch.",
-    status: "published",
-    published_at: "2026-09-04T00:00:00Z"
+    published_at: "2026-12-01T00:00:00Z"
   }
 ];
 
-const PROJECT_SERVICE_MAPPINGS = [
-  { project_slug: "nostic", service_slugs: ["strategy", "brand-creative", "technology"] },
-  { project_slug: "zepto", service_slugs: ["brand-creative", "marketing", "experiences"] },
-  { project_slug: "yulu", service_slugs: ["technology", "brand-creative", "marketing"] },
-  { project_slug: "cred", service_slugs: ["brand-creative", "technology"] },
-  { project_slug: "simpl", service_slugs: ["technology", "strategy", "marketing"] },
-  { project_slug: "razorpay", service_slugs: ["strategy", "brand-creative", "technology"] }
+const CAREER_ROLES = [
+  {
+    slug: "business-development-executive",
+    title: "Business Development Executive",
+    department: "Sales",
+    employment_type: "Full-time",
+    location: "Chennai",
+    badge: null,
+    status: "published"
+  },
+  {
+    slug: "video-editor",
+    title: "Video Editor",
+    department: "Creative",
+    employment_type: "Full-time",
+    location: "Chennai",
+    badge: null,
+    status: "published"
+  },
+  {
+    slug: "graphic-designer",
+    title: "Graphic Designer",
+    department: "Creative",
+    employment_type: "Full-time",
+    location: "Chennai",
+    badge: null,
+    status: "published"
+  },
+  {
+    slug: "content-writer",
+    title: "Content Writer",
+    department: "Marketing / Creative",
+    employment_type: "Full-time",
+    location: "Chennai",
+    badge: null,
+    status: "published"
+  }
 ];
 
 async function seed() {
-  console.log("=== STARTING DATABASE SEED ===");
+  console.log("=== STARTING RYZEWORKS SRS v0.2 DATABASE SYNC ===");
+
+  // 0. Archive / clean legacy demo placeholder records
+  const legacyServiceSlugs = ["strategy", "brand-creative", "technology", "marketing", "experiences"];
+  const legacyProjectSlugs = ["nostic", "zepto", "yulu", "cred", "simpl", "razorpay"];
+  const legacyCaseStudySlugs = ["nostic-transformation", "razorpay-scale", "simpl-engagement"];
+  const legacyArticleSlugs = [
+    "future-of-brand-building-in-ai-world",
+    "growth-strategies-that-actually-work-in-2024",
+    "growth-strategies-that-actually-work-in-2026",
+    "how-ai-is-transforming-digital-products",
+    "from-idea-to-execution-for-startup-founders"
+  ];
+  const legacyCareerSlugs = [
+    "senior-brand-designer",
+    "motion-designer",
+    "frontend-engineer",
+    "copywriter-strategist",
+    "project-manager",
+    "creative-intern"
+  ];
+
+  await supabase.from("case_studies").delete().in("slug", legacyCaseStudySlugs);
+  await supabase.from("projects").delete().in("slug", legacyProjectSlugs);
+  await supabase.from("services").delete().in("slug", legacyServiceSlugs);
+  await supabase.from("articles").delete().in("slug", legacyArticleSlugs);
+  await supabase.from("career_roles").update({ status: "archived" }).in("slug", legacyCareerSlugs);
+  // Quarantine unapproved / placeholder testimonials per SRS Section 3.6 & 9 (N/A)
+  await supabase.from("testimonials").update({ status: "rejected" }).neq("status", "rejected");
 
   // 1. Seed Services
-  console.log("Seeding services...");
+  console.log("Seeding 10 services...");
   const { data: seededServices, error: sErr } = await supabase
     .from("services")
     .upsert(SERVICES, { onConflict: "slug" })
@@ -304,16 +386,17 @@ async function seed() {
 
   if (sErr) {
     console.error("Error seeding services:", sErr);
-    return;
+    process.exit(1);
   }
   console.log(`Seeded ${seededServices.length} services.`);
 
-  // Create service slug -> id map
   const serviceMap = {};
-  seededServices.forEach(s => { serviceMap[s.slug] = s.id; });
+  seededServices.forEach((s) => {
+    serviceMap[s.slug] = s.id;
+  });
 
   // 2. Seed Projects
-  console.log("Seeding projects...");
+  console.log("Seeding 4 projects...");
   const { data: seededProjects, error: pErr } = await supabase
     .from("projects")
     .upsert(PROJECTS, { onConflict: "slug" })
@@ -321,13 +404,14 @@ async function seed() {
 
   if (pErr) {
     console.error("Error seeding projects:", pErr);
-    return;
+    process.exit(1);
   }
   console.log(`Seeded ${seededProjects.length} projects.`);
 
-  // Create project slug -> id map
   const projectMap = {};
-  seededProjects.forEach(p => { projectMap[p.slug] = p.id; });
+  seededProjects.forEach((p) => {
+    projectMap[p.slug] = p.id;
+  });
 
   // 3. Seed project_services
   console.log("Seeding project_services relationships...");
@@ -347,14 +431,10 @@ async function seed() {
     }
   }
 
-  // Delete existing project_services and re-insert for idempotency
   for (const p of seededProjects) {
     await supabase.from("project_services").delete().eq("project_id", p.id);
   }
-  const { error: psErr } = await supabase
-    .from("project_services")
-    .insert(projectServicesRows);
-
+  const { error: psErr } = await supabase.from("project_services").insert(projectServicesRows);
   if (psErr) {
     console.error("Error seeding project_services:", psErr);
   } else {
@@ -363,24 +443,21 @@ async function seed() {
 
   // 4. Seed Case Studies
   console.log("Seeding case studies...");
-  const caseStudiesRows = CASE_STUDIES.map(cs => {
-    const projectId = projectMap[cs.project_slug] || null;
-    return {
-      slug: cs.slug,
-      project_id: projectId,
-      client: cs.client,
-      title: cs.title,
-      headline: cs.headline,
-      challenge: cs.challenge,
-      strategy: cs.strategy,
-      execution: cs.execution,
-      results: cs.results,
-      accent_color: cs.accent_color,
-      hero_image: cs.hero_image,
-      tag: cs.tag,
-      status: cs.status
-    };
-  });
+  const caseStudiesRows = CASE_STUDIES.map((cs) => ({
+    slug: cs.slug,
+    project_id: projectMap[cs.project_slug] || null,
+    client: cs.client,
+    title: cs.title,
+    headline: cs.headline,
+    challenge: cs.challenge,
+    strategy: cs.strategy,
+    execution: cs.execution,
+    results: cs.results,
+    accent_color: cs.accent_color,
+    hero_image: cs.hero_image,
+    tag: cs.tag,
+    status: cs.status
+  }));
 
   const { data: seededCS, error: csErr } = await supabase
     .from("case_studies")
@@ -406,22 +483,37 @@ async function seed() {
     console.log(`Seeded ${seededArticles.length} articles.`);
   }
 
-  // 6. Verify row counts across all tables
-  console.log("\n=== VERIFYING FINAL ROW COUNTS ===");
-  const tables = ["services", "projects", "project_services", "case_studies", "articles"];
-  for (const t of tables) {
-    const { count, error } = await supabase.from(t).select("*", { count: "exact", head: true });
+  // 6. Seed Career Roles
+  console.log("Seeding career roles...");
+  const { data: seededCareers, error: cErr } = await supabase
+    .from("career_roles")
+    .upsert(CAREER_ROLES, { onConflict: "slug" })
+    .select("id, slug");
+
+  if (cErr) {
+    console.error("Error seeding career roles:", cErr);
+  } else {
+    console.log(`Seeded ${seededCareers.length} career roles.`);
+  }
+
+  // 7. Verify counts
+  console.log("\n=== VERIFYING FINAL PUBLISHED ROW COUNTS ===");
+  for (const t of ["services", "projects", "case_studies", "articles", "career_roles"]) {
+    const { count, error } = await supabase
+      .from(t)
+      .select("*", { count: "exact", head: true })
+      .eq("status", "published");
     if (error) {
       console.error(`Count ${t} error:`, error.message);
     } else {
-      console.log(`Table '${t}': ${count} rows (VERIFIED > 0)`);
+      console.log(`Table '${t}' (published): ${count} rows`);
     }
   }
 
   console.log("=== SEEDING COMPLETED SUCCESSFULLY ===");
 }
 
-seed().catch(err => {
+seed().catch((err) => {
   console.error("Fatal seed error:", err);
   process.exit(1);
 });

@@ -9,6 +9,14 @@ export interface Service {
   icon: string;
   description: string;
   deliverables: string[];
+  num?: string;
+  category?: string;
+  problem?: string;
+  targetClients?: string;
+  approach?: string;
+  process?: string[];
+  ctaText?: string;
+  ctaHref?: string;
 }
 
 export interface Project {
@@ -56,11 +64,13 @@ export interface Article {
   id: string;
   slug: string;
   title: string;
-  category: 'BRANDING' | 'GROWTH' | 'TECHNOLOGY' | 'BUSINESS';
+  category: string;
   readTime: string;
   summary: string;
   coverImage: string;
   publishedAt: string;
+  content?: string;
+  tags?: string[];
 }
 
 export interface LeadSubmission {

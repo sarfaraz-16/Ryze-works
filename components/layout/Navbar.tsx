@@ -22,11 +22,11 @@ export const Navbar: React.FC = () => {
 
   const navLinks = [
     { label: "HOME", href: "/" },
-    { label: "WORK", href: "/projects" },
+    { label: "WORK", href: "/work" },
     { label: "SERVICES", href: "/services" },
+    { label: "CASE STUDIES", href: "/case-studies" },
     { label: "INSIGHTS", href: "/insights" },
-    { label: "TESTIMONIALS", href: "/testimonials" },
-    { label: "AI", href: "/ai" },
+    { label: "CAREERS", href: "/careers" },
     { label: "ABOUT", href: "/about" },
     { label: "CONTACT", href: "/contact" }
   ];
@@ -37,7 +37,7 @@ export const Navbar: React.FC = () => {
         <div className="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
           {/* Brand Logo */}
           <Link href="/" className="text-white font-extrabold tracking-wider text-lg sm:text-xl font-sans hover:text-white transition-opacity select-none">
-            RYZE WORKS
+            RYZEWORKS
           </Link>
 
         {/* Desktop Navigation */}
@@ -66,7 +66,7 @@ export const Navbar: React.FC = () => {
         {/* Right CTA */}
         <div className="hidden sm:flex items-center">
           <Link
-            href="/start-a-project"
+            href="/contact"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-white tracking-wide bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 shadow-[0_0_20px_rgba(139,92,246,0.35)] hover:shadow-[0_0_25px_rgba(139,92,246,0.55)] transition-all"
           >
             START A PROJECT
@@ -111,7 +111,7 @@ export const Navbar: React.FC = () => {
               );
             })}
             <div className="pt-4 border-t border-white/10">
-              <Link href="/start-a-project" onClick={() => setMobileMenuOpen(false)}>
+              <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
                 <Button variant="primary" size="md" className="w-full">
                   START A PROJECT
                 </Button>

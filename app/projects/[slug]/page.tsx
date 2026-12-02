@@ -156,7 +156,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             <span className="opacity-50">•</span>
             <span className="flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5" />
-              Verified Consent
+              Ryzeworks Portfolio
             </span>
           </div>
 
@@ -170,12 +170,12 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
           <div className="bg-[#0B0813]/60 backdrop-blur-md border border-white/10 rounded-2xl p-6 mb-12 flex flex-wrap items-center gap-6 text-left">
             <div>
-              <div className="text-[11px] font-mono uppercase text-zinc-500 mb-1.5">Core Stack</div>
+              <div className="text-[11px] font-mono uppercase text-zinc-500 mb-1.5">Services &amp; Capabilities Provided</div>
               <div className="flex flex-wrap gap-2">
                 {project.tags.map((tag: string) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-mono bg-white/[0.05] border border-white/10 text-cyan-300"
+                    className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-mono bg-white/[0.05] border border-white/10 text-cyan-300"
                   >
                     {tag}
                   </span>
@@ -246,30 +246,20 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </div>
         )}
 
-        {/* Narrative: Challenge & Approach */}
-        <div className="max-w-4xl mx-auto space-y-12 my-12">
+        {/* Narrative: Scope & Approach */}
+        <div className="max-w-4xl mx-auto space-y-10 my-12">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-4 flex items-center gap-3">The Problem</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-4 flex items-center gap-3">Engagement Focus</h2>
             <p className="text-base sm:text-lg text-zinc-300 leading-relaxed font-sans">
-              Scaling a category-defining experience in {project.industry} required a brand architecture and digital product stack that balances radical visual distinctiveness with ultra-low latency and intuitive clarity.
+              {project.description}
             </p>
           </div>
 
           <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-4 flex items-center gap-3">The Architectural Solution</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-4 flex items-center gap-3">Ryzeworks Contribution</h2>
             <p className="text-base sm:text-lg text-zinc-300 leading-relaxed font-sans mb-6">
-              We mobilized a dedicated cross-functional pod across strategy, procedural design, and modern fullstack engineering (Next.js, Supabase, and real-time systems) to execute sprint-by-sprint deliverables.
+              Our engagement with {project.client} focuses on strategic clarity, audience-first storytelling, and consistent brand communication tailored to the {project.industry} sector.
             </p>
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.6)]" />
-                <span className="text-zinc-200">Zero-placeholder verified architecture</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.6)]" />
-                <span className="text-zinc-200">High-performance responsive design system</span>
-              </div>
-            </div>
           </div>
         </div>
 

@@ -14,6 +14,9 @@ export interface CareerRole {
   status: string;
   created_at?: string;
   updated_at?: string;
+  requiredSkills?: string;
+  responsibilities?: string;
+  preferredSkills?: string;
 }
 
 export function CareerRoleCard({ role }: { role: CareerRole }) {
@@ -148,14 +151,37 @@ export function CareerRoleCard({ role }: { role: CareerRole }) {
         <div className="pt-6 mt-6 border-t border-white/10 animate-in fade-in duration-200">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Role Metadata & Description */}
-            <div className="lg:col-span-6 space-y-6">
-              <div className="text-sm text-zinc-300 leading-relaxed font-sans mt-3 mb-6 space-y-4">
-                <p>
-                  Join our cross-functional studio partnering with category-defining brands to shape AI-native digital systems, brand identities, and high-velocity engineering solutions.
-                </p>
-                <p>
-                  In this role, you will collaborate directly with our design and engineering leadership, driving end-to-end execution with high autonomy and craft precision.
-                </p>
+            <div className="lg:col-span-6 space-y-5">
+              <div className="text-sm text-zinc-300 leading-relaxed font-sans space-y-4">
+                {role.responsibilities && (
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-[#B896FF] block mb-1">
+                      Responsibilities
+                    </span>
+                    <p>{role.responsibilities}</p>
+                  </div>
+                )}
+                {role.requiredSkills && (
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-[#B896FF] block mb-1">
+                      Required Skills
+                    </span>
+                    <p>{role.requiredSkills}</p>
+                  </div>
+                )}
+                {role.preferredSkills && (
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-[#B896FF] block mb-1">
+                      Preferred
+                    </span>
+                    <p>{role.preferredSkills}</p>
+                  </div>
+                )}
+                {!role.responsibilities && (
+                  <p>
+                    Work on meaningful brand and creative challenges, collaborate across disciplines and take ownership of work from idea to execution.
+                  </p>
+                )}
               </div>
 
               <div className="pt-2">

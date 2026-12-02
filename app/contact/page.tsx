@@ -1,48 +1,94 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
+import { SERVICES_DATA, SITE_CONTACT } from "@/data/siteData";
 import { Mail, MapPin, Phone, Loader2, CheckCircle2, Sparkles, Send } from "lucide-react";
 
 export default function ContactPage() {
+  const [enquiryType, setEnquiryType] = useState<"project" | "partnership">("project");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "",
     company: "",
-    serviceInterest: "Technology",
-    message: ""
+    serviceInterest: SERVICES_DATA[0]?.name || "Branding",
+    budget: "",
+    timeline: "",
+    attachmentNote: "",
+    message: "",
+    privacyConsent: false
   });
-  const [budget, setBudget] = useState("");
   const [loading, setLoading] = useState(false);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("type") === "partnership") {
+      setEnquiryType("partnership");
+      setFormData((prev) => ({ ...prev, serviceInterest: "Partnership / Collaboration" }));
+    }
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!formData.privacyConsent) {
+      setErrorMsg("Please agree to the privacy notice before submitting your enquiry.");
+      return;
+    }
+
     setLoading(true);
     setSuccessMsg(null);
     setErrorMsg(null);
+
+    const metaParts = [
+      formData.phone ? `Phone: ${formData.phone}` : null,
+      formData.budget ? `Budget: ${formData.budget}` : null,
+      formData.timeline ? `Timeline: ${formData.timeline}` : null,
+      formData.attachmentNote ? `Reference/Attachment: ${formData.attachmentNote}` : null
+    ].filter(Boolean);
+
+    const enrichedMessage =
+      metaParts.length > 0
+        ? `[${metaParts.join(" | ")}]\n\n${formData.message}`
+        : formData.message;
 
     try {
       const res = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData)
+        body: JSON.stringify({
+          type: enquiryType,
+          name: formData.name,
+          email: formData.email,
+          company: formData.company,
+          serviceInterest: formData.serviceInterest,
+          message: enrichedMessage,
+          source: enquiryType === "partnership" ? "/contact?type=partnership" : "/contact"
+        })
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to submit lead.");
-      setSuccessMsg(data.message || "Thank you! We have received your message.");
+      if (!res.ok) throw new Error(data.error || "Failed to submit enquiry.");
+
+      setSuccessMsg(SITE_CONTACT.autoReply);
       setFormData({
         name: "",
         email: "",
+        phone: "",
         company: "",
-        serviceInterest: "Technology",
-        message: ""
+        serviceInterest: enquiryType === "partnership" ? "Partnership / Collaboration" : SERVICES_DATA[0]?.name || "Branding",
+        budget: "",
+        timeline: "",
+        attachmentNote: "",
+        message: "",
+        privacyConsent: false
       });
     } catch (err: any) {
-      setErrorMsg(err.message || "An error occurred.");
+      setErrorMsg(err.message || "An error occurred while sending your enquiry.");
     } finally {
       setLoading(false);
     }
@@ -62,56 +108,49 @@ export default function ContactPage() {
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono text-violet-400 bg-violet-500/10 border border-violet-500/20 mb-6">
                 <Sparkles className="w-3.5 h-3.5" />
-                GET IN TOUCH
+                {enquiryType === "partnership" ? "PARTNERSHIP ENQUIRY" : "CONTACT RYZEWORKS"}
               </div>
-              <h1 className="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-[1.1] mb-6">
-                Let&apos;s create impact together.
+              <h1 className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.1] mb-6">
+                Let&apos;s build something that moves your business forward.
               </h1>
               <p className="text-base sm:text-lg text-zinc-300 max-w-md leading-relaxed mb-8">
-                Whether you have an early-stage brief, need technical architecture guidance, or want to scale an existing brand, our partners are ready to collaborate.
+                Share your goals, brand requirements, or partnership proposal. All business, career, partnership, media, and general enquiries are routed through our verified channel below.
               </p>
             </div>
 
             <div className="space-y-4 pt-8 border-t border-white/10">
               <div className="bg-[#0B0813]/60 backdrop-blur-xl border border-white/10 hover:border-violet-500/30 rounded-2xl p-4 transition-all flex items-center gap-4 group">
-                <div className="w-10 h-10 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-300 flex items-center justify-center group-hover:scale-110 group-hover:shadow-[0_0_15px_rgba(139,92,246,0.2)] transition-all">
+                <div className="w-10 h-10 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-300 flex items-center justify-center group-hover:scale-110 transition-all">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <a href="mailto:teamryzeworks@gmail.com" className="text-sm font-semibold text-white hover:text-violet-300 transition-colors block">
-                    teamryzeworks@gmail.com
+                  <a href={`mailto:${SITE_CONTACT.email}`} className="text-sm font-semibold text-white hover:text-violet-300 transition-colors block">
+                    {SITE_CONTACT.email}
                   </a>
-                  <span className="font-mono text-[10px] uppercase text-zinc-400">Direct Inquiries &amp; Discovery Calls</span>
+                  <span className="font-mono text-[10px] uppercase text-zinc-400">Official Enquiries &amp; Discovery Calls</span>
                 </div>
               </div>
 
               <div className="bg-[#0B0813]/60 backdrop-blur-xl border border-white/10 hover:border-violet-500/30 rounded-2xl p-4 transition-all flex items-center gap-4 group">
-                <div className="w-10 h-10 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-300 flex items-center justify-center group-hover:scale-110 group-hover:shadow-[0_0_15px_rgba(139,92,246,0.2)] transition-all">
+                <div className="w-10 h-10 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-300 flex items-center justify-center group-hover:scale-110 transition-all">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <a href="tel:8870605033" className="text-sm font-semibold text-white hover:text-violet-300 transition-colors block">
-                    +91 88706 05033
+                  <a href={`tel:${SITE_CONTACT.rawPhone}`} className="text-sm font-semibold text-white hover:text-violet-300 transition-colors block">
+                    {SITE_CONTACT.phone}
                   </a>
-                  <span className="font-mono text-[10px] uppercase text-zinc-400">Direct Business Line</span>
+                  <span className="font-mono text-[10px] uppercase text-zinc-400">Official Phone</span>
                 </div>
               </div>
 
               <div className="bg-[#0B0813]/60 backdrop-blur-xl border border-white/10 hover:border-violet-500/30 rounded-2xl p-4 transition-all flex items-center gap-4 group">
-                <div className="w-10 h-10 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-300 flex items-center justify-center group-hover:scale-110 group-hover:shadow-[0_0_15px_rgba(139,92,246,0.2)] transition-all">
+                <div className="w-10 h-10 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-300 flex items-center justify-center group-hover:scale-110 transition-all">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
                   <span className="text-sm font-semibold text-white block">Mandaveli, Chennai</span>
-                  <span className="text-xs text-zinc-400 leading-snug block">93/50, Ramakrishna Mutt Rd, Chennai - 600028, TN</span>
-                  <span className="font-mono text-[9px] uppercase text-violet-400 block mt-0.5">A unit of AINTRIX Global Pvt. Ltd.</span>
-                </div>
-              </div>
-
-              <div className="mt-8 pt-4">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/[0.03] border border-white/10 text-xs font-mono text-emerald-400">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  Response SLA: Sub-4 hour turnaround
+                  <span className="text-xs text-zinc-400 leading-snug block">{SITE_CONTACT.address}</span>
+                  <span className="font-mono text-[9px] uppercase text-violet-400 block mt-0.5">A unit of {SITE_CONTACT.parentCompany}</span>
                 </div>
               </div>
             </div>
@@ -120,14 +159,16 @@ export default function ContactPage() {
           {/* Right Column: Lead Form */}
           <div className="lg:col-span-7 bg-[#0B0813]/80 backdrop-blur-2xl border border-white/10 hover:border-white/15 rounded-3xl p-6 sm:p-10 shadow-[0_25px_60px_rgba(0,0,0,0.7)] relative overflow-hidden">
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[350px] bg-violet-600/15 blur-[100px] rounded-full -z-10 pointer-events-none" />
-            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-1">Send a Message</h2>
+            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-1">
+              {enquiryType === "partnership" ? "Explore a Partnership" : "Start a Business Enquiry"}
+            </h2>
             <p className="font-mono text-xs text-zinc-400 mb-8">
-              Inbound inquiries are encrypted and routed directly to our practice leadership.
+              Submit your project or collaboration requirements directly to our leadership team.
             </p>
 
             {successMsg && (
-              <div className="mb-6 p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-xs text-emerald-300 flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <div className="mb-6 p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-xs sm:text-sm text-emerald-300 flex items-start gap-2.5">
+                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                 <span>{successMsg}</span>
               </div>
             )}
@@ -149,7 +190,7 @@ export default function ContactPage() {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. Maya Lin"
+                    placeholder="Full name"
                     className="w-full bg-white/[0.04] border border-white/10 hover:border-white/20 focus:border-violet-500/70 focus:bg-white/[0.06] focus:ring-1 focus:ring-violet-500/70 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-600 transition-all outline-none"
                   />
                 </div>
@@ -163,7 +204,7 @@ export default function ContactPage() {
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="e.g. maya@company.com"
+                    placeholder="you@company.com"
                     className="w-full bg-white/[0.04] border border-white/10 hover:border-white/20 focus:border-violet-500/70 focus:bg-white/[0.06] focus:ring-1 focus:ring-violet-500/70 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-600 transition-all outline-none"
                   />
                 </div>
@@ -172,66 +213,123 @@ export default function ContactPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-mono font-medium text-zinc-400 uppercase tracking-wider mb-2">
-                    Company Name
+                    Company / Brand Name *
                   </label>
                   <input
                     type="text"
+                    required
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    placeholder="e.g. HyperScale Inc"
+                    placeholder="Your brand or organisation"
                     className="w-full bg-white/[0.04] border border-white/10 hover:border-white/20 focus:border-violet-500/70 focus:bg-white/[0.06] focus:ring-1 focus:ring-violet-500/70 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-600 transition-all outline-none"
                   />
                 </div>
 
                 <div>
                   <label className="block text-xs font-mono font-medium text-zinc-400 uppercase tracking-wider mb-2">
-                    Primary Service
+                    Phone Number (Optional)
                   </label>
-                  <select
-                    value={formData.serviceInterest}
-                    onChange={(e) => setFormData({ ...formData, serviceInterest: e.target.value })}
-                    className="w-full bg-white/[0.04] border border-white/10 hover:border-white/20 focus:border-violet-500/70 focus:bg-white/[0.06] focus:ring-1 focus:ring-violet-500/70 rounded-xl px-4 py-3 text-sm text-zinc-100 transition-all outline-none"
-                  >
-                    <option value="Technology">Technology &amp; Web Apps</option>
-                    <option value="Strategy">Brand &amp; GTM Strategy</option>
-                    <option value="Creative">Creative Systems &amp; Design</option>
-                    <option value="Marketing">Growth &amp; Performance</option>
-                    <option value="Experiences">Immersive Experiences</option>
-                  </select>
+                  <input
+                    type="tel"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    placeholder="+91 ..."
+                    className="w-full bg-white/[0.04] border border-white/10 hover:border-white/20 focus:border-violet-500/70 focus:bg-white/[0.06] focus:ring-1 focus:ring-violet-500/70 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-600 transition-all outline-none"
+                  />
                 </div>
               </div>
 
               <div>
                 <label className="block text-xs font-mono font-medium text-zinc-400 uppercase tracking-wider mb-2">
-                  Project Budget
+                  Service Requirement *
                 </label>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {["<$15k", "$15k–$35k", "$35k–$75k", "$75k+"].map((b) => (
-                    <button
-                      key={b}
-                      type="button"
-                      onClick={() => setBudget(b)}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-mono border transition-all cursor-pointer ${budget === b ? "bg-violet-600/25 border-violet-500 text-violet-200 shadow-[0_0_12px_rgba(139,92,246,0.3)]" : "bg-white/[0.03] border-white/10 text-zinc-400 hover:border-white/20 hover:text-zinc-200"}`}
-                    >
-                      {b}
-                    </button>
+                <select
+                  required
+                  value={formData.serviceInterest}
+                  onChange={(e) => setFormData({ ...formData, serviceInterest: e.target.value })}
+                  className="w-full bg-[#0d0a1a] border border-white/10 hover:border-white/20 focus:border-violet-500/70 focus:ring-1 focus:ring-violet-500/70 rounded-xl px-4 py-3 text-sm text-zinc-100 transition-all outline-none"
+                >
+                  {SERVICES_DATA.map((s) => (
+                    <option key={s.slug} value={s.name}>
+                      {s.name}
+                    </option>
                   ))}
+                  <option value="Partnership / Collaboration">Partnership / Collaboration</option>
+                  <option value="General Enquiry">General Enquiry</option>
+                </select>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-mono font-medium text-zinc-400 uppercase tracking-wider mb-2">
+                    Budget Range (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.budget}
+                    onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+                    placeholder="e.g. Monthly retainer or project budget"
+                    className="w-full bg-white/[0.04] border border-white/10 hover:border-white/20 focus:border-violet-500/70 focus:bg-white/[0.06] focus:ring-1 focus:ring-violet-500/70 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-600 transition-all outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-mono font-medium text-zinc-400 uppercase tracking-wider mb-2">
+                    Expected Timeline (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.timeline}
+                    onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
+                    placeholder="e.g. Immediate, 4–6 weeks"
+                    className="w-full bg-white/[0.04] border border-white/10 hover:border-white/20 focus:border-violet-500/70 focus:bg-white/[0.06] focus:ring-1 focus:ring-violet-500/70 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-600 transition-all outline-none"
+                  />
                 </div>
               </div>
 
               <div>
                 <label className="block text-xs font-mono font-medium text-zinc-400 uppercase tracking-wider mb-2">
-                  How can we help you? *
+                  Brief / Attachment Link (Optional)
+                </label>
+                <input
+                  type="text"
+                  value={formData.attachmentNote}
+                  onChange={(e) => setFormData({ ...formData, attachmentNote: e.target.value })}
+                  placeholder="Link to Google Drive brief, deck, or existing brand assets"
+                  className="w-full bg-white/[0.04] border border-white/10 hover:border-white/20 focus:border-violet-500/70 focus:bg-white/[0.06] focus:ring-1 focus:ring-violet-500/70 rounded-xl px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-600 transition-all outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-mono font-medium text-zinc-400 uppercase tracking-wider mb-2">
+                  Project Details / Message *
                 </label>
                 <textarea
                   required
                   rows={4}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Tell us about your timeline, scope, and objectives..."
+                  placeholder="Tell us about your brand, goals, and what you would like to achieve..."
                   className="w-full bg-white/[0.04] border border-white/10 hover:border-white/20 focus:border-violet-500/70 focus:bg-white/[0.06] focus:ring-1 focus:ring-violet-500/70 rounded-xl p-4 text-sm text-zinc-100 placeholder:text-zinc-600 transition-all outline-none resize-none"
                 />
               </div>
+
+              <label className="flex items-start gap-3 text-xs text-zinc-400 cursor-pointer pt-1">
+                <input
+                  type="checkbox"
+                  required
+                  checked={formData.privacyConsent}
+                  onChange={(e) => setFormData({ ...formData, privacyConsent: e.target.checked })}
+                  className="mt-0.5 rounded border-white/20 bg-white/5 text-violet-500 focus:ring-violet-500"
+                />
+                <span>
+                  I agree to the{" "}
+                  <Link href="/privacy" className="text-violet-300 underline hover:text-white">
+                    Privacy Policy
+                  </Link>{" "}
+                  and consent to Ryzeworks storing my submitted details solely to respond to this enquiry.
+                </span>
+              </label>
 
               <div className="pt-2">
                 <button
@@ -242,12 +340,12 @@ export default function ContactPage() {
                   {loading ? (
                     <span className="flex items-center gap-2">
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      Routing Inbound Brief...
+                      Submitting Enquiry...
                     </span>
                   ) : (
                     <span className="flex items-center gap-2">
                       <Send className="w-3.5 h-3.5" />
-                      Send Inbound Message →
+                      Submit Enquiry →
                     </span>
                   )}
                 </button>

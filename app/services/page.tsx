@@ -3,8 +3,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
-import { ServiceCapabilityCard } from "@/components/services/ServiceCapabilityCard";
-import { SERVICES_DATA, RYZE_CATALOGUE_10_SERVICES, TARGET_INDUSTRIES } from "@/data/siteData";
+import { SERVICES_DATA, TARGET_INDUSTRIES } from "@/data/siteData";
 import { createClient } from "@/lib/supabase/server";
 import { Sparkles, ArrowRight, CheckCircle2 } from "lucide-react";
 
@@ -12,7 +11,7 @@ export const revalidate = 3600;
 
 export const metadata = {
   title: "Services & Capabilities | Ryzeworks",
-  description: "Explore Ryzeworks creative, branding, marketing, video production, and technology services."
+  description: "Explore Ryzeworks creative, branding, marketing, video production, and website building services."
 };
 
 export default async function ServicesPage() {
@@ -28,16 +27,20 @@ export default async function ServicesPage() {
         .order("display_order", { ascending: true });
 
       if (!error && data && data.length > 0) {
-        services = data.map((s) => ({
-          id: s.id,
-          slug: s.slug,
-          name: s.name,
-          tagline: s.tagline || "",
-          group: s.group_name || s.group,
-          icon: s.icon || "Brain",
-          description: s.description,
-          deliverables: s.deliverables || []
-        }));
+        services = data.map((s) => {
+          const fallback = SERVICES_DATA.find((item) => item.slug === s.slug);
+          return {
+            ...(fallback || {}),
+            id: s.id,
+            slug: s.slug,
+            name: s.name,
+            tagline: s.tagline || fallback?.tagline || "",
+            group: s.group_name || s.group || fallback?.group || "Strategy",
+            icon: s.icon || fallback?.icon || "Sparkles",
+            description: s.description,
+            deliverables: s.deliverables || fallback?.deliverables || []
+          };
+        });
       }
     }
   } catch (err) {
@@ -78,33 +81,52 @@ export default async function ServicesPage() {
               </h2>
             </div>
             <span className="text-xs font-mono text-zinc-400">
-              {RYZE_CATALOGUE_10_SERVICES.length} Practices
+              {services.length} Practices
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {RYZE_CATALOGUE_10_SERVICES.map((item) => (
+            {services.map((item, idx) => (
               <div
-                key={item.num}
+                key={item.slug}
                 className="bg-[#0B0813]/70 backdrop-blur-xl border border-white/10 hover:border-violet-500/30 rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3 font-mono text-xs text-zinc-400">
-                    <span className="text-violet-400 font-bold">{item.num} // {item.category}</span>
+                    <span className="text-violet-400 font-bold">
+                      {item.num || String(idx + 1).padStart(2, "0")} {"//"} {item.category || item.group}
+                    </span>
                   </div>
                   <h3 className="text-xl font-bold text-white mb-2">{item.name}</h3>
                   <p className="text-xs text-violet-300 font-medium mb-3">{item.tagline}</p>
-                  <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-6">
+                  <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-5">
                     {item.description}
                   </p>
+                  {item.deliverables && item.deliverables.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mb-6">
+                      {item.deliverables.map((d) => (
+                        <span
+                          key={d}
+                          className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-zinc-300"
+                        >
+                          {d}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
                 <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between">
-                  <span className="text-xs text-zinc-400">Inquire for project scope</span>
                   <Link
-                    href="/start-a-project"
+                    href="/contact"
+                    className="text-xs text-zinc-400 hover:text-white transition-colors"
+                  >
+                    Discuss Your Project
+                  </Link>
+                  <Link
+                    href={`/services/${item.slug}`}
                     className="text-xs font-semibold text-violet-400 hover:text-violet-300 flex items-center gap-1.5 transition-colors"
                   >
-                    <span>Request Proposal</span>
+                    <span>Explore Service</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
@@ -156,17 +178,17 @@ export default async function ServicesPage() {
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link
-                href="/start-a-project"
+                href="/contact"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-semibold tracking-wider text-white bg-violet-600 hover:bg-violet-500 shadow-[0_0_20px_rgba(139,92,246,0.3)] transition-all"
               >
-                <span>Start a Project Enquiry</span>
+                <span>Let&apos;s Turn Your Brand Into Your Competitive Edge</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link
-                href="/contact"
+                href="/work"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs font-semibold tracking-wider text-zinc-200 bg-white/[0.05] border border-white/10 hover:border-white/20 hover:bg-white/[0.08] transition-all"
               >
-                <span>Contact Mandaveli Studio</span>
+                <span>Explore Our Creative Work</span>
                 <Sparkles className="w-3.5 h-3.5" />
               </Link>
             </div>

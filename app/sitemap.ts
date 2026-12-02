@@ -3,7 +3,7 @@ import { createAdminClient } from "@/lib/supabase/server";
 import { REPORTS_DATA } from "@/data/reportsData";
 import { RESOURCES_DATA } from "@/data/resourcesData";
 
-const BASE_URL = "https://ryzeworks.tech";
+const BASE_URL = "https://ryze-works.vercel.app";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const currentDate = new Date();
@@ -41,58 +41,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.85,
     },
     {
-      url: `${BASE_URL}/reports`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/resources`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/ai`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${BASE_URL}/ai/lab`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
       url: `${BASE_URL}/about`,
       lastModified: currentDate,
       changeFrequency: "monthly",
       priority: 0.75,
-    },
-    {
-      url: `${BASE_URL}/testimonials`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.75,
-    },
-    {
-      url: `${BASE_URL}/start-a-project`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/advertise`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/media-kit`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.7,
     },
     {
       url: `${BASE_URL}/partners`,
