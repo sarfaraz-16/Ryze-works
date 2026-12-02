@@ -14,6 +14,8 @@ export function IntroSequence() {
   const targetFrameRef = useRef<number>(1);
   const lastRenderedFrameRef = useRef<number>(-1);
   const initialPreloadDoneRef = useRef<boolean>(false);
+  const isInViewportRef = useRef<boolean>(true);
+  const wakeRenderLoopRef = useRef<(() => void) | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [isMobileView, setIsMobileView] = useState<boolean | null>(null);
 
@@ -59,17 +61,21 @@ export function IntroSequence() {
 
     if (!img || !img.complete || img.naturalWidth === 0) return false;
 
-    // Cap devicePixelRatio to 2 for mobile performance
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Cap devicePixelRatio to 1.5 and round backing store dimensions to integer pixels
+    // so fractional Windows scaling (e.g. 125%/150%) never reallocates & wipes the canvas each frame
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const targetWidth = Math.round(width * dpr);
+    const targetHeight = Math.round(height * dpr);
 
-    if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
+    if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
+      canvas.width = targetWidth;
+      canvas.height = targetHeight;
     }
 
     ctx.save();
-    ctx.scale(dpr, dpr);
-    ctx.clearRect(0, 0, width, height);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = '#080417';
+    ctx.fillRect(0, 0, width, height);
 
     const imgRatio = img.naturalWidth / img.naturalHeight;
     const canvasRatio = width / height;
@@ -118,11 +124,6 @@ export function IntroSequence() {
     ctx.drawImage(img, offsetX, offsetY, renderW, renderH);
     ctx.restore();
 
-    if (frameIndex === 1) {
-      // Force canvas context flush to eliminate first-frame flash
-      ctx.getImageData(0, 0, 1, 1);
-    }
-
     return isExactReady;
   };
 
@@ -150,17 +151,44 @@ export function IntroSequence() {
 
     const loadTier2 = () => {
       if (cancelled) return;
-      for (let i = TIER_1_COUNT + 1; i <= TOTAL_FRAMES; i++) {
-        const img = new Image();
-        const frameNum = String(i).padStart(3, '0');
-        img.src = `${frameDir}/ezgif-frame-${frameNum}.webp${frameQuery}`;
-        images[i - 1] = img;
-        // Tier 2: Decode in background
-        img.decode().catch(() => {}).then(() => {
-          if (cancelled) return;
-          redrawIfActive(i);
-        });
-      }
+      const BATCH_SIZE = 6;
+      let cursor = TIER_1_COUNT + 1;
+
+      const scheduleNextBatch = () => {
+        if (cancelled || cursor > TOTAL_FRAMES) return;
+        const win = window as Window & {
+          requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+        };
+        if (typeof win.requestIdleCallback === 'function') {
+          win.requestIdleCallback(loadBatch, { timeout: 120 });
+        } else {
+          window.setTimeout(loadBatch, 16);
+        }
+      };
+
+      const loadBatch = () => {
+        if (cancelled || cursor > TOTAL_FRAMES) return;
+        const end = Math.min(TOTAL_FRAMES, cursor + BATCH_SIZE - 1);
+        let remaining = end - cursor + 1;
+
+        for (let i = cursor; i <= end; i++) {
+          const img = new Image();
+          const frameNum = String(i).padStart(3, '0');
+          img.src = `${frameDir}/ezgif-frame-${frameNum}.webp${frameQuery}`;
+          images[i - 1] = img;
+          img.decode().catch(() => {}).then(() => {
+            if (cancelled) return;
+            redrawIfActive(i);
+            remaining--;
+            if (remaining === 0) {
+              scheduleNextBatch();
+            }
+          });
+        }
+        cursor = end + 1;
+      };
+
+      scheduleNextBatch();
     };
 
     // Load Tier 1
@@ -269,12 +297,13 @@ export function IntroSequence() {
     const unsubscribe = scrollYProgress.on('change', (progress) => {
       const effectiveProgress = Math.min(1, progress / 0.88);
       targetFrameRef.current = 1 + effectiveProgress * (TOTAL_FRAMES - 1);
+      wakeRenderLoopRef.current?.();
     });
 
     return () => unsubscribe();
   }, [scrollYProgress]);
 
-  // Smooth Lerping Render Loop
+  // Smooth Lerping Render Loop (runs on demand; stops when settled or scrolled off-screen)
   useEffect(() => {
     if (shouldReduceMotion) {
       currentRenderFrameRef.current = TOTAL_FRAMES;
@@ -284,25 +313,72 @@ export function IntroSequence() {
       return;
     }
 
-    let animationFrameId: number;
+    let animationFrameId: number | null = null;
 
     const renderLoop = () => {
+      animationFrameId = null;
+      if (!isInViewportRef.current) return;
+
       const lerpFactor = 0.09;
-      currentRenderFrameRef.current += (targetFrameRef.current - currentRenderFrameRef.current) * lerpFactor;
-      
+      const diff = targetFrameRef.current - currentRenderFrameRef.current;
+      if (Math.abs(diff) < 0.04) {
+        currentRenderFrameRef.current = targetFrameRef.current;
+      } else {
+        currentRenderFrameRef.current += diff * lerpFactor;
+      }
+
       const frameToDraw = Math.min(TOTAL_FRAMES, Math.max(1, Math.round(currentRenderFrameRef.current)));
-      
-      if (frameToDraw !== lastRenderedFrameRef.current) {
+
+      let exactDrawn = frameToDraw === lastRenderedFrameRef.current;
+      if (!exactDrawn) {
         if (renderFrame(frameToDraw)) {
           lastRenderedFrameRef.current = frameToDraw;
+          exactDrawn = true;
         }
       }
-      
-      animationFrameId = requestAnimationFrame(renderLoop);
+
+      // Keep running only while still lerping toward target or waiting for exact frame draw
+      if (Math.abs(targetFrameRef.current - currentRenderFrameRef.current) > 0.01 || !exactDrawn) {
+        animationFrameId = requestAnimationFrame(renderLoop);
+      }
     };
 
-    animationFrameId = requestAnimationFrame(renderLoop);
-    return () => cancelAnimationFrame(animationFrameId);
+    const wakeLoop = () => {
+      if (!isInViewportRef.current || animationFrameId !== null) return;
+      animationFrameId = requestAnimationFrame(renderLoop);
+    };
+    wakeRenderLoopRef.current = wakeLoop;
+
+    const containerEl = containerRef.current;
+    const observer = containerEl
+      ? new IntersectionObserver(
+          (entries) => {
+            const visible = entries.some((entry) => entry.isIntersecting);
+            isInViewportRef.current = visible;
+            if (visible) {
+              wakeLoop();
+            } else if (animationFrameId !== null) {
+              cancelAnimationFrame(animationFrameId);
+              animationFrameId = null;
+            }
+          },
+          { rootMargin: '250px 0px' }
+        )
+      : null;
+
+    if (observer && containerEl) {
+      observer.observe(containerEl);
+    }
+
+    wakeLoop();
+
+    return () => {
+      wakeRenderLoopRef.current = null;
+      observer?.disconnect();
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+      }
+    };
   }, [shouldReduceMotion]);
 
   useEffect(() => {

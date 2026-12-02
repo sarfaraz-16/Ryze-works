@@ -23,12 +23,12 @@ export default function Home() {
       {/* Desktop Experience (>= md, _private/desktop ui layout + nebula stardust + cursor + full workflow/data) */}
       <div className="hidden md:block">
         <DesktopHomeExperience />
-
-        {/* Sections 3.6 (Testimonials), 3.7 (Homepage Insights), and 11 (AI) are hidden per SRS v0.2 N/A */}
-
-        {/* Pre-Footer Call to Action (3D CosmicHorizon3D + interactive ENQUIRE compass + marquee) */}
-        <ClosingCTA />
       </div>
+
+      {/* Sections 3.6 (Testimonials), 3.7 (Homepage Insights), and 11 (AI) are hidden per SRS v0.2 N/A */}
+
+      {/* Unified Pre-Footer Call to Action (desktop + mobile) */}
+      <ClosingCTA />
 
       {/* Responsive Footer (Mobile collapsible < md, Desktop mega >= md) */}
       <Footer />

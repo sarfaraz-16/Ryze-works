@@ -27,11 +27,12 @@ export default function CosmicBackground3D({
 
     const renderer = new THREE.WebGLRenderer({
       antialias: false, // Particles do not require heavy MSAA
-      alpha: true,
+      alpha: false, // Opaque swapchain matching #080417 eliminates full-screen WebGL alpha compositing flicker
       powerPreference: "low-power",
     });
-    // Cap pixel ratio to 1.5 max for exceptional battery and GPU efficiency
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setClearColor(0x080417, 1);
+    // Soft ambient stardust sprites render cleanly at 1x resolution with major GPU savings
+    renderer.setPixelRatio(1);
     renderer.setSize(width, height, false);
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
@@ -153,20 +154,19 @@ export default function CosmicBackground3D({
     // 7. Tab Visibility Lifecycle: Auto-pause rendering when inactive
     let isTabVisible = !document.hidden;
     let animationFrameId: number | null = null;
-    let lastTime = performance.now();
+    let lastDriftTime = 0;
     const startTime = performance.now();
+    const DRIFT_INTERVAL_MS = 33; // ~30fps vertex upload
 
     const handleVisibilityChange = () => {
       isTabVisible = !document.hidden;
       if (isTabVisible && !animationFrameId) {
-        lastTime = performance.now(); // flush delta spike
         animate();
       }
     };
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
-    // 8. High-Performance Render Loop
-
+    // 8. High-Performance Render Loop (renders every vSync to avoid WebGL drawing-buffer flicker)
     const animate = () => {
       if (!isTabVisible) {
         animationFrameId = null;
@@ -176,8 +176,6 @@ export default function CosmicBackground3D({
       animationFrameId = requestAnimationFrame(animate);
 
       const now = performance.now();
-      const _delta = Math.min((now - lastTime) / 1000, 0.1);
-      lastTime = now;
       const t = (now - startTime) / 1000;
 
       // Smooth scroll parallax lerp
@@ -190,18 +188,21 @@ export default function CosmicBackground3D({
       particleGroup.rotation.y = mouse.x * 0.06;
       particleGroup.rotation.x = -mouse.y * 0.05;
 
-      // Autonomous harmonic drift per particle
-      for (let i = 0; i < particleCount; i++) {
-        const i3 = i * 3;
-        const bx = basePositions[i3];
-        const by = basePositions[i3 + 1];
-        const bz = basePositions[i3 + 2];
+      // Autonomous harmonic drift per particle (throttled vertex buffer upload)
+      if (now - lastDriftTime >= DRIFT_INTERVAL_MS) {
+        lastDriftTime = now;
+        for (let i = 0; i < particleCount; i++) {
+          const i3 = i * 3;
+          const bx = basePositions[i3];
+          const by = basePositions[i3 + 1];
+          const bz = basePositions[i3 + 2];
 
-        currentPositions[i3] = bx + Math.sin(t * frequencies[i3] + phases[i3]) * 0.35;
-        currentPositions[i3 + 1] = by + Math.cos(t * frequencies[i3 + 1] + phases[i3 + 1]) * 0.35;
-        currentPositions[i3 + 2] = bz + Math.sin(t * frequencies[i3 + 2] + phases[i3 + 2]) * 0.25;
+          currentPositions[i3] = bx + Math.sin(t * frequencies[i3] + phases[i3]) * 0.35;
+          currentPositions[i3 + 1] = by + Math.cos(t * frequencies[i3 + 1] + phases[i3 + 1]) * 0.35;
+          currentPositions[i3 + 2] = bz + Math.sin(t * frequencies[i3 + 2] + phases[i3 + 2]) * 0.25;
+        }
+        positionAttr.needsUpdate = true;
       }
-      positionAttr.needsUpdate = true;
 
       renderer.render(scene, camera);
     };

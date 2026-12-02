@@ -1,22 +1,13 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Menu, X } from "lucide-react";
 
 export const Navbar: React.FC = () => {
-  const [_isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   const pathname = usePathname();
 
@@ -33,7 +24,7 @@ export const Navbar: React.FC = () => {
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-50 w-full bg-[#0B0813]/85 backdrop-blur-xl border-b border-white/10 transition-all">
+      <header className="fixed top-0 inset-x-0 z-50 w-full bg-[#0B0813]/96 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
           {/* Brand Logo */}
           <Link href="/" className="text-white font-extrabold tracking-wider text-lg sm:text-xl font-sans hover:text-white transition-opacity select-none">
@@ -86,7 +77,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-[#080417]/95 backdrop-blur-xl border-b border-white/10 px-6 pt-24 pb-6 animate-in fade-in duration-200 lg:hidden overflow-y-auto">
+        <div className="fixed inset-0 z-40 bg-[#080417] border-b border-white/10 px-6 pt-24 pb-6 lg:hidden overflow-y-auto">
           <nav className="flex flex-col gap-4">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;

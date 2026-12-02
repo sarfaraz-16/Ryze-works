@@ -195,12 +195,12 @@ export function DesktopHomeExperience() {
       {/* 1. Post-Intro Hero Section (Translucent over live 3D CosmicBackground stardust) */}
       <section
         id="desktop-post-intro-cta"
-        className="relative overflow-hidden border-t border-b border-[#1D1733] bg-[#06040E]/45 backdrop-blur-[2px]"
+        className="relative overflow-hidden border-t border-b border-[#1D1733] bg-[#06040E]/55"
       >
         {/* Subtle centered luminous violet aura blending from the intro sequence while keeping stardust visible */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[760px] h-[380px] rounded-full bg-[radial-gradient(circle_at_center,rgba(112,66,255,0.2)_0%,rgba(139,92,246,0.07)_45%,transparent_72%)] blur-2xl"
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[760px] h-[380px] rounded-full bg-[radial-gradient(circle_at_center,rgba(112,66,255,0.2)_0%,rgba(139,92,246,0.07)_45%,transparent_72%)]"
         />
 
         <div className="relative max-w-[1280px] mx-auto px-8 lg:px-20 py-14 lg:py-16">
@@ -221,7 +221,7 @@ export function DesktopHomeExperience() {
             <div className="flex flex-wrap items-center justify-center gap-3.5 pt-1">
               <Link
                 href="/work"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-[#2B2347] bg-[#0D0A19]/80 backdrop-blur-md text-[#F5F3FF] text-[12px] leading-[16px] tracking-[0.4px] font-semibold hover:border-[#C4A5FF] hover:bg-[#120E24] transition-colors duration-150 ease-out"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-[#2B2347] bg-[#0D0A19]/90 text-[#F5F3FF] text-[12px] leading-[16px] tracking-[0.4px] font-semibold hover:border-[#C4A5FF] hover:bg-[#120E24] transition-colors duration-150 ease-out"
               >
                 <span>EXPLORE OUR CREATIVE WORK</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -242,7 +242,7 @@ export function DesktopHomeExperience() {
       {/* 2. Trusted By Marquee Strip */}
       <section
         id="clients"
-        className="relative border-b border-[#1D1733] bg-[#090614]/75 backdrop-blur-md py-8 overflow-hidden select-none"
+        className="relative border-b border-[#1D1733] bg-[#090614]/85 py-8 overflow-hidden select-none"
       >
         <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#06040E] to-transparent z-10" />
         <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#06040E] to-transparent z-10" />
@@ -299,7 +299,7 @@ export function DesktopHomeExperience() {
             {orderedDiffs.map((diff) => (
               <article
                 key={diff.num}
-                className="p-4 rounded-[12px] bg-[#0D0A19]/75 backdrop-blur-xl border border-[#2B2347] hover:border-[#C4A5FF]/60 transition-colors duration-150 flex items-start gap-4"
+                className="p-4 rounded-[12px] bg-[#0D0A19]/88 border border-[#2B2347] hover:border-[#C4A5FF]/60 transition-colors duration-150 flex items-start gap-4"
               >
                 <span className="px-2.5 py-1 rounded-full bg-[#18132E] border border-[#2B2347] font-mono text-[11px] leading-[16px] tracking-[1.4px] font-medium text-[#C4A5FF] shrink-0 mt-0.5">
                   {diff.num}
@@ -348,7 +348,7 @@ export function DesktopHomeExperience() {
                 key={service.slug}
                 href={`/services/${service.slug}`}
                 data-cursor="VIEW"
-                className="group h-full p-6 rounded-[16px] bg-[#0D0A19]/75 backdrop-blur-xl border border-[#2B2347] hover:border-[#C4A5FF] transition-colors duration-150 flex flex-col justify-between gap-6"
+                className="group h-full p-6 rounded-[16px] bg-[#0D0A19]/88 border border-[#2B2347] hover:border-[#C4A5FF] transition-colors duration-150 flex flex-col justify-between gap-6"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex flex-col gap-3">
@@ -387,7 +387,7 @@ export function DesktopHomeExperience() {
                 key={service.slug}
                 href={`/services/${service.slug}`}
                 data-cursor="VIEW"
-                className="group h-full p-6 rounded-[16px] bg-[#0D0A19]/75 backdrop-blur-xl border border-[#2B2347] hover:border-[#C4A5FF] transition-colors duration-150 flex flex-col justify-between gap-4"
+                className="group h-full p-6 rounded-[16px] bg-[#0D0A19]/88 border border-[#2B2347] hover:border-[#C4A5FF] transition-colors duration-150 flex flex-col justify-between gap-4"
               >
                 <div className="flex flex-col gap-3">
                   <div className="flex items-center justify-between gap-2">
@@ -426,7 +426,7 @@ export function DesktopHomeExperience() {
                 key={service.slug}
                 href={`/services/${service.slug}`}
                 data-cursor="VIEW"
-                className="group h-full p-6 rounded-[16px] bg-[#0D0A19]/75 backdrop-blur-xl border border-[#2B2347] hover:border-[#C4A5FF] transition-colors duration-150 flex flex-col justify-between gap-5"
+                className="group h-full p-6 rounded-[16px] bg-[#0D0A19]/88 border border-[#2B2347] hover:border-[#C4A5FF] transition-colors duration-150 flex flex-col justify-between gap-5"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex flex-col gap-2">
@@ -490,7 +490,7 @@ export function DesktopHomeExperience() {
                     className={
                       isActive
                         ? 'px-4 py-2.5 rounded-full bg-[#C4A5FF] text-[#0E091A] text-[12px] leading-[18px] font-medium text-left flex items-center gap-2 transition-colors duration-150'
-                        : 'px-4 py-2.5 rounded-full bg-[#0D0A19]/75 backdrop-blur-md border border-[#2B2347] text-[#9E98B3] hover:border-[#C4A5FF] hover:text-[#F5F3FF] text-[12px] leading-[18px] text-left flex items-center gap-2 transition-colors duration-150'
+                        : 'px-4 py-2.5 rounded-full bg-[#0D0A19]/88 border border-[#2B2347] text-[#9E98B3] hover:border-[#C4A5FF] hover:text-[#F5F3FF] text-[12px] leading-[18px] text-left flex items-center gap-2 transition-colors duration-150'
                     }
                   >
                     <span className="font-mono text-[11px] leading-[16px] tracking-[1.4px] font-medium">
@@ -504,11 +504,11 @@ export function DesktopHomeExperience() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="relative rounded-[24px] border border-[#2B2347] bg-[#0D0A19]/75 backdrop-blur-xl overflow-hidden min-h-[280px] p-8 flex flex-col justify-between">
+            <div className="relative rounded-[24px] border border-[#2B2347] bg-[#0D0A19]/88 overflow-hidden min-h-[280px] p-8 flex flex-col justify-between">
               {/* Luminous Violet Orbital Arc Visual (Retains cosmic stardust transparency) */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-24 -bottom-24 w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle_at_center,rgba(196,165,255,0.22)_0%,rgba(112,66,255,0.12)_42%,transparent_72%)] blur-xl"
+                className="pointer-events-none absolute -right-24 -bottom-24 w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle_at_center,rgba(196,165,255,0.22)_0%,rgba(112,66,255,0.12)_42%,transparent_72%)]"
               />
               <svg
                 aria-hidden="true"
@@ -583,7 +583,7 @@ export function DesktopHomeExperience() {
                   key={project.id}
                   href={`/projects/${project.slug}`}
                   data-cursor="VIEW"
-                  className="group h-full p-6 rounded-[16px] bg-[#0D0A19]/75 backdrop-blur-xl border border-[#2B2347] hover:border-[#C4A5FF] transition-colors duration-150 flex flex-col justify-between gap-8"
+                  className="group h-full p-6 rounded-[16px] bg-[#0D0A19]/88 border border-[#2B2347] hover:border-[#C4A5FF] transition-colors duration-150 flex flex-col justify-between gap-8"
                 >
                   <div className="flex flex-col items-start gap-4">
                     <span
@@ -646,7 +646,7 @@ export function DesktopHomeExperience() {
               <div
                 key={cs.id}
                 data-cursor="VIEW"
-                className="rounded-[24px] border border-[#2B2347] bg-[#0D0A19]/75 backdrop-blur-xl grid grid-cols-1 lg:grid-cols-12 overflow-hidden hover:border-[#C4A5FF]/60 transition-colors"
+                className="rounded-[24px] border border-[#2B2347] bg-[#0D0A19]/88 grid grid-cols-1 lg:grid-cols-12 overflow-hidden hover:border-[#C4A5FF]/60 transition-colors"
               >
                 {/* Left Featured Case Study */}
                 <div className="lg:col-span-8 p-8 flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-r border-[#2B2347]">

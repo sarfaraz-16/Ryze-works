@@ -45,15 +45,6 @@ const PROJECT_TOP_GLOW: Record<string, string> = {
   'china-india-business-bridge': 'glow-indigo-top',
 };
 
-const CLOSING_MARQUEE_ITEMS = [
-  'BRAND STRATEGY',
-  'VIDEO PRODUCTION',
-  'CREATIVE DIRECTION',
-  'PERFORMANCE MARKETING',
-  'DIGITAL EXPERIENCES',
-  'CREATIVE INFRASTRUCTURE',
-] as const;
-
 export function MobileHomeExperience() {
   const deckRef = useRef<HTMLDivElement>(null);
   const [activeDot, setActiveDot] = useState(0);
@@ -545,42 +536,6 @@ export function MobileHomeExperience() {
             </Link>
           </article>
         ))}
-      </section>
-
-      {/* 8. Horizontal Split Conversion Banner */}
-      <section className="py-3 border-y border-white/[0.08] bg-[#0E0920]/40 overflow-hidden">
-        <div className="animate-marquee flex items-center gap-3 opacity-70">
-          {[...CLOSING_MARQUEE_ITEMS, ...CLOSING_MARQUEE_ITEMS].map((item, idx) => (
-            <div key={`${item}-${idx}`} className="flex items-center gap-3 shrink-0">
-              <span className="font-mono text-[11px] leading-[14px] tracking-[1.2px] font-semibold uppercase text-white whitespace-nowrap">
-                {item}
-              </span>
-              <span className="text-[#A78BFA]" aria-hidden="true">·</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="discovery-call" className="px-4 py-5">
-        <div className="rounded-[24px] border border-white/[0.12] nebula-banner p-4 flex items-center justify-between gap-3">
-          <h2 className="min-w-0 text-[20px] leading-[26px] tracking-[-0.25px] font-bold text-white text-balance">
-            LET’S TURN YOUR BRAND INTO YOUR <span className="text-[#A78BFA]">EDGE.</span>
-          </h2>
-          <div className="shrink-0 flex flex-col items-end gap-1.5">
-            <Link
-              href="/contact"
-              className="px-3.5 py-2 rounded-full bg-[#7042FF] text-white text-[11px] leading-[14px] tracking-[0.8px] font-semibold uppercase btn-glow-violet whitespace-nowrap hover:opacity-95 transition-opacity"
-            >
-              START YOUR PROJECT →
-            </Link>
-            <a
-              href={`mailto:${SITE_CONTACT.email}`}
-              className="font-mono text-[11px] leading-[14px] tracking-[0.5px] font-semibold text-[#B0A7C3] hover:text-white"
-            >
-              {SITE_CONTACT.email}
-            </a>
-          </div>
-        </div>
       </section>
     </div>
   );

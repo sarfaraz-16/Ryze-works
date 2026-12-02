@@ -43,7 +43,7 @@ export const TiltCard3D: React.FC<TiltCard3DProps> = ({
       onPointerEnter={onPointerEnter}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
-      className={`relative [transform-style:preserve-3d] select-none ${className}`}
+      className={`relative select-none ${className}`}
       style={{
         ...cardStyle,
         ...style,
@@ -60,10 +60,7 @@ export const TiltCard3D: React.FC<TiltCard3DProps> = ({
   );
 
   return (
-    <div
-      className="relative [perspective:1000px] w-full h-full"
-      style={{ perspective: `${perspective}px` }}
-    >
+    <div className="relative w-full h-full">
       {href ? (
         <Link
           href={href}

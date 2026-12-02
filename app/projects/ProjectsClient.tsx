@@ -28,8 +28,8 @@ export function ProjectsClient({ initialProjects }: ProjectsClientProps) {
 
   return (
     <>
-      {/* Unified Frosted Obsidian Dock Pinned Beneath Header */}
-      <div className="bg-[#0B0813]/80 backdrop-blur-2xl border border-white/10 rounded-2xl p-2 sm:p-2.5 shadow-[0_10px_30px_rgba(0,0,0,0.5)] flex flex-col md:flex-row md:items-center md:justify-between gap-3 sticky top-24 z-30 my-8">
+      {/* Unified Obsidian Dock Pinned Beneath Header */}
+      <div className="bg-[#0B0813]/95 border border-white/10 rounded-2xl p-2 sm:p-2.5 shadow-[0_10px_30px_rgba(0,0,0,0.5)] flex flex-col md:flex-row md:items-center md:justify-between gap-3 sticky top-24 z-30 my-8">
         {/* Interactive Filter Tabs with Framer Motion Sliding Active Pill */}
         <div className="flex flex-wrap items-center gap-1.5 relative">
           {industries.map((ind) => {
@@ -82,7 +82,7 @@ export function ProjectsClient({ initialProjects }: ProjectsClientProps) {
 
       {/* Grid or High-End Obsidian Empty State */}
       {filteredProjects.length === 0 ? (
-        <div className="bg-[#0B0813]/60 backdrop-blur-xl border border-white/10 rounded-3xl p-12 text-center my-8 shadow-2xl shadow-black/60 max-w-xl mx-auto">
+        <div className="bg-[#0B0813]/95 border border-white/10 rounded-3xl p-12 text-center my-8 shadow-2xl shadow-black/60 max-w-xl mx-auto">
           <div className="w-16 h-16 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center mx-auto mb-4 shadow-[0_0_25px_rgba(139,92,246,0.15)]">
             <SearchX className="text-violet-400/80 w-8 h-8" />
           </div>

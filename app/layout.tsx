@@ -3,7 +3,6 @@ import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { CosmicBackground } from "@/components/background/CosmicBackground";
 import Preloader from "@/components/layout/Preloader";
-import { CustomCursor } from "@/components/ui/CustomCursor";
 import Script from "next/script";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -115,7 +114,6 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col font-sans antialiased bg-[#080417] text-zinc-100 selection:bg-[#7042FF] selection:text-white relative" suppressHydrationWarning>
         <CosmicBackground />
-        <CustomCursor />
         <div className="grain-overlay" />
         <a href="#main-content" className="skip-to-content">
           Skip to main content

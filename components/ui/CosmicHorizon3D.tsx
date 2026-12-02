@@ -35,12 +35,12 @@ export default function CosmicHorizon3D({
     camera.lookAt(0, -0.6, 0);
 
     const renderer = new THREE.WebGLRenderer({
-      antialias: true,
+      antialias: false,
       alpha: true,
-      powerPreference: "high-performance",
+      powerPreference: "default",
     });
     renderer.setSize(width, height, false);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
     renderer.domElement.style.display = "block";
@@ -168,7 +168,11 @@ export default function CosmicHorizon3D({
     // 5. Pointer Tracking with Soft Spring Damping
     const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
 
+    let isVisible = false;
+    let isTabVisible = !document.hidden;
+
     const handlePointerMove = (e: PointerEvent) => {
+      if (!isVisible || !isTabVisible) return;
       const rect = container.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
         const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -183,7 +187,7 @@ export default function CosmicHorizon3D({
       mouse.targetY = 0;
     };
 
-    window.addEventListener("pointermove", handlePointerMove);
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
     container.addEventListener("pointerleave", handlePointerLeave);
 
     // 6. Responsive Resize Observer
@@ -199,13 +203,17 @@ export default function CosmicHorizon3D({
     });
     resizeObserver.observe(container);
 
-    // 7. Animation Loop
-    let animationFrameId: number;
+    // 7. Viewport & Visibility-Gated Animation Loop
+    let animationFrameId: number | null = null;
     let offsetAcc = 0;
     let lastTime = performance.now();
     const startTime = performance.now();
 
     const animate = () => {
+      if (!isVisible || !isTabVisible) {
+        animationFrameId = null;
+        return;
+      }
       animationFrameId = requestAnimationFrame(animate);
 
       const now = performance.now();
@@ -230,11 +238,43 @@ export default function CosmicHorizon3D({
       renderer.render(scene, camera);
     };
 
-    animate();
+    const startOrStop = () => {
+      if (isVisible && isTabVisible) {
+        if (animationFrameId === null) {
+          lastTime = performance.now();
+          animate();
+        }
+      } else if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      }
+    };
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries.some((entry) => entry.isIntersecting);
+        startOrStop();
+      },
+      { rootMargin: "200px 0px" }
+    );
+    intersectionObserver.observe(container);
+
+    const handleVisibilityChange = () => {
+      isTabVisible = !document.hidden;
+      startOrStop();
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    // Initial static frame paint
+    renderer.render(scene, camera);
 
     // 8. Lifecycle Cleanup & Disposal
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+      }
+      intersectionObserver.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       resizeObserver.disconnect();
       window.removeEventListener("pointermove", handlePointerMove);
       container.removeEventListener("pointerleave", handlePointerLeave);

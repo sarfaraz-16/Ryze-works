@@ -11,8 +11,8 @@ export const ProjectMockup: React.FC<ProjectMockupProps> = ({ slug, className = 
     case "narchuvai-foods":
       return (
         <div className={`w-full h-full bg-gradient-to-br from-[#2a180a] via-[#170c05] to-[#080417] relative flex items-center justify-center p-4 overflow-hidden ${className}`}>
-          <div className="absolute -top-12 -right-12 w-48 h-48 bg-amber-500/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="w-52 sm:w-60 bg-[#120b06] rounded-3xl border border-amber-400/25 shadow-2xl flex flex-col justify-between p-5 transform -rotate-2 group-hover:rotate-0 group-hover:scale-105 transition-transform duration-500 ease-out select-none">
+          <div className="absolute -top-12 -right-12 w-56 h-56 rounded-full bg-[radial-gradient(circle,rgba(245,158,11,0.22)_0%,transparent_70%)] pointer-events-none" />
+          <div className="w-52 sm:w-60 bg-[#120b06] rounded-3xl border border-amber-400/25 group-hover:border-amber-400/45 shadow-2xl flex flex-col justify-between p-5 transition-colors duration-200 select-none">
             <div className="flex items-center justify-between border-b border-amber-500/15 pb-2.5 mb-3">
               <span className="font-serif text-xs font-bold text-amber-200">Narchuvai Foods</span>
               <Utensils className="w-4 h-4 text-amber-400" />
@@ -31,8 +31,8 @@ export const ProjectMockup: React.FC<ProjectMockupProps> = ({ slug, className = 
     case "sri-pragyaa":
       return (
         <div className={`w-full h-full bg-gradient-to-br from-[#0e1b33] via-[#091224] to-[#080417] relative flex items-center justify-center p-4 overflow-hidden ${className}`}>
-          <div className="absolute -bottom-10 -left-10 w-52 h-52 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="w-52 sm:w-60 bg-[#070d1b] rounded-3xl border border-cyan-400/25 shadow-2xl flex flex-col justify-between p-5 transform rotate-2 group-hover:rotate-0 group-hover:scale-105 transition-transform duration-500 ease-out select-none">
+          <div className="absolute -bottom-10 -left-10 w-56 h-56 rounded-full bg-[radial-gradient(circle,rgba(6,182,212,0.22)_0%,transparent_70%)] pointer-events-none" />
+          <div className="w-52 sm:w-60 bg-[#070d1b] rounded-3xl border border-cyan-400/25 group-hover:border-cyan-400/45 shadow-2xl flex flex-col justify-between p-5 transition-colors duration-200 select-none">
             <div className="flex items-center justify-between border-b border-cyan-500/15 pb-2.5 mb-3">
               <span className="text-xs font-bold text-cyan-200">Sri Pragyaa CA</span>
               <BookOpen className="w-4 h-4 text-cyan-400" />
@@ -51,8 +51,8 @@ export const ProjectMockup: React.FC<ProjectMockupProps> = ({ slug, className = 
     case "eththisai":
       return (
         <div className={`w-full h-full bg-gradient-to-br from-[#1f0c38] via-[#130824] to-[#080417] relative flex items-center justify-center p-4 overflow-hidden ${className}`}>
-          <div className="absolute top-0 right-0 w-48 h-48 bg-violet-500/25 rounded-full blur-3xl pointer-events-none" />
-          <div className="w-52 sm:w-60 bg-[#0c0618] rounded-3xl border border-violet-400/30 shadow-2xl flex flex-col justify-between p-5 transform -rotate-2 group-hover:rotate-0 group-hover:scale-105 transition-transform duration-500 ease-out select-none">
+          <div className="absolute top-0 right-0 w-56 h-56 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.26)_0%,transparent_70%)] pointer-events-none" />
+          <div className="w-52 sm:w-60 bg-[#0c0618] rounded-3xl border border-violet-400/30 group-hover:border-violet-400/50 shadow-2xl flex flex-col justify-between p-5 transition-colors duration-200 select-none">
             <div className="flex items-center justify-between border-b border-violet-500/15 pb-2.5 mb-3">
               <span className="text-xs font-bold text-violet-200">Eththisai</span>
               <Globe className="w-4 h-4 text-[#B896FF]" />
@@ -71,8 +71,8 @@ export const ProjectMockup: React.FC<ProjectMockupProps> = ({ slug, className = 
     case "china-india-business-bridge":
       return (
         <div className={`w-full h-full bg-gradient-to-br from-[#0a231e] via-[#061512] to-[#080417] relative flex items-center justify-center p-4 overflow-hidden ${className}`}>
-          <div className="absolute -bottom-10 -right-10 w-52 h-52 bg-emerald-400/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="w-52 sm:w-60 bg-[#061210] rounded-3xl border border-emerald-400/30 shadow-2xl flex flex-col justify-between p-5 transform rotate-2 group-hover:rotate-0 group-hover:scale-105 transition-transform duration-500 ease-out select-none">
+          <div className="absolute -bottom-10 -right-10 w-56 h-56 rounded-full bg-[radial-gradient(circle,rgba(52,211,153,0.22)_0%,transparent_70%)] pointer-events-none" />
+          <div className="w-52 sm:w-60 bg-[#061210] rounded-3xl border border-emerald-400/30 group-hover:border-emerald-400/50 shadow-2xl flex flex-col justify-between p-5 transition-colors duration-200 select-none">
             <div className="flex items-center justify-between border-b border-emerald-500/15 pb-2.5 mb-3">
               <span className="text-xs font-bold text-emerald-200">CIBB</span>
               <Briefcase className="w-4 h-4 text-emerald-400" />
