@@ -13,6 +13,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 
 const WORDMARK = "RYZE WORKS";
@@ -37,18 +38,22 @@ function useReducedMotionPref(): boolean {
   );
 }
 
-/** true when the <head> gate script skipped the preloader (non-home routes) */
+/** true when on a non-home route or skipped by the <head> gate script */
 function useSkipped(): boolean {
   return useSyncExternalStore(
     noopSubscribe,
-    () => document.documentElement.dataset.preloader === "skip",
+    () =>
+      window.location.pathname !== "/" ||
+      document.documentElement.dataset.preloader === "skip",
     () => false
   );
 }
 
 export default function Preloader() {
+  const pathname = usePathname();
   const reduced = useReducedMotionPref();
   const skipped = useSkipped();
+  const shouldSkip = skipped || pathname !== "/";
   const [phase, setPhase] = useState<Phase>("intro");
   const phaseRef = useRef<Phase>("intro");
   const telemetryRef = useRef<HTMLSpanElement>(null);
@@ -67,17 +72,19 @@ export default function Preloader() {
     setPhase("exit");
   }, []);
 
-  /* Fast path: if skipped, ensure document attributes and reveal events are cleanly dispatched */
+  /* Fast path: if skipped (e.g. non-home route), unlock scroll & reveal cosmic background immediately */
   useEffect(() => {
-    if (skipped) {
+    if (shouldSkip) {
       document.documentElement.dataset.preloader = "done";
       window.dispatchEvent(new Event("ryze:preloader-reveal"));
     }
-  }, [skipped]);
+  }, [shouldSkip]);
 
-  /* Intro: readiness gate + counter (or a short static hold for reduced motion) */
+  /* Intro: readiness gate + counter (home route only; skipped routes never enter here) */
   useEffect(() => {
-    if (skipped) return;
+    if (shouldSkip || phaseRef.current === "exit") return;
+    if (phase === "done") return;
+    phaseRef.current = "intro";
     document.documentElement.dataset.preloader = "intro";
 
     const onKey = (e: KeyboardEvent) => {
@@ -200,7 +207,7 @@ export default function Preloader() {
         document.documentElement.dataset.preloader = "done";
       }
     };
-  }, [skipped, reduced, startExit]);
+  }, [shouldSkip, phase, reduced, startExit]);
 
   /* Exit: unmount once the split has finished */
   useEffect(() => {
@@ -216,7 +223,7 @@ export default function Preloader() {
     return () => window.clearTimeout(id);
   }, [phase, reduced]);
 
-  if (skipped || phase === "done") return null;
+  if (shouldSkip || phase === "done") return null;
 
   const exiting = phase === "exit";
   const panelExit = (dir: 1 | -1) =>
