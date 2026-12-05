@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { ProjectCard } from "@/components/projects/ProjectCard";
+import { MobileWorkCard } from "@/components/projects/MobileWorkCard";
 import { Search, X, SearchX } from "lucide-react";
 import { motion } from "framer-motion";
 import { Project } from "@/types";
@@ -28,8 +29,8 @@ export function ProjectsClient({ initialProjects }: ProjectsClientProps) {
 
   return (
     <>
-      {/* Unified Obsidian Dock Pinned Beneath Header */}
-      <div className="bg-[#0B0813]/95 border border-white/10 rounded-2xl p-2 sm:p-2.5 shadow-[0_10px_30px_rgba(0,0,0,0.5)] flex flex-col md:flex-row md:items-center md:justify-between gap-3 sticky top-24 z-30 my-8">
+      {/* Unified Obsidian Filter & Search Bar */}
+      <div className="bg-[#0B0813]/95 border border-white/10 rounded-2xl p-2 sm:p-2.5 shadow-[0_10px_30px_rgba(0,0,0,0.5)] flex flex-col md:flex-row md:items-center md:justify-between gap-3 relative my-8">
         {/* Interactive Filter Tabs with Framer Motion Sliding Active Pill */}
         <div className="flex flex-wrap items-center gap-1.5 relative">
           {industries.map((ind) => {
@@ -101,11 +102,21 @@ export function ProjectsClient({ initialProjects }: ProjectsClientProps) {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
-          {filteredProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
+        <>
+          {/* Compact mobile-only cards (< md) matching _private/compact mobile ui design */}
+          <div className="grid grid-cols-1 min-[440px]:grid-cols-2 gap-3.5 items-stretch mb-16 md:hidden">
+            {filteredProjects.map((project) => (
+              <MobileWorkCard key={project.id} project={project} />
+            ))}
+          </div>
+
+          {/* Desktop cards (>= md, untouched) */}
+          <div className="hidden md:grid md:grid-cols-2 gap-8 mb-20">
+            {filteredProjects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
+        </>
       )}
     </>
   );
