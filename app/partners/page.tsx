@@ -46,7 +46,7 @@ export default function PartnersPage() {
               </div>
               <div>
                 <span className="font-mono text-[10px] text-violet-400 uppercase tracking-widest block mb-1">
-                  0{idx + 1} // PARTNERSHIP TRACK
+                  {`0${idx + 1} // PARTNERSHIP TRACK`}
                 </span>
                 <h2 className="text-lg font-bold text-white">{type}</h2>
               </div>

@@ -68,6 +68,25 @@ const { ROW_PATHS, COL_PATHS } = (() => {
 export const ClosingCTA: React.FC = () => {
   return (
     <div className="relative z-10 w-full">
+      {/* Pre-Footer Capabilities Strip Divider */}
+      <div className="border-t border-[#1D1733] bg-[#06040E]/92 py-4">
+        <div className="max-w-[1280px] mx-auto px-6 lg:px-20 flex flex-wrap items-center justify-center gap-x-5 sm:gap-x-6 gap-y-2 text-[#9E98B3]">
+          {CAPABILITY_ITEMS.map((item, idx) => (
+            <React.Fragment key={item}>
+              <span className="font-mono text-[10px] sm:text-[11px] leading-[16px] tracking-[1.3px] font-medium uppercase">
+                {item}
+              </span>
+              {idx < CAPABILITY_ITEMS.length - 1 && (
+                <span
+                  className="w-1 h-1 rounded-full bg-[#C4A5FF]"
+                  aria-hidden="true"
+                />
+              )}
+            </React.Fragment>
+          ))}
+        </div>
+      </div>
+
       {/* Static Closing CTA Banner matching _private/desktop ui */}
       <section
         id="enquire"
@@ -152,25 +171,6 @@ export const ClosingCTA: React.FC = () => {
           </a>
         </div>
       </section>
-
-      {/* Static Capabilities Strip */}
-      <div className="border-b border-[#1D1733] bg-[#06040E]/92 py-4">
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-20 flex flex-wrap items-center justify-center gap-x-5 sm:gap-x-6 gap-y-2 text-[#9E98B3]">
-          {CAPABILITY_ITEMS.map((item, idx) => (
-            <React.Fragment key={item}>
-              <span className="font-mono text-[10px] sm:text-[11px] leading-[16px] tracking-[1.3px] font-medium uppercase">
-                {item}
-              </span>
-              {idx < CAPABILITY_ITEMS.length - 1 && (
-                <span
-                  className="w-1 h-1 rounded-full bg-[#C4A5FF]"
-                  aria-hidden="true"
-                />
-              )}
-            </React.Fragment>
-          ))}
-        </div>
-      </div>
     </div>
   );
 };

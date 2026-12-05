@@ -197,10 +197,10 @@ export function DesktopHomeExperience() {
         id="desktop-post-intro-cta"
         className="relative overflow-hidden border-t border-b border-[#1D1733] bg-[#06040E]/55"
       >
-        {/* Subtle centered luminous violet aura blending from the intro sequence while keeping stardust visible */}
+        {/* Deep, wide top radial violet light bloom bridging cleanly out of the 270-frame intro */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[760px] h-[380px] rounded-full bg-[radial-gradient(circle_at_center,rgba(112,66,255,0.2)_0%,rgba(139,92,246,0.07)_45%,transparent_72%)]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_75%_65%_at_50%_0%,rgba(112,66,255,0.28)_0%,rgba(167,139,250,0.08)_48%,transparent_76%)]"
         />
 
         <div className="relative max-w-[1280px] mx-auto px-8 lg:px-20 py-14 lg:py-16">
@@ -348,7 +348,7 @@ export function DesktopHomeExperience() {
                 key={service.slug}
                 href={`/services/${service.slug}`}
                 data-cursor="VIEW"
-                className="group h-full p-6 rounded-[16px] bg-[#0D0A19]/88 border border-[#2B2347] hover:border-[#C4A5FF] transition-colors duration-150 flex flex-col justify-between gap-6"
+                className="group h-full p-6 rounded-[16px] bg-[linear-gradient(180deg,rgba(167,139,250,0.06)_0%,rgba(14,9,32,0.88)_100%)] border border-[#2B2347] hover:border-[#C4A5FF] shadow-[inset_0_1px_0_0_rgba(167,139,250,0.22),0_20px_50px_-20px_rgba(0,0,0,0.8)] transition-colors duration-150 flex flex-col justify-between gap-6"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex flex-col gap-3">
@@ -387,7 +387,7 @@ export function DesktopHomeExperience() {
                 key={service.slug}
                 href={`/services/${service.slug}`}
                 data-cursor="VIEW"
-                className="group h-full p-6 rounded-[16px] bg-[#0D0A19]/88 border border-[#2B2347] hover:border-[#C4A5FF] transition-colors duration-150 flex flex-col justify-between gap-4"
+                className="group h-full p-6 rounded-[16px] bg-[linear-gradient(180deg,rgba(167,139,250,0.06)_0%,rgba(14,9,32,0.88)_100%)] border border-[#2B2347] hover:border-[#C4A5FF] shadow-[inset_0_1px_0_0_rgba(167,139,250,0.22),0_20px_50px_-20px_rgba(0,0,0,0.8)] transition-colors duration-150 flex flex-col justify-between gap-4"
               >
                 <div className="flex flex-col gap-3">
                   <div className="flex items-center justify-between gap-2">
@@ -426,7 +426,7 @@ export function DesktopHomeExperience() {
                 key={service.slug}
                 href={`/services/${service.slug}`}
                 data-cursor="VIEW"
-                className="group h-full p-6 rounded-[16px] bg-[#0D0A19]/88 border border-[#2B2347] hover:border-[#C4A5FF] transition-colors duration-150 flex flex-col justify-between gap-5"
+                className="group h-full p-6 rounded-[16px] bg-[linear-gradient(180deg,rgba(167,139,250,0.06)_0%,rgba(14,9,32,0.88)_100%)] border border-[#2B2347] hover:border-[#C4A5FF] shadow-[inset_0_1px_0_0_rgba(167,139,250,0.22),0_20px_50px_-20px_rgba(0,0,0,0.8)] transition-colors duration-150 flex flex-col justify-between gap-5"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex flex-col gap-2">
@@ -504,7 +504,7 @@ export function DesktopHomeExperience() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="relative rounded-[24px] border border-[#2B2347] bg-[#0D0A19]/88 overflow-hidden min-h-[280px] p-8 flex flex-col justify-between">
+            <div className="relative rounded-[24px] border border-[#2B2347] bg-[linear-gradient(180deg,rgba(167,139,250,0.06)_0%,rgba(14,9,32,0.88)_100%)] shadow-[inset_0_1px_0_0_rgba(167,139,250,0.22),0_20px_50px_-20px_rgba(0,0,0,0.8)] overflow-hidden min-h-[280px] p-8 flex flex-col justify-between">
               {/* Luminous Violet Orbital Arc Visual (Retains cosmic stardust transparency) */}
               <div
                 aria-hidden="true"

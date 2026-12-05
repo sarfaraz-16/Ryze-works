@@ -29,8 +29,10 @@ export default function ContactPage() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get("type") === "partnership") {
-      setEnquiryType("partnership");
-      setFormData((prev) => ({ ...prev, serviceInterest: "Partnership / Collaboration" }));
+      queueMicrotask(() => {
+        setEnquiryType("partnership");
+        setFormData((prev) => ({ ...prev, serviceInterest: "Partnership / Collaboration" }));
+      });
     }
   }, []);
 
