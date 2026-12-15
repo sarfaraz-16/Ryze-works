@@ -13,16 +13,16 @@ export interface ProjectCardProps {
 
 // Brand-specific ambient radial glows
 const BRAND_GLOWS: Record<string, string> = {
-  nostic: "rgba(168, 85, 247, 0.12)",   // Deep silver / violet glow
-  zepto: "rgba(147, 51, 234, 0.18)",    // Electric purple / berry glow
-  yulu: "rgba(6, 182, 212, 0.14)",      // Deep cyan / emerald glow
-  cred: "rgba(245, 158, 11, 0.10)",     // Subtle obsidian / gold glow
-  simpl: "rgba(16, 185, 129, 0.14)",    // Mint / emerald green glow
-  razorpay: "rgba(59, 130, 246, 0.14)", // Royal blue / indigo glow
+  "narchuvai-foods": "rgba(245, 158, 11, 0.14)",
+  "sri-pragyaa": "rgba(6, 182, 212, 0.14)",
+  eththisai: "rgba(168, 85, 247, 0.16)",
+  "china-india-business-bridge": "rgba(16, 185, 129, 0.14)",
+  nostic: "rgba(168, 85, 247, 0.12)",
 };
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, className = "" }) => {
   const brandGlow = BRAND_GLOWS[project.slug.toLowerCase()] || "rgba(168, 85, 247, 0.12)";
+  const hasRemoteHero = Boolean(project.heroImage && project.heroImage.startsWith("http"));
 
   return (
     <TiltCard3D
@@ -43,16 +43,31 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, className = "
 
       {/* 1. Upper Media Theater (approx 55-60% height: 250px–280px) with Dedicated Dark-Glass Frame */}
       <div className="relative w-full h-[250px] sm:h-[280px] bg-black/30 border-b border-white/5 overflow-hidden flex items-center justify-center z-10">
-        {/* Subtle Radial Spotlight Gradient Focused Directly Behind Device */}
-        <div
-          className="absolute inset-0 pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity duration-300"
-          style={{
-            background: `radial-gradient(circle at 50% 50%, ${brandGlow.replace('0.12', '0.25').replace('0.14', '0.28').replace('0.18', '0.32').replace('0.10', '0.22')} 0%, transparent 70%)`,
-          }}
-        />
+        {hasRemoteHero ? (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={project.heroImage}
+              alt={project.title}
+              loading="lazy"
+              className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0E0920] via-transparent to-black/45 pointer-events-none" />
+          </>
+        ) : (
+          <>
+            {/* Subtle Radial Spotlight Gradient Focused Directly Behind Device */}
+            <div
+              className="absolute inset-0 pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity duration-300"
+              style={{
+                background: `radial-gradient(circle at 50% 50%, ${brandGlow.replace('0.12', '0.25').replace('0.14', '0.28').replace('0.18', '0.32').replace('0.10', '0.22')} 0%, transparent 70%)`,
+              }}
+            />
 
-        {/* Scaled Device Mockup with Frame Bleed and Hover Elevation */}
-        <ProjectMockup slug={project.slug} className="w-full h-full" />
+            {/* Scaled Device Mockup with Frame Bleed and Hover Elevation */}
+            <ProjectMockup slug={project.slug} className="w-full h-full" />
+          </>
+        )}
 
         {/* Card Top Taxonomies Pinned Inside Media Theater */}
         <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-20 pointer-events-none">

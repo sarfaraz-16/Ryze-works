@@ -32,6 +32,7 @@ export default async function ProjectsPage() {
           industry,
           description,
           hero_image,
+          gallery,
           tags,
           is_featured
         `)
@@ -48,6 +49,7 @@ export default async function ProjectsPage() {
           industry: p.industry,
           description: p.description,
           heroImage: p.hero_image,
+          gallery: p.gallery || [],
           tags: p.tags || [],
           isFeatured: p.is_featured,
           linkText: `${p.industry} →`

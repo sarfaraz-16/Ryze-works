@@ -9,6 +9,7 @@ export interface ProjectDetailHeroProps {
   title: string;
   category: string;
   industry: string;
+  heroImage?: string;
 }
 
 const BRAND_GLOWS: Record<string, string> = {
@@ -24,8 +25,10 @@ export const ProjectDetailHero: React.FC<ProjectDetailHeroProps> = ({
   title,
   category,
   industry,
+  heroImage,
 }) => {
   const brandGlow = BRAND_GLOWS[slug.toLowerCase()] || "rgba(168, 85, 247, 0.25)";
+  const hasRemoteHero = Boolean(heroImage && heroImage.startsWith("http"));
 
   const renderIcon = () => {
     switch (slug.toLowerCase()) {
@@ -55,17 +58,39 @@ export const ProjectDetailHero: React.FC<ProjectDetailHeroProps> = ({
       {/* Subtle Background Grid */}
       <div className="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none opacity-60" />
 
-      {/* Center Card */}
-      <div className="relative z-10 w-full max-w-md bg-[#0B0813]/90 border border-white/15 rounded-3xl p-8 shadow-2xl text-center">
-        <div className="w-20 h-20 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center mx-auto mb-5">
-          {renderIcon()}
+      {hasRemoteHero ? (
+        <div className="relative z-10 flex flex-col md:flex-row items-center gap-8 max-w-4xl w-full justify-center py-4">
+          <div className="rounded-2xl overflow-hidden border border-white/15 bg-[#0B0813]/90 p-2.5 shadow-2xl shrink-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={heroImage}
+              alt={`${title} featured campaign creative`}
+              className="max-h-[340px] sm:max-h-[390px] w-auto rounded-xl object-contain"
+            />
+          </div>
+          <div className="bg-[#0B0813]/85 border border-white/12 rounded-2xl p-6 sm:p-7 max-w-sm text-left shadow-2xl">
+            <div className="w-12 h-12 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center mb-4">
+              {renderIcon()}
+            </div>
+            <div className="font-mono text-[10px] uppercase tracking-widest text-violet-300 mb-2">
+              {category}
+            </div>
+            <h2 className="text-2xl font-bold text-white mb-2">{title}</h2>
+            <p className="text-xs font-mono text-zinc-400">{industry}</p>
+          </div>
         </div>
-        <div className="font-mono text-[10px] uppercase tracking-widest text-violet-300 mb-2">
-          {category}
+      ) : (
+        <div className="relative z-10 w-full max-w-md bg-[#0B0813]/90 border border-white/15 rounded-3xl p-8 shadow-2xl text-center">
+          <div className="w-20 h-20 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center mx-auto mb-5">
+            {renderIcon()}
+          </div>
+          <div className="font-mono text-[10px] uppercase tracking-widest text-violet-300 mb-2">
+            {category}
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2">{title}</h2>
+          <p className="text-xs font-mono text-zinc-400">{industry}</p>
         </div>
-        <h2 className="text-2xl sm:text-3xl font-bold text-white mb-2">{title}</h2>
-        <p className="text-xs font-mono text-zinc-400">{industry}</p>
-      </div>
+      )}
 
       {/* Top Left Watermark Tag */}
       <div className="absolute top-6 left-6 font-mono text-[10px] uppercase tracking-widest text-zinc-400/80 bg-white/[0.04] backdrop-blur-md px-3 py-1 rounded-full border border-white/10 pointer-events-none">

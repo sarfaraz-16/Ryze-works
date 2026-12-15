@@ -333,16 +333,40 @@ export const KEY_DIFFERENTIATORS = [
   }
 ];
 
-export const TRUSTED_CLIENTS = [
-  { name: "Velve", label: "Velve unisex salon", industry: "Beauty & Salon", logoStyle: "font-semibold tracking-wide" },
-  { name: "Eththisai", label: "Eththisai", industry: "Community & Events", logoStyle: "font-bold tracking-tight" },
+export const TRUSTED_CLIENTS: Array<{
+  name: string;
+  label: string;
+  industry: string;
+  logoStyle: string;
+  logoUrl?: string;
+}> = [
+  {
+    name: "Velve",
+    label: "Velve unisex salon",
+    industry: "Beauty & Salon",
+    logoStyle: "font-semibold tracking-wide",
+    logoUrl: "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/velve/logo.png",
+  },
+  {
+    name: "Eththisai",
+    label: "Eththisai",
+    industry: "Community & Events",
+    logoStyle: "font-bold tracking-tight",
+    logoUrl: "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/eththisai/logo.png",
+  },
   { name: "Happy Break", label: "Happy Break", industry: "Food & Hospitality", logoStyle: "font-black tracking-normal" },
   { name: "Hair Mechanix", label: "Hair Mechanix", industry: "Beauty & Grooming", logoStyle: "font-mono uppercase tracking-wider" },
   { name: "SAS Fitness", label: "SAS Fitness", industry: "Fitness & Wellness", logoStyle: "font-black tracking-wider uppercase" },
   { name: "Reybha Couture", label: "Reybha Couture", industry: "Fashion & Couture", logoStyle: "font-serif tracking-widest uppercase font-bold" },
   { name: "MRL solutions", label: "MRL solutions", industry: "Professional Solutions", logoStyle: "font-mono tracking-tight" },
   { name: "Sri Pragyaa CA institute", label: "Sri Pragyaa CA institute", industry: "Education", logoStyle: "font-semibold tracking-wide" },
-  { name: "Narchuvai foods", label: "Narchuvai foods", industry: "Food & Consumer Products", logoStyle: "font-serif font-bold tracking-normal" },
+  {
+    name: "Narchuvai foods",
+    label: "Narchuvai foods",
+    industry: "Food & Consumer Products",
+    logoStyle: "font-serif font-bold tracking-normal",
+    logoUrl: "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/narchuvai/logo.png",
+  },
   { name: "Studio madras", label: "Studio madras", industry: "Architecture & Design", logoStyle: "font-mono tracking-widest uppercase" }
 ];
 
@@ -356,7 +380,14 @@ export const FEATURED_PROJECTS: Project[] = [
     industry: "Food & Consumer Products",
     description:
       "Ryzeworks partnered with Narchuvai to strengthen its digital brand presence by blending authentic Chettinad heritage with contemporary storytelling—communicating product authenticity, building consumer trust and driving demand.",
-    heroImage: "/images/projects/narchuvai-foods.jpg",
+    heroImage: "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/narchuvai/hero.webp",
+    gallery: [
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/narchuvai/hero.webp",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/narchuvai/poster-1.webp",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/narchuvai/poster-2.webp",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/narchuvai/reel-1.mp4",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/narchuvai/reel-2.mp4"
+    ],
     tags: [
       "Brand Strategy & Positioning",
       "Market & Competitor Research",
@@ -381,6 +412,7 @@ export const FEATURED_PROJECTS: Project[] = [
     description:
       "Communicating founder philosophy, academy identity and aspirant-focused CA and CMA coaching education through structured storytelling scripts and content planning.",
     heroImage: "/images/projects/sri-pragyaa.jpg",
+    gallery: [],
     tags: ["Storytelling Scripts", "Content Planning", "Education Brand"],
     isFeatured: true,
     linkText: "Education →"
@@ -394,7 +426,16 @@ export const FEATURED_PROJECTS: Project[] = [
     industry: "Community & Events",
     description:
       "Communicating a global Tamil community and event initiatives through cohesive social content and structured event communication planning.",
-    heroImage: "/images/projects/eththisai.jpg",
+    heroImage: "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/eththisai/hero.webp",
+    gallery: [
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/eththisai/hero.webp",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/eththisai/carousel-02.webp",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/eththisai/carousel-03.webp",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/eththisai/carousel-04.webp",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/eththisai/poster-voice.webp",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/eththisai/poster-teachers-day.webp",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/eththisai/reel-1.mp4"
+    ],
     tags: ["Social Content", "Event Communication", "Community"],
     isFeatured: true,
     linkText: "Community →"
@@ -409,6 +450,7 @@ export const FEATURED_PROJECTS: Project[] = [
     description:
       "Communicating community value and cross-border business-related content through structured Reel, post and story planning.",
     heroImage: "/images/projects/cibb.jpg",
+    gallery: [],
     tags: ["Reel Planning", "Content Strategy", "Business Community"],
     isFeatured: true,
     linkText: "Business Community →"
@@ -431,7 +473,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     results:
       "Draft narrative for a project in progress — verified campaign performance metrics will be published upon completion.",
     accentColor: "from-amber-950/50 via-purple-950/30 to-slate-950/80",
-    image: "/images/case-studies/narchuvai-wide.jpg",
+    image: "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/narchuvai/hero.webp",
     tag: "Food & Consumer Products · In Progress"
   }
 ];

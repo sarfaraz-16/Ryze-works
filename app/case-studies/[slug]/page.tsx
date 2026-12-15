@@ -4,7 +4,8 @@ import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
-import { CASE_STUDIES } from "@/data/siteData";
+import { CASE_STUDIES, FEATURED_PROJECTS } from "@/data/siteData";
+import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { createClient } from "@/lib/supabase/server";
 import { ArrowLeft, ArrowRight, ShieldCheck, Award } from "lucide-react";
 
@@ -34,6 +35,7 @@ export async function generateStaticParams() {
 export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps) {
   const { slug } = await params;
   let cs = CASE_STUDIES.find((item) => item.slug === slug);
+  let linkedGallery: string[] = [];
 
   try {
     const supabase = await createClient();
@@ -57,7 +59,8 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
             id,
             title,
             slug,
-            industry
+            industry,
+            gallery
           )
         `)
         .eq("slug", slug)
@@ -65,6 +68,10 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
         .single();
 
       if (!error && data) {
+        const joinedProject = Array.isArray(data.projects) ? data.projects[0] : data.projects;
+        if (joinedProject && Array.isArray(joinedProject.gallery)) {
+          linkedGallery = joinedProject.gallery;
+        }
         cs = {
           id: data.id,
           slug: data.slug,
@@ -88,6 +95,19 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
   if (!cs) {
     notFound();
   }
+
+  if (linkedGallery.length === 0) {
+    const fallbackProject = FEATURED_PROJECTS.find(
+      (p) => p.client.toLowerCase() === cs!.client.toLowerCase()
+    );
+    linkedGallery = fallbackProject?.gallery || [];
+  }
+  const galleryItems =
+    linkedGallery.length > 0
+      ? linkedGallery
+      : cs.image?.startsWith("http")
+        ? [cs.image]
+        : [];
 
   return (
     <main className="min-h-[calc(100vh-80px)] bg-transparent text-zinc-100 overflow-x-hidden relative selection:bg-[#7042FF]/30 selection:text-[#B896FF]">
@@ -169,6 +189,9 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
             </p>
           </div>
         </div>
+
+        {/* Visual Campaign Creatives & Reels */}
+        <ProjectGallery gallery={galleryItems} title={cs.client} />
 
         {/* Closing Action */}
         <div className="bg-[#0B0813]/80 backdrop-blur-2xl border border-white/10 rounded-3xl p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xl">

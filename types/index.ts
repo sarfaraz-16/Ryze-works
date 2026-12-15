@@ -28,6 +28,7 @@ export interface Project {
   industry: string;
   description: string;
   heroImage: string;
+  gallery?: string[];
   tags: string[];
   isFeatured: boolean;
   linkText: string;

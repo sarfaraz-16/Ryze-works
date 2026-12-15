@@ -28,6 +28,7 @@ import {
   CASE_STUDIES,
   SITE_CONTACT,
 } from '@/data/siteData';
+import { ClientLogoMark } from '@/components/ui/ClientLogoMark';
 
 const PROJECT_BADGE_COLORS: Record<string, string> = {
   'narchuvai-foods': 'text-[#D99B4E]',
@@ -38,96 +39,6 @@ const PROJECT_BADGE_COLORS: Record<string, string> = {
 
 export function DesktopHomeExperience() {
   const [activeSectorIdx, setActiveSectorIdx] = useState(0);
-
-  const renderClientLogo = (client: (typeof TRUSTED_CLIENTS)[number]) => {
-    switch (client.name) {
-      case 'Velve':
-        return (
-          <div className="flex items-center gap-1.5">
-            <span className="text-lg font-bold tracking-tight text-[#F5F3FF] uppercase">
-              VELVE
-            </span>
-            <span className="text-[10px] font-mono text-[#C4A5FF] border border-[#2B2347] px-1.5 py-0.5 rounded">
-              SALON
-            </span>
-          </div>
-        );
-      case 'Eththisai':
-        return (
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#C4A5FF] inline-block shadow-[0_0_8px_#C4A5FF]" />
-            <span className="text-lg font-extrabold tracking-normal text-[#F5F3FF]">
-              Eththisai
-            </span>
-          </div>
-        );
-      case 'Happy Break':
-        return (
-          <span className="text-lg font-black tracking-tight text-amber-200/90 lowercase">
-            happy break.
-          </span>
-        );
-      case 'Hair Mechanix':
-        return (
-          <span className="text-base font-mono font-bold tracking-[0.18em] uppercase text-[#F5F3FF]">
-            HAIR MECHANIX
-          </span>
-        );
-      case 'SAS Fitness':
-        return (
-          <div className="flex items-center gap-1.5">
-            <span className="text-lg font-black tracking-wider uppercase text-[#F5F3FF]">
-              SAS
-            </span>
-            <span className="text-[11px] font-mono font-semibold tracking-widest text-[#4ADE80] uppercase">
-              FITNESS
-            </span>
-          </div>
-        );
-      case 'Reybha Couture':
-        return (
-          <span className="text-lg font-serif font-bold tracking-widest uppercase text-[#F5F3FF]/95">
-            REYBHA COUTURE
-          </span>
-        );
-      case 'MRL solutions':
-        return (
-          <div className="flex items-center gap-1.5 font-mono">
-            <span className="text-lg font-bold tracking-tight text-[#F5F3FF]">MRL</span>
-            <span className="text-xs text-[#9E98B3] font-light">solutions</span>
-          </div>
-        );
-      case 'Sri Pragyaa CA institute':
-        return (
-          <div className="flex items-center gap-2">
-            <span className="text-lg font-semibold tracking-tight text-[#F5F3FF]">
-              Sri Pragyaa
-            </span>
-            <span className="text-[10px] font-mono text-[#60A5FA] border border-[#2B2347] px-1.5 py-0.5 rounded uppercase">
-              CA Institute
-            </span>
-          </div>
-        );
-      case 'Narchuvai foods':
-        return (
-          <span className="text-lg font-serif font-bold tracking-normal text-amber-100/95">
-            Narchuvai Foods
-          </span>
-        );
-      case 'Studio madras':
-        return (
-          <span className="text-base font-mono font-bold tracking-[0.2em] uppercase text-[#F5F3FF]/90">
-            STUDIO MADRAS
-          </span>
-        );
-      default:
-        return (
-          <span className="text-lg font-bold text-[#F5F3FF]">
-            {client.label || client.name}
-          </span>
-        );
-    }
-  };
 
   const renderDiffIcon = (num: string) => {
     const cls = 'w-5 h-5 text-[#C4A5FF] shrink-0';
@@ -260,7 +171,7 @@ export function DesktopHomeExperience() {
                 key={`${client.name}-${idx}`}
                 className="flex items-center justify-center shrink-0 px-2 transition-transform duration-200 hover:scale-105"
               >
-                {renderClientLogo(client)}
+                <ClientLogoMark client={client} />
               </div>
             ))}
           </div>

@@ -162,6 +162,7 @@ export async function syncBaselineProjects(): Promise<ProjectActionResponse> {
       industry: p.industry,
       description: p.description,
       hero_image: p.heroImage,
+      gallery: p.gallery || [],
       tags: p.tags || [],
       is_featured: Boolean(p.isFeatured),
       is_verified: true,

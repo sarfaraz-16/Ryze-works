@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
 import { ProjectDetailHero } from "@/components/projects/ProjectDetailHero";
+import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { FEATURED_PROJECTS, TESTIMONIALS_DATA } from "@/data/siteData";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 import { ArrowLeft, ArrowRight, ShieldCheck, Star } from "lucide-react";
@@ -79,6 +80,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           industry: data.industry,
           description: data.description,
           heroImage: data.hero_image,
+          gallery: data.gallery || project?.gallery || [],
           tags: data.tags || [],
           isFeatured: data.is_featured,
           linkText: `${data.industry} →`
@@ -194,8 +196,12 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             title={project.title}
             category={project.category}
             industry={project.industry}
+            heroImage={project.heroImage}
           />
         </div>
+
+        {/* Campaign Visuals & Reels Gallery */}
+        <ProjectGallery gallery={project.gallery} title={project.title} />
 
         {/* Project Scope Matrix */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">

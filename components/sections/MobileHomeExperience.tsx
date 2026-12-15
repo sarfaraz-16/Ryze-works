@@ -24,6 +24,7 @@ import {
   CASE_STUDIES,
   SITE_CONTACT,
 } from '@/data/siteData';
+import { ClientLogoMark } from '@/components/ui/ClientLogoMark';
 
 const SERVICE_SHORT_LABELS: Record<string, { label: string; blurb: string }> = {
   '01': { label: 'PRODUCTION', blurb: 'From concept to compelling visual content.' },
@@ -98,96 +99,6 @@ export function MobileHomeExperience() {
 
   const activeSector = TARGET_INDUSTRIES[activeSectorIdx] || TARGET_INDUSTRIES[0];
 
-  const renderClientLogo = (client: (typeof TRUSTED_CLIENTS)[number]) => {
-    switch (client.name) {
-      case 'Velve':
-        return (
-          <div className="flex items-center gap-1">
-            <span className="text-sm font-bold tracking-tight text-white uppercase">
-              VELVE
-            </span>
-            <span className="text-[9px] font-mono text-violet-400 border border-violet-500/30 px-1 py-0.5 rounded">
-              SALON
-            </span>
-          </div>
-        );
-      case 'Eththisai':
-        return (
-          <div className="flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-violet-400 inline-block shadow-[0_0_8px_#a78bfa]" />
-            <span className="text-sm font-extrabold tracking-normal text-white">
-              Eththisai
-            </span>
-          </div>
-        );
-      case 'Happy Break':
-        return (
-          <span className="text-sm font-black tracking-tight text-amber-200/90 lowercase">
-            happy break.
-          </span>
-        );
-      case 'Hair Mechanix':
-        return (
-          <span className="text-xs font-mono font-bold tracking-[0.16em] uppercase text-zinc-100">
-            HAIR MECHANIX
-          </span>
-        );
-      case 'SAS Fitness':
-        return (
-          <div className="flex items-center gap-1">
-            <span className="text-sm font-black tracking-wider uppercase text-white">
-              SAS
-            </span>
-            <span className="text-[10px] font-mono font-semibold tracking-widest text-emerald-400 uppercase">
-              FITNESS
-            </span>
-          </div>
-        );
-      case 'Reybha Couture':
-        return (
-          <span className="text-sm font-serif font-bold tracking-widest uppercase text-white/95">
-            REYBHA COUTURE
-          </span>
-        );
-      case 'MRL solutions':
-        return (
-          <div className="flex items-center gap-1 font-mono">
-            <span className="text-sm font-bold tracking-tight text-white">MRL</span>
-            <span className="text-[11px] text-zinc-400 font-light">solutions</span>
-          </div>
-        );
-      case 'Sri Pragyaa CA institute':
-        return (
-          <div className="flex items-center gap-1.5">
-            <span className="text-sm font-semibold tracking-tight text-white">
-              Sri Pragyaa
-            </span>
-            <span className="text-[9px] font-mono text-cyan-300 border border-cyan-500/30 px-1 py-0.5 rounded uppercase">
-              CA Institute
-            </span>
-          </div>
-        );
-      case 'Narchuvai foods':
-        return (
-          <span className="text-sm font-serif font-bold tracking-normal text-amber-100/95">
-            Narchuvai Foods
-          </span>
-        );
-      case 'Studio madras':
-        return (
-          <span className="text-xs font-mono font-bold tracking-[0.18em] uppercase text-white/90">
-            STUDIO MADRAS
-          </span>
-        );
-      default:
-        return (
-          <span className="text-sm font-bold text-white">
-            {client.label || client.name}
-          </span>
-        );
-    }
-  };
-
   return (
     <div className="w-full bg-[#080417] text-white overflow-x-hidden flex flex-col">
       {/* 1. Centered Post-Intro Hero Card (Pure Dark Glassmorphism) */}
@@ -238,7 +149,7 @@ export function MobileHomeExperience() {
                 key={`${client.name}-${idx}`}
                 className="flex items-center justify-center shrink-0 px-1 whitespace-nowrap"
               >
-                {renderClientLogo(client)}
+                <ClientLogoMark client={client} compact />
               </div>
             ))}
           </div>
