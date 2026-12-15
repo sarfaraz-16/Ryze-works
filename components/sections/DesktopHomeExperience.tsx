@@ -103,6 +103,61 @@ export function DesktopHomeExperience() {
   const orderedSectorIndices = [0, 3, 1, 4, 2, 5];
   const activeSector = TARGET_INDUSTRIES[activeSectorIdx] || TARGET_INDUSTRIES[0];
 
+  const renderServiceBentoCard = (service: (typeof SERVICES_DATA)[number], isFourColRow = false) => {
+    const isFeaturedBrandCard = service.num === '03';
+    return (
+      <Link
+        key={service.slug}
+        href={`/services/${service.slug}`}
+        data-cursor="VIEW"
+        className={`group h-full p-6 rounded-[16px] bg-[linear-gradient(180deg,rgba(167,139,250,0.06)_0%,rgba(14,9,32,0.88)_100%)] border ${
+          isFeaturedBrandCard
+            ? 'border-[#6D47FF]/60 shadow-[inset_0_1px_0_0_rgba(196,165,255,0.3),0_20px_50px_-20px_rgba(112,66,255,0.28)]'
+            : 'border-[#2B2347] shadow-[inset_0_1px_0_0_rgba(167,139,250,0.22),0_20px_50px_-20px_rgba(0,0,0,0.8)]'
+        } hover:border-[#C4A5FF] transition-colors duration-150 flex flex-col justify-between gap-5`}
+      >
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="px-2 py-0.5 rounded-full bg-[#18132E] border border-[#2B2347] font-mono text-[11px] leading-[16px] tracking-[1.4px] font-medium text-[#C4A5FF] shrink-0">
+                {service.num}
+              </span>
+              <span className="font-mono text-[11px] leading-[16px] tracking-[1.2px] font-medium uppercase text-[#9E98B3] truncate">
+                {(service.category || service.group).toUpperCase()}
+              </span>
+            </div>
+            {renderServiceIcon(service.num, isFourColRow ? 'sm' : 'lg')}
+          </div>
+
+          <h3
+            className={`${
+              isFourColRow
+                ? 'text-[16px] leading-[23px] tracking-[-0.1px]'
+                : 'text-[19px] leading-[26px] tracking-[-0.2px]'
+            } font-semibold ${
+              isFeaturedBrandCard ? 'text-[#C4A5FF]' : 'text-[#F5F3FF]'
+            } group-hover:text-[#C4A5FF] transition-colors`}
+          >
+            {service.name}
+          </h3>
+
+          <p className="text-[12px] leading-[18px] text-[#C4A5FF]/90 font-medium">
+            {service.tagline}
+          </p>
+
+          <p className="text-[12px] leading-[18px] tracking-[0.1px] text-[#9E98B3] line-clamp-2">
+            {service.description}
+          </p>
+        </div>
+
+        <div className="inline-flex items-center gap-1.5 text-[13px] leading-[18px] tracking-[0.4px] font-semibold text-[#F5F3FF] group-hover:text-[#C4A5FF] transition-colors duration-150 pt-1">
+          <span>Explore Service</span>
+          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
+        </div>
+      </Link>
+    );
+  };
+
   return (
     <div className="relative z-10 w-full bg-transparent text-[#F5F3FF] antialiased">
       {/* 1. Post-Intro Hero Section (Translucent over live 3D CosmicBackground stardust) */}
@@ -256,119 +311,17 @@ export function DesktopHomeExperience() {
 
           {/* Row 1: 3 Columns (01, 02, 03) */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-            {servicesRow1.map((service) => (
-              <Link
-                key={service.slug}
-                href={`/services/${service.slug}`}
-                data-cursor="VIEW"
-                className="group h-full p-6 rounded-[16px] bg-[linear-gradient(180deg,rgba(167,139,250,0.06)_0%,rgba(14,9,32,0.88)_100%)] border border-[#2B2347] hover:border-[#C4A5FF] shadow-[inset_0_1px_0_0_rgba(167,139,250,0.22),0_20px_50px_-20px_rgba(0,0,0,0.8)] transition-colors duration-150 flex flex-col justify-between gap-6"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex flex-col gap-3">
-                    <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-full bg-[#18132E] border border-[#2B2347] font-mono text-[11px] leading-[16px] tracking-[1.4px] font-medium text-[#C4A5FF]">
-                        {service.num}
-                      </span>
-                      <span className="font-mono text-[11px] leading-[16px] tracking-[1.4px] font-medium uppercase text-[#9E98B3]">
-                        {(service.category || service.group).toUpperCase()}
-                      </span>
-                    </div>
-                    <h3 className="text-[20px] leading-[28px] tracking-[-0.25px] font-semibold text-[#F5F3FF] group-hover:text-[#C4A5FF] transition-colors">
-                      {service.name}
-                    </h3>
-                    <p className="text-[13px] leading-[20px] text-[#C4A5FF]/90 font-medium">
-                      {service.tagline}
-                    </p>
-                    <p className="text-[12px] leading-[18px] text-[#9E98B3] line-clamp-2">
-                      {service.description}
-                    </p>
-                  </div>
-                  {renderServiceIcon(service.num, 'lg')}
-                </div>
-                <div className="inline-flex items-center gap-1.5 text-[13px] leading-[18px] tracking-[0.4px] font-semibold text-[#F5F3FF] group-hover:text-[#C4A5FF] transition-colors duration-150">
-                  <span>Explore Service</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
-                </div>
-              </Link>
-            ))}
+            {servicesRow1.map((service) => renderServiceBentoCard(service, false))}
           </div>
 
           {/* Row 2: 4 Columns (04, 05, 06, 07) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
-            {servicesRow2.map((service) => (
-              <Link
-                key={service.slug}
-                href={`/services/${service.slug}`}
-                data-cursor="VIEW"
-                className="group h-full p-6 rounded-[16px] bg-[linear-gradient(180deg,rgba(167,139,250,0.06)_0%,rgba(14,9,32,0.88)_100%)] border border-[#2B2347] hover:border-[#C4A5FF] shadow-[inset_0_1px_0_0_rgba(167,139,250,0.22),0_20px_50px_-20px_rgba(0,0,0,0.8)] transition-colors duration-150 flex flex-col justify-between gap-4"
-              >
-                <div className="flex flex-col gap-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5">
-                      <span className="px-2 py-0.5 rounded-full bg-[#18132E] border border-[#2B2347] font-mono text-[11px] leading-[16px] tracking-[1.4px] font-medium text-[#C4A5FF]">
-                        {service.num}
-                      </span>
-                      <span className="font-mono text-[11px] leading-[16px] tracking-[1.2px] font-medium uppercase text-[#9E98B3]">
-                        {(service.category || service.group).toUpperCase()}
-                      </span>
-                    </div>
-                    {renderServiceIcon(service.num, 'sm')}
-                  </div>
-                  <h3 className="text-[16px] leading-[24px] tracking-[-0.1px] font-semibold text-[#F5F3FF] group-hover:text-[#C4A5FF] transition-colors">
-                    {service.name}
-                  </h3>
-                  <p className="text-[12px] leading-[18px] text-[#C4A5FF]/90 font-medium">
-                    {service.tagline}
-                  </p>
-                  <p className="text-[12px] leading-[18px] tracking-[0.1px] text-[#9E98B3] line-clamp-2">
-                    {service.description}
-                  </p>
-                </div>
-                <div className="inline-flex items-center gap-1.5 text-[13px] leading-[18px] tracking-[0.4px] font-semibold text-[#F5F3FF] group-hover:text-[#C4A5FF] transition-colors duration-150">
-                  <span>Explore Service</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
-                </div>
-              </Link>
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+            {servicesRow2.map((service) => renderServiceBentoCard(service, true))}
           </div>
 
           {/* Row 3: 3 Columns (08, 09, 10) */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-            {servicesRow3.map((service) => (
-              <Link
-                key={service.slug}
-                href={`/services/${service.slug}`}
-                data-cursor="VIEW"
-                className="group h-full p-6 rounded-[16px] bg-[linear-gradient(180deg,rgba(167,139,250,0.06)_0%,rgba(14,9,32,0.88)_100%)] border border-[#2B2347] hover:border-[#C4A5FF] shadow-[inset_0_1px_0_0_rgba(167,139,250,0.22),0_20px_50px_-20px_rgba(0,0,0,0.8)] transition-colors duration-150 flex flex-col justify-between gap-5"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex flex-col gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded-full bg-[#18132E] border border-[#2B2347] font-mono text-[11px] leading-[16px] tracking-[1.4px] font-medium text-[#C4A5FF]">
-                        {service.num}
-                      </span>
-                      <span className="font-mono text-[11px] leading-[16px] tracking-[1.4px] font-medium uppercase text-[#9E98B3]">
-                        {(service.category || service.group).toUpperCase()}
-                      </span>
-                    </div>
-                    <h3 className="text-[19px] leading-[26px] tracking-[-0.2px] font-semibold text-[#F5F3FF] group-hover:text-[#C4A5FF] transition-colors">
-                      {service.name}
-                    </h3>
-                    <p className="text-[13px] leading-[20px] text-[#C4A5FF]/90 font-medium">
-                      {service.tagline}
-                    </p>
-                    <p className="text-[12px] leading-[18px] text-[#9E98B3] line-clamp-2">
-                      {service.description}
-                    </p>
-                  </div>
-                  {renderServiceIcon(service.num, 'lg')}
-                </div>
-                <div className="inline-flex items-center gap-1.5 text-[13px] leading-[18px] tracking-[0.4px] font-semibold text-[#F5F3FF] group-hover:text-[#C4A5FF] transition-colors duration-150">
-                  <span>Explore Service</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
-                </div>
-              </Link>
-            ))}
+            {servicesRow3.map((service) => renderServiceBentoCard(service, false))}
           </div>
         </div>
       </section>
