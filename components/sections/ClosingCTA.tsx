@@ -3,12 +3,12 @@ import Link from "next/link";
 import { SITE_CONTACT } from "@/data/siteData";
 
 const CAPABILITY_ITEMS = [
-  "BRAND STRATEGY",
-  "VIDEO PRODUCTION",
-  "CREATIVE DIRECTION",
-  "PERFORMANCE MARKETING",
-  "DIGITAL EXPERIENCES",
-  "CREATIVE INFRASTRUCTURE",
+  { label: "BRAND STRATEGY", textClass: "text-[#C4A5FF]", dotClass: "bg-[#C4A5FF] shadow-[0_0_8px_rgba(196,165,255,0.85)]" },
+  { label: "VIDEO PRODUCTION", textClass: "text-amber-300/95", dotClass: "bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.85)]" },
+  { label: "CREATIVE DIRECTION", textClass: "text-cyan-300/95", dotClass: "bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.85)]" },
+  { label: "PERFORMANCE MARKETING", textClass: "text-emerald-300/95", dotClass: "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]" },
+  { label: "DIGITAL EXPERIENCES", textClass: "text-sky-300/95", dotClass: "bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.85)]" },
+  { label: "CREATIVE INFRASTRUCTURE", textClass: "text-fuchsia-300/95", dotClass: "bg-fuchsia-400 shadow-[0_0_8px_rgba(232,121,249,0.85)]" },
 ] as const;
 
 // Precompute static 3D perspective wireframe terrain wave (rows + cross-ribs, zero runtime cost)
@@ -68,22 +68,44 @@ const { ROW_PATHS, COL_PATHS } = (() => {
 export const ClosingCTA: React.FC = () => {
   return (
     <div className="relative z-10 w-full">
-      {/* Pre-Footer Capabilities Strip Divider */}
-      <div className="border-t border-[#1D1733] bg-[#06040E]/92 py-4">
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-20 flex flex-wrap items-center justify-center gap-x-5 sm:gap-x-6 gap-y-2 text-[#9E98B3]">
-          {CAPABILITY_ITEMS.map((item, idx) => (
-            <React.Fragment key={item}>
-              <span className="font-mono text-[10px] sm:text-[11px] leading-[16px] tracking-[1.3px] font-medium uppercase">
-                {item}
-              </span>
-              {idx < CAPABILITY_ITEMS.length - 1 && (
+      {/* Pre-Footer Capabilities Continuous Marquee Divider */}
+      <div className="relative border-t border-[#1D1733] bg-[#06040E]/92 py-4 overflow-hidden select-none">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-0 bottom-0 w-12 sm:w-24 bg-gradient-to-r from-[#06040E] to-transparent z-10"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 top-0 bottom-0 w-12 sm:w-24 bg-gradient-to-l from-[#06040E] to-transparent z-10"
+        />
+
+        <div className="flex overflow-hidden">
+          <div
+            style={{ animationDuration: "50s" }}
+            className="animate-marquee flex items-center opacity-90 hover:opacity-100 transition-opacity duration-300"
+          >
+            {[
+              ...CAPABILITY_ITEMS,
+              ...CAPABILITY_ITEMS,
+              ...CAPABILITY_ITEMS,
+              ...CAPABILITY_ITEMS,
+            ].map((item, idx) => (
+              <div
+                key={`${item.label}-${idx}`}
+                className="flex items-center shrink-0 gap-7 sm:gap-9 pr-7 sm:pr-9 whitespace-nowrap"
+              >
                 <span
-                  className="w-1 h-1 rounded-full bg-[#C4A5FF]"
+                  className={`font-mono text-[10px] sm:text-[11px] leading-[16px] tracking-[1.4px] font-semibold uppercase ${item.textClass}`}
+                >
+                  {item.label}
+                </span>
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${item.dotClass}`}
                   aria-hidden="true"
                 />
-              )}
-            </React.Fragment>
-          ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
