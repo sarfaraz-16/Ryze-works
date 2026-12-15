@@ -6,10 +6,12 @@ import Link from "next/link";
 import {
   saveArticleDraft,
   publishArticle,
+  deleteArticle,
+  generateArticleSeoAssist,
   ArticleInput,
 } from "./actions";
 import { calculateReadingTime, slugify } from "@/lib/utils/readingTime";
-import { ArrowLeft, Save, Send, AlertCircle, CheckCircle2, Loader2, Lock, Unlock, Clock, FileText, Search, ExternalLink } from "lucide-react";
+import { ArrowLeft, Save, Send, AlertCircle, CheckCircle2, Loader2, Lock, Unlock, Clock, FileText, Search, ExternalLink, Sparkles, Trash2 } from "lucide-react";
 
 interface Props {
   initialArticle?: ArticleInput & { id?: string; status?: string };
@@ -114,8 +116,8 @@ export function ArticleEditorForm({ initialArticle }: Props) {
           type: "success",
           message: "Article draft saved securely. Quarantined from public visitors.",
         });
-        if (!initialArticle?.id && res.article?.id) {
-          router.replace(`/admin/articles/${res.article.id}`);
+        if (!initialArticle?.id && res.article && typeof res.article === "object" && "id" in res.article) {
+          router.replace(`/admin/articles/${String((res.article as { id: string }).id)}`);
         }
       }
     });
@@ -132,14 +134,51 @@ export function ArticleEditorForm({ initialArticle }: Props) {
         });
       } else {
         setStatus("published");
+        const publishedSlug =
+          res.article && typeof res.article === "object" && "slug" in res.article
+            ? String((res.article as { slug: string }).slug)
+            : slug;
         setNotification({
           type: "success",
-          message: `Article published successfully! Cache invalidated across /insights and /insights/${res.article?.slug}.`,
+          message: `Article published successfully! Cache invalidated across /insights and /insights/${publishedSlug}.`,
         });
-        if (!initialArticle?.id && res.article?.id) {
-          router.replace(`/admin/articles/${res.article.id}`);
+        if (!initialArticle?.id && res.article && typeof res.article === "object" && "id" in res.article) {
+          router.replace(`/admin/articles/${String((res.article as { id: string }).id)}`);
         }
       }
+    });
+  };
+
+  const handleAiSeoAssist = async () => {
+    setNotification(null);
+    startTransition(async () => {
+      const res = await generateArticleSeoAssist(title, category, content);
+      if (!res.success) {
+        setNotification({ type: "error", message: res.error || "Failed to generate SEO suggestions." });
+        return;
+      }
+      if (res.summary && !summary.trim()) setSummary(res.summary);
+      if (res.seo_title) setSeoTitle(res.seo_title);
+      if (res.seo_description) setSeoDescription(res.seo_description);
+      if (res.tags && res.tags.length > 0) setTags(res.tags);
+      setNotification({
+        type: "success",
+        message: "AI SEO metadata suggestions populated for editorial review.",
+      });
+    });
+  };
+
+  const handleDelete = async () => {
+    if (!initialArticle?.id) return;
+    if (!window.confirm(`Delete article "${title}" permanently?`)) return;
+    startTransition(async () => {
+      const res = await deleteArticle(initialArticle.id!);
+      if (!res.success) {
+        setNotification({ type: "error", message: res.error || "Failed to delete article." });
+        return;
+      }
+      router.push("/admin/articles");
+      router.refresh();
     });
   };
 
@@ -172,7 +211,19 @@ export function ArticleEditorForm({ initialArticle }: Props) {
         </div>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          {initialArticle?.id && (
+            <button
+              type="button"
+              onClick={handleDelete}
+              disabled={isPending}
+              className="px-3.5 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/25 text-red-300 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>Delete</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={handleSaveDraft}
@@ -333,9 +384,20 @@ export function ArticleEditorForm({ initialArticle }: Props) {
                   Pre-Publish SEO Validation Gate (§Acceptance Test E)
                 </span>
               </div>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#7042FF]/20 text-[#B896FF] border border-[#7042FF]/30">
-                REQUIRED FOR PUBLISH
-              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleAiSeoAssist}
+                  disabled={isPending}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#7042FF]/20 hover:bg-[#7042FF]/35 border border-[#7042FF]/40 text-[#E9D5FF] text-[10px] font-mono font-semibold transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  <Sparkles className="w-3 h-3" />
+                  <span>AI SEO Assist</span>
+                </button>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#7042FF]/20 text-[#B896FF] border border-[#7042FF]/30">
+                  REQUIRED FOR PUBLISH
+                </span>
+              </div>
             </div>
 
             {/* SEO Title Input */}

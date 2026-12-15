@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState, useTransition } from "react";
-import { updateTestimonialStatus, toggleFeaturedTestimonial } from "./actions";
-import { Star, CheckCircle2, XCircle, Clock, ShieldCheck, AlertCircle, Loader2, Check } from "lucide-react";
+import { updateTestimonialStatus, toggleFeaturedTestimonial, deleteTestimonial } from "./actions";
+import { Star, CheckCircle2, XCircle, Clock, ShieldCheck, AlertCircle, Loader2, Check, Trash2 } from "lucide-react";
 
 export interface TestimonialRecord {
   id: string;
@@ -106,6 +106,22 @@ export function TestimonialModerationClient({
           t.id === item.id ? { ...t, is_featured: nextFeatured } : t
         )
       );
+    });
+  };
+
+  const handleDelete = async (item: TestimonialRecord) => {
+    if (!window.confirm(`Permanently delete testimonial by "${item.author_name}"?`)) return;
+    setProcessingId(item.id);
+    startTransition(async () => {
+      const res = await deleteTestimonial(item.id);
+      setProcessingId(null);
+      if (!res.success) {
+        showNotification("error", res.error || "Failed to delete testimonial.");
+        return;
+      }
+      setPendingList((prev) => prev.filter((t) => t.id !== item.id));
+      setProcessedList((prev) => prev.filter((t) => t.id !== item.id));
+      showNotification("success", `Testimonial by "${item.author_name}" permanently deleted.`);
     });
   };
 
@@ -390,6 +406,14 @@ export function TestimonialModerationClient({
                           className="text-[11px] text-zinc-400 hover:text-white hover:underline cursor-pointer ml-2"
                         >
                           Re-queue
+                        </button>
+                        <button
+                          onClick={() => handleDelete(item)}
+                          disabled={isWorking}
+                          aria-label={`Delete testimonial by ${item.author_name}`}
+                          className="inline-flex items-center text-[11px] text-red-400/80 hover:text-red-300 cursor-pointer ml-2"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </td>
                     </tr>

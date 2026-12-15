@@ -24,13 +24,7 @@ export default async function TestimonialsPage() {
         .order("submitted_at", { ascending: false });
 
       if (data && data.length > 0) {
-        testimonials = data
-          .filter(item => 
-            !item.author_name.toLowerCase().includes("test") && 
-            !item.author_name.toLowerCase().includes("agent") &&
-            !item.quote.toLowerCase().includes("test")
-          )
-          .map((item) => ({
+        testimonials = data.map((item) => ({
           id: item.id,
           authorName: item.author_name,
           role: item.role,

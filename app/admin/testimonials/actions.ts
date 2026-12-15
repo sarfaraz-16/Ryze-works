@@ -1,12 +1,12 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createClient, createAdminClient } from "@/lib/supabase/server";
+import { requireStaffSession } from "@/lib/supabase/adminAuth";
 
 export type TestimonialActionResponse = {
   success: boolean;
   error?: string;
-  data?: any;
+  data?: unknown;
 };
 
 export async function updateTestimonialStatus(
@@ -15,38 +15,11 @@ export async function updateTestimonialStatus(
   isFeatured?: boolean
 ): Promise<TestimonialActionResponse> {
   try {
-    // 1. Authenticate user session
-    const supabase = await createClient();
-    if (!supabase) {
-      return { success: false, error: "Server authentication client unavailable." };
+    const auth = await requireStaffSession();
+    if (!auth.ok) {
+      return { success: false, error: auth.error };
     }
 
-    const {
-      data: { user },
-      error: authError,
-    } = await supabase.auth.getUser();
-
-    if (authError || !user) {
-      return { success: false, error: "Unauthorized: Active staff session required." };
-    }
-
-    // 2. Verify staff role via admin client
-    const adminSupabase = createAdminClient();
-    if (!adminSupabase) {
-      return { success: false, error: "Database admin client unavailable." };
-    }
-
-    const { data: profile } = await adminSupabase
-      .from("profiles")
-      .select("role")
-      .eq("id", user.id)
-      .single();
-
-    if (!profile || !["editor", "admin"].includes(profile.role)) {
-      return { success: false, error: "Forbidden: Administrative role required." };
-    }
-
-    // 3. Perform mutation
     const updatePayload: Record<string, unknown> = {
       status,
       reviewed_at: new Date().toISOString(),
@@ -60,7 +33,7 @@ export async function updateTestimonialStatus(
       updatePayload.is_verified = true;
     }
 
-    const { data, error } = await adminSupabase
+    const { data, error } = await auth.adminSupabase
       .from("testimonials")
       .update(updatePayload)
       .eq("id", id)
@@ -72,19 +45,16 @@ export async function updateTestimonialStatus(
       return { success: false, error: error.message };
     }
 
-    // 4. Enforce on-demand cache revalidation
     revalidatePath("/");
     revalidatePath("/testimonials");
     revalidatePath("/admin");
     revalidatePath("/admin/testimonials");
 
     return { success: true, data };
-  } catch (err: any) {
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : "Failed to update testimonial status.";
     console.error("updateTestimonialStatus exception:", err);
-    return {
-      success: false,
-      error: err.message || "Failed to update testimonial status.",
-    };
+    return { success: false, error: msg };
   }
 }
 
@@ -93,12 +63,12 @@ export async function toggleFeaturedTestimonial(
   isFeatured: boolean
 ): Promise<TestimonialActionResponse> {
   try {
-    const adminSupabase = createAdminClient();
-    if (!adminSupabase) {
-      return { success: false, error: "Database admin client unavailable." };
+    const auth = await requireStaffSession();
+    if (!auth.ok) {
+      return { success: false, error: auth.error };
     }
 
-    const { data, error } = await adminSupabase
+    const { data, error } = await auth.adminSupabase
       .from("testimonials")
       .update({ is_featured: isFeatured })
       .eq("id", id)
@@ -114,7 +84,38 @@ export async function toggleFeaturedTestimonial(
     revalidatePath("/admin/testimonials");
 
     return { success: true, data };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to toggle featured status." };
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : "Failed to toggle featured status.";
+    return { success: false, error: msg };
+  }
+}
+
+export async function deleteTestimonial(
+  id: string
+): Promise<TestimonialActionResponse> {
+  try {
+    const auth = await requireStaffSession();
+    if (!auth.ok) {
+      return { success: false, error: auth.error };
+    }
+
+    const { error } = await auth.adminSupabase
+      .from("testimonials")
+      .delete()
+      .eq("id", id);
+
+    if (error) {
+      return { success: false, error: error.message };
+    }
+
+    revalidatePath("/");
+    revalidatePath("/testimonials");
+    revalidatePath("/admin");
+    revalidatePath("/admin/testimonials");
+
+    return { success: true };
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : "Failed to delete testimonial.";
+    return { success: false, error: msg };
   }
 }

@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/server";
-import { Inbox, MessageSquareQuote, Briefcase, BookOpen, ArrowRight, AlertTriangle, CheckCircle2, Sparkles, PlusCircle, Clock } from "lucide-react";
+import { Inbox, MessageSquareQuote, Briefcase, BookOpen, ArrowRight, AlertTriangle, CheckCircle2, Sparkles, PlusCircle, Clock, Layers, FolderKanban, BookOpenCheck, Users } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +12,10 @@ export default async function AdminOverviewPage() {
   let pendingTestimonials = 0;
   let publishedProjects = 0;
   let publishedArticles = 0;
+  let publishedServices = 0;
+  let publishedCaseStudies = 0;
+  let totalApplications = 0;
+  let openRoles = 0;
   let pendingList: Array<{
     id: string;
     author_name: string;
@@ -24,11 +28,25 @@ export default async function AdminOverviewPage() {
 
   if (supabase) {
     try {
-      const [leadsRes, testRes, projRes, artRes, pendingRes] = await Promise.all([
+      const [
+        leadsRes,
+        testRes,
+        projRes,
+        artRes,
+        svcRes,
+        csRes,
+        appsRes,
+        rolesRes,
+        pendingRes,
+      ] = await Promise.all([
         supabase.from("leads").select("*", { count: "exact", head: true }),
         supabase.from("testimonials").select("*", { count: "exact", head: true }).eq("status", "pending"),
         supabase.from("projects").select("*", { count: "exact", head: true }).eq("status", "published"),
         supabase.from("articles").select("*", { count: "exact", head: true }).eq("status", "published"),
+        supabase.from("services").select("*", { count: "exact", head: true }).eq("status", "published"),
+        supabase.from("case_studies").select("*", { count: "exact", head: true }).eq("status", "published"),
+        supabase.from("job_applications").select("*", { count: "exact", head: true }),
+        supabase.from("career_roles").select("*", { count: "exact", head: true }).eq("status", "published"),
         supabase
           .from("testimonials")
           .select("id, author_name, company, role, rating, quote, submitted_at")
@@ -41,6 +59,10 @@ export default async function AdminOverviewPage() {
       pendingTestimonials = testRes.count || 0;
       publishedProjects = projRes.count || 0;
       publishedArticles = artRes.count || 0;
+      publishedServices = svcRes.count || 0;
+      publishedCaseStudies = csRes.count || 0;
+      totalApplications = appsRes.count || 0;
+      openRoles = rolesRes.count || 0;
       pendingList = pendingRes.data || [];
     } catch (err) {
       console.error("Error loading admin overview metrics:", err);
@@ -51,7 +73,7 @@ export default async function AdminOverviewPage() {
     {
       title: "Inbound Leads",
       value: totalLeads,
-      description: "Client briefs & project inquiries",
+      description: "Client briefs, partnerships & advertisers",
       href: "/admin/leads",
       icon: Inbox,
       iconColor: "text-cyan-400",
@@ -75,8 +97,8 @@ export default async function AdminOverviewPage() {
       title: "Published Projects",
       value: publishedProjects,
       description: "Active work showcase entries",
-      href: "/projects",
-      icon: Briefcase,
+      href: "/admin/projects",
+      icon: FolderKanban,
       iconColor: "text-[#B896FF]",
       iconBg: "bg-violet-500/10 border-violet-500/25 shadow-[0_0_14px_rgba(124,58,237,0.25)]",
     },
@@ -88,6 +110,42 @@ export default async function AdminOverviewPage() {
       icon: BookOpen,
       iconColor: "text-emerald-400",
       iconBg: "bg-emerald-500/10 border-emerald-500/25 shadow-[0_0_14px_rgba(52,211,153,0.2)]",
+    },
+    {
+      title: "Published Services",
+      value: publishedServices,
+      description: "Core agency delivery capabilities",
+      href: "/admin/services",
+      icon: Layers,
+      iconColor: "text-[#B896FF]",
+      iconBg: "bg-violet-500/10 border-violet-500/25",
+    },
+    {
+      title: "Published Case Studies",
+      value: publishedCaseStudies,
+      description: "Client-verified strategy narratives",
+      href: "/admin/case-studies",
+      icon: BookOpenCheck,
+      iconColor: "text-amber-300",
+      iconBg: "bg-amber-500/10 border-amber-500/25",
+    },
+    {
+      title: "Job Applications",
+      value: totalApplications,
+      description: "Candidate dossiers with CV links",
+      href: "/admin/careers",
+      icon: Users,
+      iconColor: "text-cyan-300",
+      iconBg: "bg-cyan-500/10 border-cyan-500/25",
+    },
+    {
+      title: "Open Career Roles",
+      value: openRoles,
+      description: "Published openings on /careers",
+      href: "/admin/careers",
+      icon: Briefcase,
+      iconColor: "text-emerald-300",
+      iconBg: "bg-emerald-500/10 border-emerald-500/25",
     },
   ];
 

@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createClient, createAdminClient } from "@/lib/supabase/server";
+import { requireStaffSession } from "@/lib/supabase/adminAuth";
 
 export type LeadLifecycleStatus =
   | "new"
@@ -13,7 +13,7 @@ export type LeadLifecycleStatus =
 export type LeadActionResponse = {
   success: boolean;
   error?: string;
-  data?: any;
+  data?: unknown;
 };
 
 export async function updateLeadStatus(
@@ -21,36 +21,12 @@ export async function updateLeadStatus(
   status: LeadLifecycleStatus
 ): Promise<LeadActionResponse> {
   try {
-    const supabase = await createClient();
-    if (!supabase) {
-      return { success: false, error: "Server authentication unavailable." };
+    const auth = await requireStaffSession();
+    if (!auth.ok) {
+      return { success: false, error: auth.error };
     }
 
-    const {
-      data: { user },
-      error: authError,
-    } = await supabase.auth.getUser();
-
-    if (authError || !user) {
-      return { success: false, error: "Unauthorized: Active staff session required." };
-    }
-
-    const adminSupabase = createAdminClient();
-    if (!adminSupabase) {
-      return { success: false, error: "Database admin client unavailable." };
-    }
-
-    const { data: profile } = await adminSupabase
-      .from("profiles")
-      .select("role")
-      .eq("id", user.id)
-      .single();
-
-    if (!profile || !["editor", "admin"].includes(profile.role)) {
-      return { success: false, error: "Forbidden: Administrative credentials required." };
-    }
-
-    const { data, error } = await adminSupabase
+    const { data, error } = await auth.adminSupabase
       .from("leads")
       .update({ status })
       .eq("id", id)
@@ -66,20 +42,21 @@ export async function updateLeadStatus(
     revalidatePath("/admin");
 
     return { success: true, data };
-  } catch (err: any) {
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : "Failed to update lead status.";
     console.error("updateLeadStatus exception:", err);
-    return { success: false, error: err.message || "Failed to update lead status." };
+    return { success: false, error: msg };
   }
 }
 
 export async function deleteLead(id: string): Promise<LeadActionResponse> {
   try {
-    const adminSupabase = createAdminClient();
-    if (!adminSupabase) {
-      return { success: false, error: "Database admin client unavailable." };
+    const auth = await requireStaffSession();
+    if (!auth.ok) {
+      return { success: false, error: auth.error };
     }
 
-    const { error } = await adminSupabase.from("leads").delete().eq("id", id);
+    const { error } = await auth.adminSupabase.from("leads").delete().eq("id", id);
     if (error) {
       return { success: false, error: error.message };
     }
@@ -88,7 +65,8 @@ export async function deleteLead(id: string): Promise<LeadActionResponse> {
     revalidatePath("/admin");
 
     return { success: true };
-  } catch (err: any) {
-    return { success: false, error: err.message || "Failed to delete lead." };
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : "Failed to delete lead.";
+    return { success: false, error: msg };
   }
 }

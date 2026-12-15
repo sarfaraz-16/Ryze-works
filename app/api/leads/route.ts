@@ -12,6 +12,8 @@ export async function POST(req: Request) {
     const message = body.message;
     const aiBrief = body.ai_brief || body.aiBrief;
     const source = body.source || "website";
+    const utmParams = body.utm_params || body.utmParams || null;
+    const pageUrl = body.page_url || body.pageUrl || req.headers.get("referer") || null;
 
     if (!name || !email || !message) {
       return NextResponse.json(
@@ -40,6 +42,8 @@ export async function POST(req: Request) {
           message,
           ai_brief: aiBrief || null,
           source,
+          utm_params: utmParams,
+          page_url: pageUrl,
           status: "new"
         }
       ]).select();

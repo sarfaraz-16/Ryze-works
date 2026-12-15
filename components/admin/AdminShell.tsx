@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { LayoutDashboard, MessageSquareQuote, Inbox, FileText, Briefcase, ExternalLink, LogOut, Shield, Menu, X } from "lucide-react";
+import { LayoutDashboard, MessageSquareQuote, Inbox, FileText, Briefcase, ExternalLink, LogOut, Shield, Menu, X, Layers, FolderKanban, BookOpenCheck } from "lucide-react";
 
 interface AdminShellProps {
   children: React.ReactNode;
@@ -35,18 +35,12 @@ export function AdminShell({ children }: AdminShellProps) {
     }
   };
 
-  const navItems = [
+  const opsNavItems = [
     {
       label: "Command Overview",
       href: "/admin",
       icon: LayoutDashboard,
       active: pathname === "/admin",
-    },
-    {
-      label: "Testimonials Desk",
-      href: "/admin/testimonials",
-      icon: MessageSquareQuote,
-      active: pathname.startsWith("/admin/testimonials"),
     },
     {
       label: "Leads & Briefs",
@@ -55,10 +49,37 @@ export function AdminShell({ children }: AdminShellProps) {
       active: pathname.startsWith("/admin/leads"),
     },
     {
-      label: "Job Applications",
+      label: "Testimonials Desk",
+      href: "/admin/testimonials",
+      icon: MessageSquareQuote,
+      active: pathname.startsWith("/admin/testimonials"),
+    },
+    {
+      label: "Careers & Roles",
       href: "/admin/careers",
       icon: Briefcase,
       active: pathname.startsWith("/admin/careers"),
+    },
+  ];
+
+  const cmsNavItems = [
+    {
+      label: "Services Manager",
+      href: "/admin/services",
+      icon: Layers,
+      active: pathname.startsWith("/admin/services"),
+    },
+    {
+      label: "Projects & Work",
+      href: "/admin/projects",
+      icon: FolderKanban,
+      active: pathname.startsWith("/admin/projects"),
+    },
+    {
+      label: "Case Studies",
+      href: "/admin/case-studies",
+      icon: BookOpenCheck,
+      active: pathname.startsWith("/admin/case-studies"),
     },
     {
       label: "Articles / Insights",
@@ -117,35 +138,68 @@ export function AdminShell({ children }: AdminShellProps) {
           </div>
 
           {/* Navigation Links */}
-          <nav className="space-y-1.5">
-            <div className="text-[10px] font-mono uppercase tracking-widest text-violet-300/60 px-3 mb-2 font-semibold">
-              Editorial Operations
-            </div>
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`group relative flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all ${
-                    item.active
-                      ? "bg-gradient-to-r from-violet-600/20 to-purple-600/10 text-white border border-violet-500/30 shadow-[0_0_20px_rgba(124,58,237,0.15)] font-semibold"
-                      : "text-neutral-400 hover:text-white hover:bg-white/[0.04]"
-                  }`}
-                >
-                  {item.active && (
-                    <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full bg-[#8B5CF6] shadow-[0_0_8px_#8B5CF6]" />
-                  )}
-                  <Icon
-                    className={`w-4 h-4 transition-colors ${
-                      item.active ? "text-[#B896FF]" : "text-neutral-500 group-hover:text-neutral-300"
+          <nav className="space-y-4">
+            <div className="space-y-1">
+              <div className="text-[10px] font-mono uppercase tracking-widest text-violet-300/60 px-3 mb-2 font-semibold">
+                Operations &amp; CRM
+              </div>
+              {opsNavItems.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`group relative flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all ${
+                      item.active
+                        ? "bg-gradient-to-r from-violet-600/20 to-purple-600/10 text-white border border-violet-500/30 shadow-[0_0_20px_rgba(124,58,237,0.15)] font-semibold"
+                        : "text-neutral-400 hover:text-white hover:bg-white/[0.04]"
                     }`}
-                  />
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
+                  >
+                    {item.active && (
+                      <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full bg-[#8B5CF6] shadow-[0_0_8px_#8B5CF6]" />
+                    )}
+                    <Icon
+                      className={`w-4 h-4 transition-colors ${
+                        item.active ? "text-[#B896FF]" : "text-neutral-500 group-hover:text-neutral-300"
+                      }`}
+                    />
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
+
+            <div className="space-y-1 pt-2 border-t border-white/[0.06]">
+              <div className="text-[10px] font-mono uppercase tracking-widest text-violet-300/60 px-3 mb-2 font-semibold">
+                Content CMS
+              </div>
+              {cmsNavItems.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`group relative flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all ${
+                      item.active
+                        ? "bg-gradient-to-r from-violet-600/20 to-purple-600/10 text-white border border-violet-500/30 shadow-[0_0_20px_rgba(124,58,237,0.15)] font-semibold"
+                        : "text-neutral-400 hover:text-white hover:bg-white/[0.04]"
+                    }`}
+                  >
+                    {item.active && (
+                      <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 rounded-r-full bg-[#8B5CF6] shadow-[0_0_8px_#8B5CF6]" />
+                    )}
+                    <Icon
+                      className={`w-4 h-4 transition-colors ${
+                        item.active ? "text-[#B896FF]" : "text-neutral-500 group-hover:text-neutral-300"
+                      }`}
+                    />
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
           </nav>
         </div>
 

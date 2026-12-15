@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { createAdminClient } from "@/lib/supabase/server";
 import { FileText, PlusCircle, ExternalLink, Edit, Sparkles, CheckCircle2, AlertTriangle } from "lucide-react";
+import { SyncArticlesButton, DeleteArticleButton } from "./ArticlesActionsClient";
 
 export const dynamic = "force-dynamic";
 
@@ -46,14 +47,17 @@ export default async function AdminArticlesPage() {
           </p>
         </div>
 
-        {/* Primary Action Button */}
-        <Link
-          href="/admin/articles/new"
-          className="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold flex items-center gap-2 shadow-[0_0_20px_rgba(124,58,237,0.35)] transition-all cursor-pointer self-start sm:self-center"
-        >
-          <PlusCircle className="w-4 h-4" />
-          <span>Write New Article</span>
-        </Link>
+        {/* Primary Action Buttons */}
+        <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-center">
+          <SyncArticlesButton />
+          <Link
+            href="/admin/articles/new"
+            className="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold flex items-center gap-2 shadow-[0_0_20px_rgba(124,58,237,0.35)] transition-all cursor-pointer"
+          >
+            <PlusCircle className="w-4 h-4" />
+            <span>Write New Article</span>
+          </Link>
+        </div>
       </div>
 
       {/* Overview Stat Badges */}
@@ -180,6 +184,8 @@ export default async function AdminArticlesPage() {
                             <span>Live</span>
                           </Link>
                         )}
+
+                        <DeleteArticleButton id={item.id} title={item.title} />
                       </td>
                     </tr>
                   );
