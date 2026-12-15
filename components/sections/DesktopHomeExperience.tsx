@@ -237,50 +237,55 @@ export function DesktopHomeExperience() {
 
       {/* 3. What Ryzeworks Does */}
       <section id="about" className="py-20 border-b border-[#1D1733] bg-transparent">
-        <div className="max-w-[1280px] mx-auto px-8 lg:px-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-4 flex flex-col gap-5">
-            <span className="font-mono text-[11px] leading-[16px] tracking-[1.4px] font-medium uppercase text-[#C4A5FF]">
+        <div className="max-w-[1280px] mx-auto px-8 lg:px-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-5 flex flex-col gap-5">
+            <span className="inline-flex items-center self-start px-3.5 py-1.5 rounded-full bg-[#18132E]/90 border border-[#2B2347] font-mono text-[11px] leading-[16px] tracking-[1.4px] font-medium uppercase text-[#C4A5FF]">
               {'// WHAT RYZEWORKS DOES'}
             </span>
-            <h2 className="font-display text-[32px] lg:text-[36px] leading-[40px] lg:leading-[44px] tracking-[-0.75px] font-medium text-[#F5F3FF] text-balance">
+            <h2 className="font-display text-[32px] lg:text-[40px] leading-[38px] lg:leading-[46px] tracking-[-0.8px] font-bold text-[#F5F3FF] text-balance">
               Ryzeworks is a creative partner for businesses ready to{' '}
               <span className="text-[#C4A5FF]">build a distinctive brand</span> and grow with
               purpose.
             </h2>
+            <div className="w-10 h-[2px] rounded-full bg-[#7042FF]" aria-hidden="true" />
             <p className="text-[14px] leading-[22px] text-[#9E98B3] text-pretty">
               Ryzeworks is a creative branding and marketing company that helps businesses build
               distinctive brands and turn their market presence into measurable business
-              opportunities. We combine strategic brand development, creative direction, content
-              strategy, cinematic visual production and performance-driven marketing to shape how
-              brands look, communicate, connect with their audiences and convert attention into
-              enquiries and customers.
+              opportunities.
             </p>
             <p className="text-[14px] leading-[22px] text-[#9E98B3] text-pretty">
-              From establishing a compelling brand identity to creating high-impact content and
-              executing strategic marketing campaigns, we bring every creative and marketing
-              element together with one objective: building brands that stand apart and drive
-              business growth.
+              We combine strategic brand development, creative direction, content strategy,
+              cinematic visual production and performance-driven marketing to shape how brands
+              look, communicate, connect with their audiences and convert attention into enquiries
+              and customers.
             </p>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2.5 self-start mt-1 px-6 py-2.5 rounded-full border border-[#C4A5FF]/55 bg-[#0D0A19]/90 text-[#F5F3FF] text-[13px] leading-[18px] font-medium hover:border-[#C4A5FF] hover:bg-[#18132E] shadow-[0_0_24px_-8px_rgba(167,139,250,0.45)] transition-colors duration-150"
+            >
+              <span>Grow Your Brand</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#C4A5FF]" aria-hidden="true" />
+            </Link>
           </div>
 
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
             {orderedDiffs.map((diff) => (
               <article
                 key={diff.num}
-                className="p-4 rounded-[12px] bg-[#0D0A19]/88 border border-[#2B2347] hover:border-[#C4A5FF]/60 transition-colors duration-150 flex items-start gap-4"
+                className="p-6 rounded-[16px] bg-[linear-gradient(180deg,rgba(167,139,250,0.06)_0%,rgba(14,9,32,0.88)_100%)] border border-[#2B2347] hover:border-[#C4A5FF]/60 shadow-[inset_0_1px_0_0_rgba(167,139,250,0.18),0_16px_40px_-20px_rgba(0,0,0,0.75)] transition-colors duration-150 flex flex-col gap-3"
               >
-                <span className="px-2.5 py-1 rounded-full bg-[#18132E] border border-[#2B2347] font-mono text-[11px] leading-[16px] tracking-[1.4px] font-medium text-[#C4A5FF] shrink-0 mt-0.5">
-                  {diff.num}
-                </span>
-                <div className="mt-0.5">{renderDiffIcon(diff.num)}</div>
-                <div className="flex flex-col gap-1">
-                  <h3 className="text-[14px] leading-[22px] font-medium text-[#F5F3FF]">
-                    {diff.title}
-                  </h3>
-                  <p className="text-[12px] leading-[18px] tracking-[0.1px] text-[#9E98B3]">
-                    {diff.desc}
-                  </p>
+                <div className="flex items-center gap-3">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#18132E] border border-[#2B2347] font-mono text-[11px] leading-[16px] tracking-[1.4px] font-medium text-[#C4A5FF] shrink-0">
+                    {diff.num}
+                  </span>
+                  {renderDiffIcon(diff.num)}
                 </div>
+                <h3 className="text-[16px] leading-[22px] tracking-[-0.2px] font-semibold text-[#F5F3FF]">
+                  {diff.title}
+                </h3>
+                <p className="text-[13px] leading-[20px] text-[#9E98B3]">
+                  {diff.desc}
+                </p>
               </article>
             ))}
           </div>
