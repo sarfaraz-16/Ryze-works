@@ -367,7 +367,9 @@ export const TRUSTED_CLIENTS: Array<{
     logoStyle: "font-serif font-bold tracking-normal",
     logoUrl: "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/narchuvai/logo.png",
   },
-  { name: "Studio madras", label: "Studio madras", industry: "Architecture & Design", logoStyle: "font-mono tracking-widest uppercase" }
+  { name: "Studio madras", label: "Studio madras", industry: "Architecture & Design", logoStyle: "font-mono tracking-widest uppercase" },
+  { name: "Nostic", label: "Nostic Natural Fruit Ice Cream", industry: "Food & Consumer Products", logoStyle: "font-black tracking-wide uppercase" },
+  { name: "Vazhiyoram", label: "Vazhiyoram", industry: "Food & Hospitality", logoStyle: "font-serif tracking-widest uppercase font-bold" }
 ];
 
 export const FEATURED_PROJECTS: Project[] = [
@@ -454,6 +456,49 @@ export const FEATURED_PROJECTS: Project[] = [
     tags: ["Reel Planning", "Content Strategy", "Business Community"],
     isFeatured: true,
     linkText: "Business Community →"
+  },
+  {
+    id: "project-nostic",
+    slug: "nostic",
+    title: "Nostic",
+    client: "Nostic",
+    category: "Creative Direction & Brand Campaigns",
+    industry: "Food & Consumer Products",
+    description:
+      "Full creative ownership for Nostic Natural Fruit Ice Cream—turning real-life dessert moments and bold visual concepts into playful social posters and campaign storytelling.",
+    heroImage: "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/nostic/cover.webp",
+    gallery: [
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/nostic/cover.webp",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/nostic/slide-2.webp",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/nostic/slide-3.webp",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/nostic/slide-4.webp",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/nostic/slide-5.webp"
+    ],
+    tags: ["Creative Direction", "Poster Design", "Campaign Strategy", "Visual Storytelling"],
+    isFeatured: true,
+    linkText: "Food & Ice Cream →"
+  },
+  {
+    id: "project-vazhiyoram",
+    slug: "vazhiyoram",
+    title: "Vazhiyoram",
+    client: "Vazhiyoram",
+    category: "Food Direction, Poster Design & Production",
+    industry: "Food & Hospitality",
+    description:
+      "Strategy, design, and food direction under one roof for Vazhiyoram—crafted seasonal celebrations and dish-led campaign posters capturing Kerala culinary soul and flavour.",
+    heroImage: "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/vazhiyoram/cover.webp",
+    gallery: [
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/vazhiyoram/cover.webp",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/vazhiyoram/slide-1.webp",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/vazhiyoram/slide-2.webp",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/vazhiyoram/slide-3.webp",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/vazhiyoram/slide-4.webp",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/vazhiyoram/last-slide.webp"
+    ],
+    tags: ["Creative Direction", "Food Direction", "Poster Design", "Seasonal Campaigns"],
+    isFeatured: true,
+    linkText: "Food & Hospitality →"
   }
 ];
 

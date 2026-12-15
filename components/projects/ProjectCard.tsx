@@ -17,7 +17,8 @@ const BRAND_GLOWS: Record<string, string> = {
   "sri-pragyaa": "rgba(6, 182, 212, 0.14)",
   eththisai: "rgba(168, 85, 247, 0.16)",
   "china-india-business-bridge": "rgba(16, 185, 129, 0.14)",
-  nostic: "rgba(168, 85, 247, 0.12)",
+  nostic: "rgba(249, 115, 22, 0.14)",
+  vazhiyoram: "rgba(234, 179, 8, 0.14)",
 };
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, className = "" }) => {

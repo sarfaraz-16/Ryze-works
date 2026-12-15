@@ -91,6 +91,20 @@ export const ClientLogoMark: React.FC<ClientLogoMarkProps> = ({ client, compact 
           STUDIO MADRAS
         </span>
       );
+    case "Nostic":
+      return (
+        <div className="flex items-center gap-1.5">
+          <span className={`${compact ? "text-sm" : "text-lg sm:text-xl"} font-black tracking-wide uppercase bg-gradient-to-r from-cyan-300 via-amber-300 to-rose-400 bg-clip-text text-transparent`}>
+            NOSTIC
+          </span>
+        </div>
+      );
+    case "Vazhiyoram":
+      return (
+        <span className={`${compact ? "text-sm tracking-[0.14em]" : "text-base sm:text-lg tracking-[0.18em]"} font-serif font-bold uppercase text-amber-200/95`}>
+          VAZHIYORAM
+        </span>
+      );
     default:
       return (
         <span className={`${compact ? "text-sm" : "text-lg"} font-bold text-[#F5F3FF]`}>

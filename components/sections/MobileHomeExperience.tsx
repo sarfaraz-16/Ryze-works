@@ -44,6 +44,8 @@ const PROJECT_TOP_GLOW: Record<string, string> = {
   'sri-pragyaa': 'glow-violet-top',
   'eththisai': 'glow-emerald-top',
   'china-india-business-bridge': 'glow-indigo-top',
+  'nostic': 'glow-amber-top',
+  'vazhiyoram': 'glow-violet-top',
 };
 
 export function MobileHomeExperience() {

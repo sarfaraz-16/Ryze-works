@@ -35,6 +35,8 @@ const PROJECT_BADGE_COLORS: Record<string, string> = {
   'sri-pragyaa': 'text-[#C4A5FF]',
   'eththisai': 'text-[#4ADE80]',
   'china-india-business-bridge': 'text-[#60A5FA]',
+  'nostic': 'text-orange-300',
+  'vazhiyoram': 'text-amber-300',
 };
 
 export function DesktopHomeExperience() {
@@ -292,7 +294,7 @@ export function DesktopHomeExperience() {
           </div>
 
           {/* Row 2: 4 Columns (04, 05, 06, 07) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
             {servicesRow2.map((service) => (
               <Link
                 key={service.slug}
@@ -485,7 +487,7 @@ export function DesktopHomeExperience() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
             {FEATURED_PROJECTS.map((project) => {
               const badgeColor = PROJECT_BADGE_COLORS[project.slug] || 'text-[#C4A5FF]';
               const shortLabel = project.linkText.replace(/\s*→\s*$/, '');

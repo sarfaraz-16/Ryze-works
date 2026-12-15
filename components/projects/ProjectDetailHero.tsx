@@ -17,6 +17,8 @@ const BRAND_GLOWS: Record<string, string> = {
   "sri-pragyaa": "rgba(6, 182, 212, 0.24)",
   "eththisai": "rgba(168, 85, 247, 0.25)",
   "china-india-business-bridge": "rgba(16, 185, 129, 0.24)",
+  "nostic": "rgba(249, 115, 22, 0.24)",
+  "vazhiyoram": "rgba(234, 179, 8, 0.24)",
 };
 
 export const ProjectDetailHero: React.FC<ProjectDetailHeroProps> = ({
@@ -33,7 +35,10 @@ export const ProjectDetailHero: React.FC<ProjectDetailHeroProps> = ({
   const renderIcon = () => {
     switch (slug.toLowerCase()) {
       case "narchuvai-foods":
+      case "vazhiyoram":
         return <Utensils className="w-10 h-10 text-amber-300" />;
+      case "nostic":
+        return <Sparkles className="w-10 h-10 text-orange-300" />;
       case "sri-pragyaa":
         return <BookOpen className="w-10 h-10 text-cyan-300" />;
       case "eththisai":

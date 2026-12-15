@@ -40,6 +40,18 @@ const SLUG_THEMES: Record<string, CardTheme> = {
     borderClass: "border-blue-500/35",
     industryBadgeClass: "border-blue-500/45 bg-blue-500/20 text-[#F5F3FF]",
   },
+  nostic: {
+    glowBg:
+      "radial-gradient(circle at 82% 0%, rgba(249, 115, 22, 0.28) 0%, transparent 62%), radial-gradient(circle at 12% 0%, rgba(249, 115, 22, 0.14) 0%, transparent 48%), #0D0B16",
+    borderClass: "border-orange-500/35",
+    industryBadgeClass: "border-orange-400/45 bg-orange-500/15 text-orange-300",
+  },
+  vazhiyoram: {
+    glowBg:
+      "radial-gradient(circle at 82% 0%, rgba(234, 179, 8, 0.28) 0%, transparent 62%), radial-gradient(circle at 12% 0%, rgba(234, 179, 8, 0.14) 0%, transparent 48%), #0D0B16",
+    borderClass: "border-amber-500/35",
+    industryBadgeClass: "border-amber-400/45 bg-amber-500/15 text-amber-200",
+  },
 };
 
 export const MobileWorkCard: React.FC<MobileWorkCardProps> = ({ project }) => {
