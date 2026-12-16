@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useScroll, useTransform, motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
 
-const TOTAL_FRAMES = 270;
+const TOTAL_FRAMES = 240;
 
 export function IntroSequence() {
   const shouldReduceMotion = useReducedMotion();
@@ -90,12 +90,12 @@ export function IntroSequence() {
     const isPortraitImg = img.naturalHeight > img.naturalWidth;
 
     if (isPortraitImg) {
-      // Portrait 9:16 mobile frames: clean centered cover-fit
+      // Portrait 9:16 mobile frames: anchor bottom when wider so clapperboard never clips
       if (canvasRatio > imgRatio) {
         renderW = width;
         renderH = width / imgRatio;
         offsetX = 0;
-        offsetY = (height - renderH) / 2;
+        offsetY = height - renderH;
       } else {
         renderH = height;
         renderW = height * imgRatio;
@@ -109,20 +109,32 @@ export function IntroSequence() {
       offsetX = (width - renderW) / 2;
       offsetY = (height - renderH) / 2;
     } else if (canvasRatio > imgRatio) {
-      // Desktop Wide Viewport: Cover fit
-      renderW = width;
-      renderH = width / imgRatio;
-      offsetX = 0;
-      offsetY = Math.max((height - renderH) / 2, 40);
+      // Desktop Wide Viewport: full-height fit anchored right so top/bottom props never clip
+      renderH = height;
+      renderW = height * imgRatio;
+      offsetX = width - renderW;
+      offsetY = 0;
     } else {
-      // Desktop Standard:
+      // Desktop Standard: full-height fit with zero downward shift
       renderH = height;
       renderW = height * imgRatio;
       offsetX = (width - renderW) / 2;
-      offsetY = 40;
+      offsetY = 0;
     }
 
     ctx.drawImage(img, offsetX, offsetY, renderW, renderH);
+
+    // Feather left edge into #080417 obsidian backdrop when wide desktop shifts frame right
+    if (offsetX > 0) {
+      const fadeWidth = Math.min(renderW * 0.22, 200);
+      const grad = ctx.createLinearGradient(offsetX - 2, 0, offsetX + fadeWidth, 0);
+      grad.addColorStop(0, '#080417');
+      grad.addColorStop(0.35, 'rgba(8, 4, 23, 0.72)');
+      grad.addColorStop(1, 'rgba(8, 4, 23, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(offsetX - 2, 0, fadeWidth + 2, height);
+    }
+
     ctx.restore();
 
     return isExactReady;
@@ -134,7 +146,7 @@ export function IntroSequence() {
 
     let cancelled = false;
     const frameDir = isMobileView ? '/intro-frames-mobile' : '/intro-frames';
-    const frameQuery = isMobileView ? '?v=2' : '';
+    const frameQuery = '?v=3';
     const win = window as Window & { __ryzeFramesReady?: boolean; __ryzeFramesProgress?: number };
     win.__ryzeFramesReady = false;
     win.__ryzeFramesProgress = 0;
