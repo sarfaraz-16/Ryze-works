@@ -413,8 +413,11 @@ export const FEATURED_PROJECTS: Project[] = [
     industry: "Education",
     description:
       "Communicating founder philosophy, academy identity and aspirant-focused CA and CMA coaching education through structured storytelling scripts and content planning.",
-    heroImage: "/images/projects/sri-pragyaa.jpg",
-    gallery: [],
+    heroImage: "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/sri-pragyaa/hero.webp",
+    gallery: [
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/sri-pragyaa/reel-1.mp4",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/sri-pragyaa/reel-2.mp4"
+    ],
     tags: ["Storytelling Scripts", "Content Planning", "Education Brand"],
     isFeatured: true,
     linkText: "Education →"

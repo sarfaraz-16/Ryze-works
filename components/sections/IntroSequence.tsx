@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { useScroll, useTransform, motion, useReducedMotion } from 'framer-motion';
+import { ArrowDown } from 'lucide-react';
 
 const TOTAL_FRAMES = 270;
 
@@ -427,30 +428,47 @@ export function IntroSequence() {
               display: introTextDisplay,
               pointerEvents: introPointerEvents as any,
             }}
-            className="absolute z-10 w-full max-w-7xl mx-auto px-4 md:px-6 md:inset-0 md:flex md:flex-col md:justify-center max-md:top-0 max-md:pt-20 max-md:pb-16 max-md:inset-x-0 max-md:flex max-md:flex-col max-md:items-center max-md:text-center max-md:bg-gradient-to-b max-md:from-[#080417]/95 max-md:via-[#080417]/80 max-md:to-transparent"
+            className="absolute z-10 w-full max-w-7xl mx-auto px-4 md:px-6 md:inset-0 md:flex md:flex-col md:justify-center max-md:top-0 max-md:pt-24 max-md:pb-14 max-md:px-6 max-md:inset-x-0 max-md:flex max-md:flex-col max-md:items-start max-md:text-left max-md:bg-gradient-to-b max-md:from-[#080417]/95 max-md:via-[#080417]/75 max-md:to-transparent"
           >
             <div className="max-w-3xl md:w-1/2">
               {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] sm:text-xs font-mono uppercase tracking-widest bg-violet-950/60 border border-violet-500/30 text-violet-300 mb-6 backdrop-blur-md">
-                <span className="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse" />
+              <div className="inline-flex items-center gap-2 max-md:gap-2.5 px-3 max-md:px-3.5 py-1 max-md:py-1.5 rounded-full text-[10px] sm:text-xs font-mono uppercase tracking-widest max-md:tracking-[0.16em] bg-violet-950/60 max-md:bg-[#080417]/80 border border-violet-500/30 max-md:border-white/15 text-violet-300 max-md:text-zinc-300 mb-6 backdrop-blur-md">
+                <span className="w-1.5 h-1.5 max-md:w-2 max-md:h-2 rounded-full bg-violet-400 max-md:bg-[#8B5CF6] max-md:shadow-[0_0_8px_#8B5CF6] animate-pulse shrink-0" />
+                <span className="md:hidden h-3 w-px bg-white/15 shrink-0" aria-hidden="true" />
                 <span>{"// RYZEWORKS // CREATIVE & BRANDING PARTNER"}</span>
               </div>
 
               {/* Headline */}
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight sm:leading-[1.1] mb-6">
-                FROM BRAND RECOGNITION<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-purple-300 to-indigo-300">
-                  TO BUSINESS CONVERSION.
+              <h1 className="text-3xl max-md:font-display max-md:text-[36px] min-[390px]:max-md:text-[40px] md:text-5xl lg:text-6xl font-bold max-md:font-extrabold tracking-tight max-md:tracking-[-0.03em] text-white leading-tight max-md:leading-[1.02] sm:leading-[1.1] mb-6 max-md:mb-5">
+                FROM BRAND<br className="md:hidden" /> RECOGNITION<br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-purple-300 to-indigo-300 max-md:bg-gradient-to-b max-md:from-[#C4B5FD] max-md:via-[#9E8BFF] max-md:to-[#7042FF]">
+                  TO BUSINESS<br className="md:hidden" /> CONVERSION.
                 </span>
               </h1>
 
               {/* Subtitle */}
-              <p className="text-sm sm:text-base md:text-lg text-slate-300 max-w-xl leading-relaxed mx-auto md:mx-0 mb-4">
+              <p className="text-sm max-md:text-[13.5px] sm:text-base md:text-lg text-slate-300 max-md:text-zinc-300/90 max-w-xl max-md:max-w-[330px] leading-relaxed max-md:leading-[1.6] mx-auto max-md:mx-0 md:mx-0 mb-4 max-md:mb-6">
                 Strategic branding, purposeful content, cinematic creativity and performance-driven marketing — designed to make your brand stand out, attract the right audience and turn attention into opportunity.
               </p>
               <p className="text-xs sm:text-sm text-zinc-400 max-w-xl leading-relaxed mx-auto md:mx-0 hidden sm:block">
                 Ryzeworks connects creativity with commercial impact — helping businesses build distinctive identities, establish a compelling market presence and convert attention into business growth.
               </p>
+
+              {/* Mobile Scroll Cue matching reference */}
+              <div className="md:hidden flex flex-col items-start gap-3 mt-1">
+                <div className="flex items-center gap-3">
+                  <span className="w-px h-7 bg-white/30" aria-hidden="true" />
+                  <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-400">
+                    SCROLL TO EXPLORE
+                  </span>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="w-8 h-8 rounded-full border border-white/25 flex items-center justify-center text-zinc-300"
+                >
+                  <ArrowDown className="w-3.5 h-3.5" />
+                </span>
+              </div>
             </div>
           </motion.div>
 

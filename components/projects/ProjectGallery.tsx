@@ -55,7 +55,7 @@ export const ProjectGallery: React.FC<ProjectGalleryProps> = ({ gallery = [], ti
             {videos.map((url, idx) => (
               <div
                 key={url}
-                className="rounded-2xl overflow-hidden border border-white/10 hover:border-violet-500/40 bg-[#070411] p-3 shadow-xl transition-colors duration-200"
+                className="rounded-2xl overflow-hidden border border-white/10 hover:border-violet-500/40 bg-[#070411] p-3 shadow-xl transition-colors duration-200 flex items-center justify-center"
               >
                 <video
                   src={url}
@@ -63,7 +63,7 @@ export const ProjectGallery: React.FC<ProjectGalleryProps> = ({ gallery = [], ti
                   playsInline
                   preload="metadata"
                   aria-label={`${title} video reel ${idx + 1}`}
-                  className="w-full aspect-[9/16] max-h-[460px] rounded-xl bg-black object-contain"
+                  className="w-full h-auto max-h-[460px] rounded-xl bg-black object-contain"
                 />
               </div>
             ))}
