@@ -145,15 +145,32 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="bg-[#0B0813]/60 backdrop-blur-xl border border-white/10 hover:border-violet-500/30 rounded-2xl p-4 transition-all flex items-center gap-4 group">
-                <div className="w-10 h-10 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-300 flex items-center justify-center group-hover:scale-110 transition-all">
+              <a
+                href={SITE_CONTACT.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-[#0B0813]/60 backdrop-blur-xl border border-white/10 hover:border-violet-500/40 rounded-2xl p-4 transition-all flex items-center gap-4 group"
+              >
+                <div className="w-10 h-10 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-300 flex items-center justify-center group-hover:scale-110 transition-all shrink-0">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-sm font-semibold text-white block">Mandaveli, Chennai</span>
+                  <span className="text-sm font-semibold text-white group-hover:text-violet-300 transition-colors block">Mandaveli, Chennai</span>
                   <span className="text-xs text-zinc-400 leading-snug block">{SITE_CONTACT.address}</span>
-                  <span className="font-mono text-[9px] uppercase text-violet-400 block mt-0.5">A unit of {SITE_CONTACT.parentCompany}</span>
+                  <span className="font-mono text-[9px] uppercase text-violet-400 block mt-0.5">Open in Google Maps → • A unit of {SITE_CONTACT.parentCompany}</span>
                 </div>
+              </a>
+
+              {/* Embedded Interactive Studio Map */}
+              <div className="bg-[#0B0813]/80 border border-white/10 hover:border-violet-500/35 rounded-2xl overflow-hidden transition-colors shadow-[0_12px_35px_rgba(0,0,0,0.45)] h-[210px] sm:h-[225px] relative">
+                <iframe
+                  src={SITE_CONTACT.googleMapsEmbedUrl}
+                  title="Ryzeworks Studio — Mandaveli, Chennai"
+                  className="w-full h-full border-0 invert-[0.92] hue-rotate-180 contrast-[0.95] brightness-[0.88]"
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
               </div>
             </div>
           </div>

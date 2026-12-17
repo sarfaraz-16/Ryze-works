@@ -3,8 +3,9 @@ import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
-import { Sparkles, ShieldCheck, Zap, Globe2, Compass, ArrowRight, Award, Building2 } from "lucide-react";
+import { Sparkles, ShieldCheck, Zap, Globe2, Compass, ArrowRight, Award, Building2, MapPin } from "lucide-react";
 import { TiltCard3D } from "@/components/ui/TiltCard3D";
+import { SITE_CONTACT } from "@/data/siteData";
 
 export const metadata = {
   title: "About Us | Ryzeworks — Vision Into Influence",
@@ -193,18 +194,37 @@ export default function AboutPage() {
               <h2 className="text-xl sm:text-3xl font-bold text-white mb-2 md:mb-3 tracking-[-0.01em]">
                 Mandaveli, Chennai
               </h2>
-              <p className="text-xs sm:text-base text-zinc-300 font-normal max-w-md leading-relaxed">
-                93/50, Ramakrishna Mutt Rd, Mandaveli, Chennai - 600028, Tamil Nadu. Serving emerging brands, founders, and global enterprises.
+              <a
+                href={SITE_CONTACT.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs sm:text-base text-zinc-300 hover:text-violet-300 font-normal max-w-md leading-relaxed block transition-colors underline decoration-white/20 hover:decoration-violet-400 underline-offset-4"
+              >
+                93/50, Ramakrishna Mutt Rd, Mandaveli, Chennai - 600028, Tamil Nadu.
+              </a>
+              <p className="text-xs sm:text-sm text-zinc-400 mt-1">
+                Serving emerging brands, founders, and global enterprises.
               </p>
             </div>
 
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-5 py-2.5 md:px-6 md:py-3 rounded-xl text-xs md:text-sm font-medium text-white bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 shadow-[0_0_20px_rgba(139,92,246,0.35)] transition-all shrink-0 relative z-10"
-            >
-              <span>Connect With Us</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-3 shrink-0 relative z-10">
+              <a
+                href={SITE_CONTACT.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 md:px-5 md:py-3 rounded-xl text-xs md:text-sm font-medium text-violet-200 bg-white/[0.04] border border-white/15 hover:border-violet-400/50 hover:bg-violet-500/10 transition-all"
+              >
+                <MapPin className="w-4 h-4 text-violet-400" />
+                <span>Open in Maps</span>
+              </a>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 px-5 py-2.5 md:px-6 md:py-3 rounded-xl text-xs md:text-sm font-medium text-white bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 shadow-[0_0_20px_rgba(139,92,246,0.35)] transition-all"
+              >
+                <span>Connect With Us</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

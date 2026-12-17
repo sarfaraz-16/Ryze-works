@@ -712,6 +712,9 @@ export const SITE_CONTACT = {
   rawPhone: "8870605033",
   address: "93/50, Ramakrishna Mutt Rd, Mandaveli, Chennai – 600028, Tamil Nadu, India",
   location: "Chennai, Tamil Nadu, India",
+  googleMapsUrl: "https://www.google.com/maps?cid=10264664088121658731",
+  googleMapsEmbedUrl:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.104020824405!2d80.26388817491926!3d13.029047387291527!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52678c4a3ab841%3A0x8e73699a87334d6b!2sRyzeworks!5e0!3m2!1sen!2sin!4v1797499056424!5m2!1sen!2sin",
   brandColors: "Bluish purple, black and white",
   positioning:
     "Ryzeworks is a creative partner for businesses ready to build a distinctive brand and grow with purpose.",

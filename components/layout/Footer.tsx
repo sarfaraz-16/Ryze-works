@@ -54,13 +54,15 @@ export const Footer: React.FC = () => {
             <Phone className="w-3.5 h-3.5 text-[#A78BFA]" aria-hidden="true" />
             <span>{SITE_CONTACT.phone}</span>
           </a>
-          <Link
-            href="/contact"
+          <a
+            href={SITE_CONTACT.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] text-[11px] leading-[14px] tracking-[0.8px] font-semibold text-white hover:border-[#7042FF] transition-colors"
           >
             <MapPin className="w-3.5 h-3.5 text-[#A78BFA]" aria-hidden="true" />
             <span>Mandaveli, Chennai - 600028</span>
-          </Link>
+          </a>
         </div>
 
         {/* 4 Sleek Hairline Collapsible Accordion Rows */}
@@ -284,9 +286,14 @@ export const Footer: React.FC = () => {
                 >
                   +91 88706 05033
                 </a>
-                <p className="text-zinc-500 leading-snug">
+                <a
+                  href={SITE_CONTACT.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block text-zinc-500 hover:text-[#B896FF] leading-snug transition-colors"
+                >
                   93/50, Ramakrishna Mutt Rd, Mandaveli, Chennai - 600028, TN
-                </p>
+                </a>
               </div>
             </div>
           </div>
