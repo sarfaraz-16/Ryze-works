@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useScroll, useTransform, motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 
 const TOTAL_FRAMES = 240;
 
@@ -73,9 +74,12 @@ export function IntroSequence() {
       canvas.height = targetHeight;
     }
 
+    const isMobilePortrait = width < 768 && height > width;
+    const isPortraitImg = img.naturalHeight > img.naturalWidth;
+
     ctx.save();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = '#080417';
+    ctx.fillStyle = !isPortraitImg && !isMobilePortrait ? '#010101' : '#080417';
     ctx.fillRect(0, 0, width, height);
 
     const imgRatio = img.naturalWidth / img.naturalHeight;
@@ -85,9 +89,6 @@ export function IntroSequence() {
     let renderH: number;
     let offsetX: number;
     let offsetY: number;
-
-    const isMobilePortrait = width < 768 && height > width;
-    const isPortraitImg = img.naturalHeight > img.naturalWidth;
 
     if (isPortraitImg) {
       // Portrait 9:16 mobile frames: anchor bottom when wider so clapperboard never clips
@@ -109,31 +110,20 @@ export function IntroSequence() {
       offsetX = (width - renderW) / 2;
       offsetY = (height - renderH) / 2;
     } else if (canvasRatio > imgRatio) {
-      // Desktop Wide Viewport: full-height fit anchored right so top/bottom props never clip
-      renderH = height;
-      renderW = height * imgRatio;
-      offsetX = width - renderW;
-      offsetY = 0;
+      // Wide Desktop: full-bleed cover centered around studio hardware & prism
+      renderW = width;
+      renderH = width / imgRatio;
+      offsetX = 0;
+      offsetY = (height - renderH) * 0.55;
     } else {
-      // Desktop Standard: full-height fit with zero downward shift
+      // Standard / 16:10 Desktop: keep left dark text zone clear while preserving REC monitor
       renderH = height;
       renderW = height * imgRatio;
-      offsetX = (width - renderW) / 2;
+      offsetX = (width - renderW) * 0.2;
       offsetY = 0;
     }
 
     ctx.drawImage(img, offsetX, offsetY, renderW, renderH);
-
-    // Feather left edge into #080417 obsidian backdrop when wide desktop shifts frame right
-    if (offsetX > 0) {
-      const fadeWidth = Math.min(renderW * 0.22, 200);
-      const grad = ctx.createLinearGradient(offsetX - 2, 0, offsetX + fadeWidth, 0);
-      grad.addColorStop(0, '#080417');
-      grad.addColorStop(0.35, 'rgba(8, 4, 23, 0.72)');
-      grad.addColorStop(1, 'rgba(8, 4, 23, 0)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(offsetX - 2, 0, fadeWidth + 2, height);
-    }
 
     ctx.restore();
 
@@ -146,7 +136,7 @@ export function IntroSequence() {
 
     let cancelled = false;
     const frameDir = isMobileView ? '/intro-frames-mobile' : '/intro-frames';
-    const frameQuery = '?v=3';
+    const frameQuery = isMobileView ? '?v=3' : '?v=4';
     const win = window as Window & { __ryzeFramesReady?: boolean; __ryzeFramesProgress?: number };
     win.__ryzeFramesReady = false;
     win.__ryzeFramesProgress = 0;
@@ -377,18 +367,18 @@ export function IntroSequence() {
     const containerEl = containerRef.current;
     const observer = containerEl
       ? new IntersectionObserver(
-          (entries) => {
-            const visible = entries.some((entry) => entry.isIntersecting);
-            isInViewportRef.current = visible;
-            if (visible) {
-              wakeLoop();
-            } else if (animationFrameId !== null) {
-              cancelAnimationFrame(animationFrameId);
-              animationFrameId = null;
-            }
-          },
-          { rootMargin: '250px 0px' }
-        )
+        (entries) => {
+          const visible = entries.some((entry) => entry.isIntersecting);
+          isInViewportRef.current = visible;
+          if (visible) {
+            wakeLoop();
+          } else if (animationFrameId !== null) {
+            cancelAnimationFrame(animationFrameId);
+            animationFrameId = null;
+          }
+        },
+        { rootMargin: '250px 0px' }
+      )
       : null;
 
     if (observer && containerEl) {
@@ -424,76 +414,87 @@ export function IntroSequence() {
   }, []);
 
   return (
-      <section ref={containerRef} className="relative w-full h-[450vh] bg-[#080417]">
-        <div className="sticky top-0 h-screen h-[100dvh] w-full z-10 overflow-hidden flex items-center justify-center bg-[#080417]">
-          {/* Canvas Layer */}
-          <canvas
-            ref={canvasRef}
-            className="absolute inset-0 w-full h-full pointer-events-none z-0"
-          />
+    <section ref={containerRef} className="relative w-full h-[450vh] bg-[#080417] md:bg-[#010101]">
+      <div className="sticky top-0 h-screen h-[100dvh] w-full z-10 overflow-hidden flex items-center justify-center bg-[#080417] md:bg-[#010101]">
+        {/* Canvas Layer */}
+        <canvas
+          ref={canvasRef}
+          className="absolute inset-0 w-full h-full pointer-events-none z-0"
+        />
 
-          {/* Text Choreography */}
-          <motion.div
-            style={{
-              opacity: introTextOpacity,
-              y: introTextY,
-              display: introTextDisplay,
-              pointerEvents: introPointerEvents as any,
-            }}
-            className="absolute z-10 w-full max-w-7xl mx-auto px-4 md:px-6 md:inset-0 md:flex md:flex-col md:justify-center max-md:top-0 max-md:pt-24 max-md:pb-14 max-md:px-6 max-md:inset-x-0 max-md:flex max-md:flex-col max-md:items-start max-md:text-left max-md:bg-gradient-to-b max-md:from-[#080417]/95 max-md:via-[#080417]/75 max-md:to-transparent"
-          >
-            <div className="max-w-3xl md:w-1/2">
-              {/* Badge */}
-              <div className="inline-flex items-center gap-2 max-md:gap-2.5 px-3 max-md:px-3.5 py-1 max-md:py-1.5 rounded-full text-[10px] sm:text-xs font-mono uppercase tracking-widest max-md:tracking-[0.16em] bg-violet-950/60 max-md:bg-[#080417]/80 border border-violet-500/30 max-md:border-white/15 text-violet-300 max-md:text-zinc-300 mb-6 backdrop-blur-md">
-                <span className="w-1.5 h-1.5 max-md:w-2 max-md:h-2 rounded-full bg-violet-400 max-md:bg-[#8B5CF6] max-md:shadow-[0_0_8px_#8B5CF6] animate-pulse shrink-0" />
-                <span className="md:hidden h-3 w-px bg-white/15 shrink-0" aria-hidden="true" />
-                <span>{"// RYZEWORKS // CREATIVE & BRANDING PARTNER"}</span>
-              </div>
+        {/* Text Choreography */}
+        <motion.div
+          style={{
+            opacity: introTextOpacity,
+            y: introTextY,
+            display: introTextDisplay,
+            pointerEvents: introPointerEvents as any,
+          }}
+          className="absolute z-10 w-full md:max-w-none md:inset-0 md:px-[clamp(32px,3.8vw,60px)] md:pt-16 md:flex md:flex-col md:justify-center md:items-start md:text-left max-md:top-0 max-md:pt-[90px] max-md:pb-10 max-md:px-6 max-md:inset-x-0 max-md:flex max-md:flex-col max-md:items-start max-md:text-left max-md:bg-gradient-to-b max-md:from-[#080417]/95 max-md:via-[#080417]/75 max-md:to-transparent"
+        >
+          <div className="w-full md:max-w-[min(700px,33vw)]">
+            {/* Headline */}
+            <h1 className="font-sans text-3xl max-md:font-display max-md:text-[36px] min-[390px]:max-md:text-[40px] md:text-[clamp(44px,4.35vw,86px)] font-bold max-md:font-extrabold md:font-extrabold tracking-tight max-md:tracking-[-0.03em] md:tracking-[-0.055em] text-white leading-tight max-md:leading-[1.02] md:leading-[0.98] mb-6 max-md:mb-4 md:mb-6 md:max-w-[min(700px,33vw)]">
+              FROM BRAND<br />RECOGNITION<br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D8CBFF] via-[#A387FF] to-[#7448FF] max-md:bg-gradient-to-b max-md:from-[#C4B5FD] max-md:via-[#9E8BFF] max-md:to-[#7042FF]">
+                TO BUSINESS<br />CONVERSION.
+              </span>
+            </h1>
 
-              {/* Headline */}
-              <h1 className="text-3xl max-md:font-display max-md:text-[36px] min-[390px]:max-md:text-[40px] md:text-5xl lg:text-6xl font-bold max-md:font-extrabold tracking-tight max-md:tracking-[-0.03em] text-white leading-tight max-md:leading-[1.02] sm:leading-[1.1] mb-6 max-md:mb-5">
-                FROM BRAND<br className="md:hidden" /> RECOGNITION<br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-purple-300 to-indigo-300 max-md:bg-gradient-to-b max-md:from-[#C4B5FD] max-md:via-[#9E8BFF] max-md:to-[#7042FF]">
-                  TO BUSINESS<br className="md:hidden" /> CONVERSION.
-                </span>
-              </h1>
+            {/* Subtitle */}
+            <p className="text-sm max-md:text-[13.5px] sm:text-base md:text-[clamp(14.5px,1.06vw,20px)] text-slate-300 max-md:text-zinc-300/90 md:text-zinc-300/90 max-w-xl max-md:max-w-[330px] md:max-w-[min(560px,29.5vw)] leading-relaxed max-md:leading-[1.6] md:leading-[1.55] mx-auto max-md:mx-0 md:mx-0 mb-4 max-md:mb-5 md:mb-7">
+              Strategic branding, purposeful content, cinematic creativity and performance-driven marketing — designed to make your brand stand out, attract the right audience and turn attention into opportunity.
+            </p>
+            <p className="text-xs sm:text-sm text-zinc-400 max-w-xl leading-relaxed mx-auto md:mx-0 hidden sm:block md:hidden">
+              Ryzeworks connects creativity with commercial impact — helping businesses build distinctive identities, establish a compelling market presence and convert attention into business growth.
+            </p>
 
-              {/* Subtitle */}
-              <p className="text-sm max-md:text-[13.5px] sm:text-base md:text-lg text-slate-300 max-md:text-zinc-300/90 max-w-xl max-md:max-w-[330px] leading-relaxed max-md:leading-[1.6] mx-auto max-md:mx-0 md:mx-0 mb-4 max-md:mb-6">
-                Strategic branding, purposeful content, cinematic creativity and performance-driven marketing — designed to make your brand stand out, attract the right audience and turn attention into opportunity.
-              </p>
-              <p className="text-xs sm:text-sm text-zinc-400 max-w-xl leading-relaxed mx-auto md:mx-0 hidden sm:block">
-                Ryzeworks connects creativity with commercial impact — helping businesses build distinctive identities, establish a compelling market presence and convert attention into business growth.
-              </p>
-
-              {/* Mobile Scroll Cue matching reference */}
-              <div className="md:hidden flex flex-col items-start gap-3 mt-1">
-                <div className="flex items-center gap-3">
-                  <span className="w-px h-7 bg-white/30" aria-hidden="true" />
-                  <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-400">
-                    SCROLL TO EXPLORE
-                  </span>
-                </div>
-                <span
-                  aria-hidden="true"
-                  className="w-8 h-8 rounded-full border border-white/25 flex items-center justify-center text-zinc-300"
-                >
-                  <ArrowDown className="w-3.5 h-3.5" />
-                </span>
-              </div>
+            {/* Desktop Dual Pill CTAs */}
+            <div className="hidden md:flex flex-wrap items-center md:gap-5 pt-1">
+              <Link
+                href="/work"
+                className="inline-flex items-center justify-center gap-2 md:px-5 md:py-2.5 xl:px-7 xl:py-3.5 rounded-full border border-white/25 bg-[#05030C]/85 hover:border-[#A78BFA]/70 hover:bg-[#120D24] text-white font-mono text-[10.5px] xl:text-[11px] font-semibold tracking-[0.12em] uppercase whitespace-nowrap transition-colors duration-200"
+              >
+                <span>EXPLORE WORK</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 md:px-5 md:py-2.5 xl:px-7 xl:py-3.5 rounded-full bg-gradient-to-r from-[#C8B8FF] via-[#9A7BFF] to-[#7042FF] hover:brightness-110 text-[#080417] font-mono text-[10.5px] xl:text-[11px] font-bold tracking-[0.12em] uppercase whitespace-nowrap shadow-[0_0_28px_rgba(128,86,255,0.45)] transition-all duration-200"
+              >
+                <span>START PROJECT</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
             </div>
-          </motion.div>
 
-          {/* Skip to Content Button */}
-          <motion.button
-            onClick={skipToContent}
-            style={{ opacity: skipBtnOpacity, pointerEvents: skipBtnPointerEvents as any }}
-            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-8 z-[100] font-mono text-[10px] tracking-[0.25em] uppercase text-white/40 hover:text-white px-3 py-1.5 rounded-full border border-white/10 hover:border-violet-500/40 bg-white/[0.02] backdrop-blur-md transition-colors duration-300"
-          >
-            [ SKIP TO CONTENT ↓ ]
-          </motion.button>
-        </div>
-      </section>
+            {/* Mobile Scroll Cue matching reference */}
+            <div className="md:hidden flex flex-col items-start gap-3 mt-1">
+              <div className="flex items-center gap-3">
+                <span className="w-px h-7 bg-white/30" aria-hidden="true" />
+                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-400">
+                  SCROLL TO EXPLORE
+                </span>
+              </div>
+              <span
+                aria-hidden="true"
+                className="w-8 h-8 rounded-full border border-white/25 flex items-center justify-center text-zinc-300"
+              >
+                <ArrowDown className="w-3.5 h-3.5" />
+              </span>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Skip to Content Button */}
+        <motion.button
+          onClick={skipToContent}
+          style={{ opacity: skipBtnOpacity, pointerEvents: skipBtnPointerEvents as any }}
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-8 z-[100] font-mono text-[10px] tracking-[0.25em] uppercase text-white/40 hover:text-white px-3 py-1.5 rounded-full border border-white/10 hover:border-violet-500/40 bg-white/[0.02] backdrop-blur-md transition-colors duration-300"
+        >
+          [ SKIP TO CONTENT ↓ ]
+        </motion.button>
+      </div>
+    </section>
   );
 }
 

@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/Button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -24,22 +24,22 @@ export const Navbar: React.FC = () => {
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-50 w-full bg-[#0B0813]/96 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+      <header className="fixed top-0 inset-x-0 z-50 w-full bg-[#080417]/95 border-b border-white/[0.08]">
+        <div className="w-full px-6 md:px-[60px] h-20 flex items-center justify-between">
           {/* Brand Logo */}
-          <Link href="/" className="text-white font-extrabold tracking-wider text-lg sm:text-xl font-sans hover:text-white transition-opacity select-none">
+          <Link href="/" className="text-white font-extrabold tracking-[0.06em] text-lg sm:text-xl font-sans hover:text-white transition-opacity select-none">
             RYZEWORKS
           </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-6 lg:gap-8">
+        <nav className="hidden lg:flex items-center gap-7 xl:gap-8">
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
               <Link
                 key={link.label}
                 href={link.href}
-                className={`text-xs font-mono tracking-wider relative transition-colors duration-200 ${
+                className={`text-[11px] font-mono tracking-[0.14em] relative transition-colors duration-200 ${
                   isActive
                     ? "text-white font-semibold"
                     : "text-zinc-400 hover:text-zinc-200"
@@ -47,7 +47,7 @@ export const Navbar: React.FC = () => {
               >
                 {link.label}
                 {isActive && (
-                  <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-violet-400 shadow-[0_0_8px_rgba(167,139,250,0.9)]" />
+                  <span className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#A388FF] shadow-[0_0_8px_rgba(163,136,255,0.9)]" />
                 )}
               </Link>
             );
@@ -58,9 +58,10 @@ export const Navbar: React.FC = () => {
         <div className="hidden sm:flex items-center">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-white tracking-wide bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 shadow-[0_0_20px_rgba(139,92,246,0.35)] hover:shadow-[0_0_25px_rgba(139,92,246,0.55)] transition-all"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-[11px] font-mono font-bold tracking-[0.1em] text-[#080417] bg-[#A388FF] hover:bg-[#B8A3FF] shadow-[0_0_18px_rgba(163,136,255,0.28)] hover:shadow-[0_0_24px_rgba(163,136,255,0.45)] transition-all duration-200"
           >
-            START A PROJECT
+            <span>START A PROJECT</span>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
         </div>
 
