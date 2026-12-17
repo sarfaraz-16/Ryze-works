@@ -3,7 +3,7 @@ import { createAdminClient } from "@/lib/supabase/server";
 import { REPORTS_DATA } from "@/data/reportsData";
 import { RESOURCES_DATA } from "@/data/resourcesData";
 
-const BASE_URL = "https://ryze-works.vercel.app";
+const BASE_URL = "https://www.ryzeworks.tech";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const currentDate = new Date();

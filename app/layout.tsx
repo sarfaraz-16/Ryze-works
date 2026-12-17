@@ -17,6 +17,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.ryzeworks.tech"),
+  alternates: {
+    canonical: "/",
+  },
   title: "Ryzeworks — Vision Into Influence. Creativity Into Distinction.",
   description:
     "A creative and technology partner that helps businesses build stronger brands, create meaningful digital experiences and grow through content, marketing and digital solutions. A unit of AINTRIX Global Pvt. Ltd.",
@@ -35,6 +39,8 @@ export const metadata: Metadata = {
     title: "Ryzeworks — Vision Into Influence. Creativity Into Distinction.",
     description:
       "A creative and technology partner that helps businesses build stronger brands, create meaningful digital experiences and grow through content, marketing and digital solutions.",
+    url: "https://www.ryzeworks.tech",
+    siteName: "Ryzeworks",
     type: "website"
   }
 };
@@ -51,8 +57,8 @@ export default function RootLayout({
     "@type": "Organization",
     "name": "Ryzeworks",
     "legalName": "AINTRIX Global Pvt. Ltd.",
-    "url": "https://ryze-works.vercel.app",
-    "logo": "https://ryze-works.vercel.app/logo.png",
+    "url": "https://www.ryzeworks.tech",
+    "logo": "https://www.ryzeworks.tech/logo.png",
     "slogan": "Vision Into Influence. Creativity Into Distinction.",
     "description":
       "A creative and technology partner that helps businesses build stronger brands, create meaningful digital experiences and grow through content, marketing and digital solutions.",

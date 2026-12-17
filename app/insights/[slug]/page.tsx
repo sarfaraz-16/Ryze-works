@@ -85,12 +85,12 @@ export default async function InsightDetailPage({ params }: InsightPageProps) {
       "name": "Ryzeworks",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://ryze-works.vercel.app/logo.png"
+        "url": "https://www.ryzeworks.tech/logo.png"
       }
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `https://ryze-works.vercel.app/insights/${slug}`
+      "@id": `https://www.ryzeworks.tech/insights/${slug}`
     }
   };
 
