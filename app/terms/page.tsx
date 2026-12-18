@@ -1,66 +1,78 @@
 import React from "react";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { ClosingCTA } from "@/components/sections/ClosingCTA";
-import { ShieldCheck } from "lucide-react";
+import type { Metadata } from "next";
+import {
+  PolicyDocumentView,
+  type PolicySection,
+} from "@/components/legal/PolicyDocumentView";
 
-export const metadata = {
-  title: "Terms of Use | RYZE WORKS",
-  description: "Terms of Use and client engagement framework at Ryze Works."
+export const metadata: Metadata = {
+  title: "Terms of Use | Ryzeworks",
+  description:
+    "Terms governing website use, creative deliverables, indicative quotations, and engagement standards at Ryzeworks.",
+  alternates: {
+    canonical: "https://www.ryzeworks.tech/terms",
+  },
 };
+
+const TERMS_SECTIONS: PolicySection[] = [
+  {
+    title: "Using this website",
+    paragraphs: [
+      "Use the website lawfully. Do not interfere with its operation, seek unauthorised access, submit fraudulent information or misuse other people’s content.",
+    ],
+  },
+  {
+    title: "Website content and ownership",
+    paragraphs: [
+      "Ryzeworks or its licensors own the original writing, designs, images and videos on this site. Client trademarks and third-party materials belong to their respective owners. Obtain permission before copying, distributing or commercially using protected work unless the law permits your use.",
+    ],
+  },
+  {
+    title: "Enquiries, quotations and fees",
+    paragraphs: [
+      "An enquiry or consultation does not create a service agreement. Our written project agreement sets out scope, deliverables, timelines, revisions and payment terms for branding, content production, social media, influencer campaigns and other services.",
+      "Website prices are indicative. Unless the quotation includes them, advertising spend, talent and influencer fees, location rentals and other third-party costs are separate.",
+    ],
+  },
+  {
+    title: "Creative deliverables",
+    paragraphs: [
+      "The project agreement governs ownership and usage rights. Unless agreed in writing, deliverables exclude raw footage, editable files, unused concepts and internal materials. We showcase client work only with the necessary permissions.",
+    ],
+  },
+  {
+    title: "Results and external platforms",
+    paragraphs: [
+      "Audience behaviour, budgets, competition and platform changes affect results. Unless expressly agreed in writing, we do not guarantee sales, leads, reach, follower growth, footfall or advertising returns. Third-party outages and platform restrictions may affect delivery.",
+    ],
+  },
+  {
+    title: "Liability and governing law",
+    paragraphs: [
+      "To the extent permitted by law, we exclude liability for indirect or consequential losses arising from website use or reliance on general website information. Mandatory legal rights remain unaffected. Indian law applies. Subject to applicable law, competent courts in Chennai have jurisdiction over website disputes.",
+    ],
+  },
+];
 
 export default function TermsPage() {
   return (
-    <main className="min-h-[calc(100vh-80px)] bg-transparent text-zinc-100 overflow-x-hidden relative selection:bg-[#7042FF]/30 selection:text-[#B896FF]">
-      <Navbar />
-
-      {/* Hero Ambient Backlight */}
-      <div className="absolute top-0 right-0 left-0 h-[600px] bg-[radial-gradient(ellipse_80%_60%_at_70%_-10%,rgba(112,66,255,0.28),rgba(8,4,23,0))] pointer-events-none" />
-
-      <section className="pt-32 pb-24 max-w-4xl mx-auto px-6 relative z-10">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono text-violet-400 bg-violet-500/10 border border-violet-500/20 mb-6">
-          <ShieldCheck className="w-3.5 h-3.5" />
-          CLIENT ENGAGEMENT TERMS
-        </div>
-
-        <h1 className="text-4xl sm:text-6xl font-extrabold text-white tracking-tight leading-[1.1] mb-4">
-          Terms of Use
-        </h1>
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white/[0.03] border border-white/10 text-xs font-mono text-zinc-400 mb-10">
-          <span className="w-1.5 h-1.5 rounded-full bg-violet-400 shadow-[0_0_8px_rgba(167,139,250,0.8)]" />
-          <span>Last Updated: September 2026 • Verified Governance</span>
-        </div>
-
-        <div className="bg-[#0B0813]/80 backdrop-blur-2xl border border-white/10 rounded-3xl p-8 sm:p-12 shadow-[0_25px_60px_rgba(0,0,0,0.7)] relative overflow-hidden space-y-10 text-left">
-          <div className="absolute top-0 inset-x-12 h-px bg-gradient-to-r from-transparent via-violet-500/30 to-transparent pointer-events-none" />
-          <p className="text-base sm:text-lg text-zinc-200 leading-relaxed font-sans pb-8 border-b border-white/10">
-            Welcome to Ryze Works (&quot;Ryze Works&quot;, &quot;we&quot;, &quot;us&quot;). By accessing our website, tools, and digital platforms, you agree to comply with and be bound by these Terms of Use.
-          </p>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-3 flex items-center gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.7)] shrink-0" />
-              Intellectual Property & Deliverables
-            </h2>
-            <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
-              All custom designs, codebases, and systems produced during contracted sprints become the exclusive intellectual property of the commissioning client upon receipt of final milestone settlement.
-            </p>
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-3 flex items-center gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.7)] shrink-0" />
-              AI Generated Outputs
-            </h2>
-            <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
-              Outputs generated through the Ryze AI assistant and Project Brief Studio are provided on an advisory basis to assist project scoping. Final engineering architectures are validated by human solutions architects.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Pre-footer Anchor Marquee & Closing CTA */}
-      <ClosingCTA />
-
-      <Footer />
-    </main>
+    <PolicyDocumentView
+      badge="CLIENT ENGAGEMENT TERMS"
+      title="Terms of Use"
+      lastUpdated="18 December 2026"
+      intro="These terms govern your use of the Ryzeworks website. By using the site, you agree to these terms."
+      sections={TERMS_SECTIONS}
+      footerNote={
+        <>
+          We publish revised terms here. Contact us at{" "}
+          <a
+            href="mailto:teamryzeworks@gmail.com"
+            className="text-[#C4A5FF] hover:text-white underline underline-offset-4"
+          >
+            teamryzeworks@gmail.com
+          </a>
+        </>
+      }
+    />
   );
 }

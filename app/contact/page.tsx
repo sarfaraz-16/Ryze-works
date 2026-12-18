@@ -33,6 +33,17 @@ export default function ContactPage() {
         setEnquiryType("partnership");
         setFormData((prev) => ({ ...prev, serviceInterest: "Partnership / Collaboration" }));
       });
+    } else if (
+      params.get("plan") === "ryze-enterprise" ||
+      params.get("type") === "enterprise"
+    ) {
+      queueMicrotask(() => {
+        setFormData((prev) => ({
+          ...prev,
+          serviceInterest: "Ryze Enterprise (Custom Scope)",
+          budget: "₹75,000/month onwards",
+        }));
+      });
     }
   }, []);
 
@@ -160,18 +171,6 @@ export default function ContactPage() {
                   <span className="font-mono text-[9px] uppercase text-violet-400 block mt-0.5">Open in Google Maps → • A unit of {SITE_CONTACT.parentCompany}</span>
                 </div>
               </a>
-
-              {/* Embedded Interactive Studio Map */}
-              <div className="bg-[#0B0813]/80 border border-white/10 hover:border-violet-500/35 rounded-2xl overflow-hidden transition-colors shadow-[0_12px_35px_rgba(0,0,0,0.45)] h-[210px] sm:h-[225px] relative">
-                <iframe
-                  src={SITE_CONTACT.googleMapsEmbedUrl}
-                  title="Ryzeworks Studio — Mandaveli, Chennai"
-                  className="w-full h-full border-0 invert-[0.92] hue-rotate-180 contrast-[0.95] brightness-[0.88]"
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                />
-              </div>
             </div>
           </div>
 

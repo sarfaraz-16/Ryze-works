@@ -37,6 +37,7 @@ const PROJECT_BADGE_COLORS: Record<string, string> = {
   'china-india-business-bridge': 'text-[#60A5FA]',
   'nostic': 'text-orange-300',
   'vazhiyoram': 'text-amber-300',
+  'happy-break': 'text-lime-300',
 };
 
 export function DesktopHomeExperience() {

@@ -64,9 +64,16 @@ export default async function ServicesPage() {
           <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-bold leading-[1.08] tracking-[-0.01em] [word-spacing:0.1em] text-white mb-4 md:mb-6">
             Connecting creativity with commercial impact.
           </h1>
-          <p className="text-xs sm:text-base text-zinc-300 font-normal leading-relaxed max-w-2xl">
+          <p className="text-xs sm:text-base text-zinc-300 font-normal leading-relaxed max-w-2xl mb-6">
             We combine strategy, creativity, content and execution to help brands build a stronger presence, connect with their audience and turn attention into opportunity.
           </p>
+          <Link
+            href="/pricing"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold tracking-wider text-white bg-white/[0.06] border border-[#C4A5FF]/35 hover:bg-[#7042FF] hover:border-[#7042FF] transition-all"
+          >
+            <span>Explore Packages &amp; Cost Estimator</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
 
         {/* 10 Services Detailed Grid */}
@@ -214,6 +221,13 @@ export default async function ServicesPage() {
                 className="inline-flex items-center gap-2 px-4 py-2.5 md:px-6 md:py-3 rounded-xl text-[11px] md:text-xs font-semibold tracking-wider text-white bg-violet-600 hover:bg-violet-500 shadow-[0_0_20px_rgba(139,92,246,0.3)] transition-all"
               >
                 <span>Let&apos;s Turn Your Brand Into Your Competitive Edge</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/pricing"
+                className="inline-flex items-center gap-2 px-4 py-2.5 md:px-6 md:py-3 rounded-xl text-[11px] md:text-xs font-semibold tracking-wider text-zinc-200 bg-white/[0.05] border border-white/10 hover:border-[#C4A5FF]/40 hover:bg-white/[0.08] transition-all"
+              >
+                <span>View Pricing &amp; Estimator</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link

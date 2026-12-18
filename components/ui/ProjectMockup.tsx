@@ -88,6 +88,26 @@ export const ProjectMockup: React.FC<ProjectMockupProps> = ({ slug, className = 
         </div>
       );
 
+    case "happy-break":
+      return (
+        <div className={`w-full h-full bg-gradient-to-br from-[#1f2c14] via-[#101809] to-[#080417] relative flex items-center justify-center p-4 overflow-hidden ${className}`}>
+          <div className="absolute -top-10 -left-10 w-56 h-56 rounded-full bg-[radial-gradient(circle,rgba(132,204,22,0.2)_0%,transparent_70%)] pointer-events-none" />
+          <div className="w-52 sm:w-60 bg-[#0d1408] rounded-3xl border border-lime-400/30 group-hover:border-lime-400/50 shadow-2xl flex flex-col justify-between p-5 transition-colors duration-200 select-none">
+            <div className="flex items-center justify-between border-b border-lime-500/15 pb-2.5 mb-3">
+              <span className="text-xs font-bold text-lime-200">Happy Break</span>
+              <Utensils className="w-4 h-4 text-lime-400" />
+            </div>
+            <div className="text-[11px] text-zinc-300 leading-relaxed mb-3">
+              Brand launch creatives, menu systems &amp; visual storytelling for Chennai&apos;s wholesome breakfast bowls.
+            </div>
+            <div className="flex items-center justify-between text-[9px] font-mono text-lime-300 pt-2 border-t border-white/10">
+              <span>POSTERS &amp; LAUNCH</span>
+              <span>FOOD &amp; HOSPITALITY</span>
+            </div>
+          </div>
+        </div>
+      );
+
     default:
       return (
         <div className={`w-full h-full bg-[#0d0e17] rounded-2xl flex items-center justify-center ${className}`}>

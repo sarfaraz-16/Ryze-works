@@ -41,8 +41,23 @@ export const metadata: Metadata = {
       "A creative and technology partner that helps businesses build stronger brands, create meaningful digital experiences and grow through content, marketing and digital solutions.",
     url: "https://www.ryzeworks.tech",
     siteName: "Ryzeworks",
-    type: "website"
-  }
+    type: "website",
+    images: [
+      {
+        url: "/logo.png",
+        width: 512,
+        height: 512,
+        alt: "Ryzeworks",
+      },
+    ],
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "256x256" },
+    ],
+    apple: "/apple-icon.png",
+  },
 };
 
 const preloaderGate = `(function(){try{var d=document.documentElement;d.dataset.preloader=window.location.pathname==="/"?"intro":"skip"}catch(e){d.dataset.preloader="skip"}})();`;

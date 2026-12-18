@@ -1,11 +1,13 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ChevronDown, Mail, Phone, MapPin } from "lucide-react";
 import { FOOTER_COLUMNS, SITE_CONTACT } from "@/data/siteData";
 
 export const Footer: React.FC = () => {
   const companyFooterLinks = [
     { label: "About", href: "/about" },
+    { label: "Pricing", href: "/pricing" },
     { label: "Careers", href: "/careers" },
     { label: "Contact", href: "/contact" },
   ];
@@ -25,9 +27,16 @@ export const Footer: React.FC = () => {
           <div className="flex items-center justify-between gap-2">
             <Link
               href="/"
-              className="text-[17px] leading-[23px] font-extrabold tracking-widest uppercase text-white"
+              className="inline-flex items-center gap-2 text-[17px] leading-[23px] font-extrabold tracking-widest uppercase text-white"
             >
-              RYZEWORKS
+              <Image
+                src="/images/ryze-logo.png"
+                alt="Ryzeworks logo"
+                width={31}
+                height={22}
+                className="h-5 w-auto object-contain shrink-0"
+              />
+              <span>RYZEWORKS</span>
             </Link>
             <span className="px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.12] font-mono text-[11px] leading-[14px] tracking-[1.2px] font-semibold text-[#A78BFA]">
               AINTRIX GLOBAL
@@ -203,7 +212,14 @@ export const Footer: React.FC = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-8 mb-16">
             {/* Column 1: Brand Info */}
             <div className="col-span-2 md:col-span-4 lg:col-span-2 pr-4">
-              <Link href="/" className="inline-block mb-4 group select-none">
+              <Link href="/" className="inline-flex items-center gap-2.5 mb-4 group select-none">
+                <Image
+                  src="/images/ryze-logo.png"
+                  alt="Ryzeworks logo"
+                  width={34}
+                  height={24}
+                  className="h-6 w-auto object-contain shrink-0"
+                />
                 <span className="font-display font-extrabold text-white text-base sm:text-lg tracking-[0.14em] uppercase whitespace-nowrap group-hover:text-[#B896FF] transition-colors">
                   RYZEWORKS
                 </span>
@@ -225,6 +241,14 @@ export const Footer: React.FC = () => {
                       className="text-xs text-zinc-400 hover:text-white transition-colors"
                     >
                       About
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/pricing"
+                      className="text-xs text-zinc-400 hover:text-white transition-colors"
+                    >
+                      Pricing
                     </Link>
                   </li>
                   <li>

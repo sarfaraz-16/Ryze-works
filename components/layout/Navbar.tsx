@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Menu, X, ArrowRight } from "lucide-react";
@@ -15,6 +16,7 @@ export const Navbar: React.FC = () => {
     { label: "HOME", href: "/" },
     { label: "WORK", href: "/work" },
     { label: "SERVICES", href: "/services" },
+    { label: "PRICING", href: "/pricing" },
     { label: "CASE STUDIES", href: "/case-studies" },
     { label: "INSIGHTS", href: "/insights" },
     { label: "CAREERS", href: "/careers" },
@@ -27,8 +29,19 @@ export const Navbar: React.FC = () => {
       <header className="fixed top-0 inset-x-0 z-50 w-full bg-[#080417]/95 border-b border-white/[0.08]">
         <div className="w-full px-6 md:px-[60px] h-20 flex items-center justify-between">
           {/* Brand Logo */}
-          <Link href="/" className="text-white font-extrabold tracking-[0.06em] text-lg sm:text-xl font-sans hover:text-white transition-opacity select-none">
-            RYZEWORKS
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2.5 text-white font-extrabold tracking-[0.06em] text-lg sm:text-xl font-sans hover:opacity-90 transition-opacity select-none"
+          >
+            <Image
+              src="/images/ryze-logo.png"
+              alt="Ryzeworks logo"
+              width={36}
+              height={26}
+              priority
+              className="h-6 sm:h-7 w-auto object-contain shrink-0"
+            />
+            <span>RYZEWORKS</span>
           </Link>
 
         {/* Desktop Navigation */}

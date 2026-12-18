@@ -454,9 +454,13 @@ export const FEATURED_PROJECTS: Project[] = [
     industry: "Business Community",
     description:
       "Communicating community value and cross-border business-related content through structured Reel, post and story planning.",
-    heroImage: "/images/projects/cibb.jpg",
-    gallery: [],
-    tags: ["Reel Planning", "Content Strategy", "Business Community"],
+    heroImage: "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/cibb/hero.webp",
+    gallery: [
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/cibb/reel-1.mp4",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/cibb/reel-2.mp4",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/cibb/reel-3.mp4"
+    ],
+    tags: ["Reel Planning", "Video Reels", "Content Strategy", "Business Community"],
     isFeatured: true,
     linkText: "Business Community →"
   },
@@ -500,6 +504,27 @@ export const FEATURED_PROJECTS: Project[] = [
       "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/vazhiyoram/last-slide.webp"
     ],
     tags: ["Creative Direction", "Food Direction", "Poster Design", "Seasonal Campaigns"],
+    isFeatured: true,
+    linkText: "Food & Hospitality →"
+  },
+  {
+    id: "project-happy-break",
+    slug: "happy-break",
+    title: "Happy Break",
+    client: "Happy Break",
+    category: "Brand Launch, Poster Design & Visual Storytelling",
+    industry: "Food & Hospitality",
+    description:
+      "Visual launch storytelling, editorial print concepts, menu design, and social campaign posters crafted for Happy Break—introducing Chennai's fresh, wholesome breakfast bowls with clean visual wit and appetite appeal.",
+    heroImage: "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/happy-break/hero.webp",
+    gallery: [
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/happy-break/hero.webp",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/happy-break/poster-newspaper.webp",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/happy-break/poster-menu.webp",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/happy-break/poster-sweet-corn.webp",
+      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/happy-break/poster-xoxo.webp"
+    ],
+    tags: ["Brand Launch Creatives", "Poster Design", "Menu Design", "Visual Storytelling", "Social Media Assets"],
     isFeatured: true,
     linkText: "Food & Hospitality →"
   }
