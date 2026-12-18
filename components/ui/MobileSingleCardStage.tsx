@@ -3,13 +3,14 @@
 import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 export interface MobileSingleCardStageProps<T> {
   items: T[];
   getKey: (item: T) => string;
   getHref?: (item: T) => string;
   getAriaLabel: (item: T, idx: number) => string;
+  getItemLabel?: (item: T) => string;
   isHighlighted?: (item: T, idx: number) => boolean;
   renderCardContent: (item: T, idx: number) => React.ReactNode;
   statusPrefix: string;
@@ -18,6 +19,8 @@ export interface MobileSingleCardStageProps<T> {
   dotsAriaLabel: string;
   minStageHeightClass?: string;
   containerClassName?: string;
+  showBottomNav?: boolean;
+  scrollAnchorId?: string;
 }
 
 export function MobileSingleCardStage<T>({
@@ -25,6 +28,7 @@ export function MobileSingleCardStage<T>({
   getKey,
   getHref,
   getAriaLabel,
+  getItemLabel,
   isHighlighted,
   renderCardContent,
   statusPrefix,
@@ -33,6 +37,8 @@ export function MobileSingleCardStage<T>({
   dotsAriaLabel,
   minStageHeightClass = 'min-h-[244px]',
   containerClassName = 'px-4 flex flex-col gap-3.5',
+  showBottomNav = false,
+  scrollAnchorId,
 }: MobileSingleCardStageProps<T>) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
@@ -43,16 +49,22 @@ export function MobileSingleCardStage<T>({
   const paddedCurrent = String(activeIdx + 1).padStart(2, '0');
   const paddedTotal = String(total).padStart(2, '0');
 
-  const goToIndex = (targetIdx: number, dir?: 1 | -1) => {
+  const goToIndex = (targetIdx: number, dir?: 1 | -1, shouldScrollToTop = false) => {
     if (total === 0) return;
     const nextIdx = (targetIdx + total) % total;
     if (nextIdx === activeIdx) return;
     setDirection(dir ?? (targetIdx > activeIdx ? 1 : -1));
     setActiveIdx(nextIdx);
+    if (shouldScrollToTop && scrollAnchorId) {
+      document.getElementById(scrollAnchorId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   if (!activeItem) return null;
 
+  const nextIdx = total > 0 ? (activeIdx + 1) % total : 0;
+  const nextItemTitle = getItemLabel ? getItemLabel(items[nextIdx]) : '';
+  const topNextText = nextItemTitle ? `Next: ${nextItemTitle}` : nextLabel;
   const highlighted = Boolean(isHighlighted?.(activeItem, activeIdx));
   const href = getHref?.(activeItem);
   const cardClassName = `w-full rounded-2xl p-4 flex flex-col gap-2.5 transition-colors duration-150 border ${
@@ -79,10 +91,10 @@ export function MobileSingleCardStage<T>({
         <button
           type="button"
           onClick={() => goToIndex(activeIdx + 1, 1)}
-          className="inline-flex items-center gap-1 text-[12px] leading-[16px] tracking-[0.4px] font-semibold text-[#C4A5FF] hover:text-white transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#7042FF]/25 border border-[#C4A5FF]/45 hover:bg-[#7042FF] text-[11px] leading-[15px] font-bold text-white transition-all cursor-pointer max-w-[62%]"
         >
-          <span>{nextLabel}</span>
-          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          <span className="truncate">{topNextText}</span>
+          <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         </button>
       </div>
 
@@ -132,6 +144,29 @@ export function MobileSingleCardStage<T>({
           </motion.div>
         </AnimatePresence>
       </div>
+
+      {/* Optional Bottom Prev / Next Bar (for tall multi-item categories) */}
+      {showBottomNav && total > 1 && (
+        <div className="flex items-center justify-between gap-2 pt-1">
+          <button
+            type="button"
+            onClick={() => goToIndex(activeIdx - 1, -1, true)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/[0.06] border border-white/15 text-xs font-bold text-zinc-200 hover:text-white hover:border-[#C4A5FF]/50 transition-all cursor-pointer shrink-0"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Prev</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => goToIndex(activeIdx + 1, 1, true)}
+            className="flex-1 min-w-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#7042FF] to-[#8C64FF] border border-[#C4A5FF]/50 text-xs font-extrabold text-white shadow-[0_0_20px_rgba(112,66,255,0.4)] hover:brightness-110 transition-all cursor-pointer"
+          >
+            <span className="truncate">{topNextText}</span>
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          </button>
+        </div>
+      )}
 
       {/* Pagination Dots */}
       <div className="flex items-center justify-center gap-1.5" aria-label={dotsAriaLabel}>

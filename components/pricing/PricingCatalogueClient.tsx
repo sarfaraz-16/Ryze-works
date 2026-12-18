@@ -579,12 +579,15 @@ export function PricingCatalogueClient() {
               getAriaLabel={(cat, idx) =>
                 `Go to category ${idx + 1}: ${cat.title}`
               }
+              getItemLabel={(cat) => cat.title}
               statusPrefix="CATEGORY"
               nextLabel="Next Category"
               regionLabel="Stand-alone package categories carousel"
               dotsAriaLabel="Stand-alone category position"
               containerClassName="flex flex-col gap-3.5"
               minStageHeightClass="min-h-[300px]"
+              showBottomNav
+              scrollAnchorId="standalone"
               renderCardContent={(cat, idx) => {
                 const num = String(idx + 1).padStart(2, "0");
                 return (
