@@ -8,7 +8,7 @@ import { ArrowRight } from 'lucide-react';
 export interface MobileSingleCardStageProps<T> {
   items: T[];
   getKey: (item: T) => string;
-  getHref: (item: T) => string;
+  getHref?: (item: T) => string;
   getAriaLabel: (item: T, idx: number) => string;
   isHighlighted?: (item: T, idx: number) => boolean;
   renderCardContent: (item: T, idx: number) => React.ReactNode;
@@ -17,6 +17,7 @@ export interface MobileSingleCardStageProps<T> {
   regionLabel: string;
   dotsAriaLabel: string;
   minStageHeightClass?: string;
+  containerClassName?: string;
 }
 
 export function MobileSingleCardStage<T>({
@@ -31,6 +32,7 @@ export function MobileSingleCardStage<T>({
   regionLabel,
   dotsAriaLabel,
   minStageHeightClass = 'min-h-[244px]',
+  containerClassName = 'px-4 flex flex-col gap-3.5',
 }: MobileSingleCardStageProps<T>) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
@@ -52,9 +54,15 @@ export function MobileSingleCardStage<T>({
   if (!activeItem) return null;
 
   const highlighted = Boolean(isHighlighted?.(activeItem, activeIdx));
+  const href = getHref?.(activeItem);
+  const cardClassName = `w-full rounded-2xl p-4 flex flex-col gap-2.5 transition-colors duration-150 border ${
+    highlighted
+      ? 'bg-[#18132E]/95 border-[#C4A5FF] shadow-[0_14px_34px_-12px_rgba(112,66,255,0.45)]'
+      : 'bg-[#0D0A19]/92 border-[#2B2347] hover:border-[#C4A5FF]/60 shadow-[0_12px_28px_-14px_rgba(0,0,0,0.75)]'
+  }`;
 
   return (
-    <div className="px-4 flex flex-col gap-3.5">
+    <div className={containerClassName}>
       {/* Counter & Next Control */}
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
@@ -112,16 +120,15 @@ export function MobileSingleCardStage<T>({
             transition={{ duration: 0.26, ease: [0.2, 0, 0, 1] }}
             className="w-full"
           >
-            <Link
-              href={getHref(activeItem)}
-              className={`w-full rounded-2xl p-4 flex flex-col gap-2.5 transition-colors duration-150 border ${
-                highlighted
-                  ? 'bg-[#18132E]/95 border-[#C4A5FF] shadow-[0_14px_34px_-12px_rgba(112,66,255,0.45)]'
-                  : 'bg-[#0D0A19]/92 border-[#2B2347] hover:border-[#C4A5FF]/60 shadow-[0_12px_28px_-14px_rgba(0,0,0,0.75)]'
-              }`}
-            >
-              {renderCardContent(activeItem, activeIdx)}
-            </Link>
+            {href ? (
+              <Link href={href} className={cardClassName}>
+                {renderCardContent(activeItem, activeIdx)}
+              </Link>
+            ) : (
+              <div className={cardClassName}>
+                {renderCardContent(activeItem, activeIdx)}
+              </div>
+            )}
           </motion.div>
         </AnimatePresence>
       </div>

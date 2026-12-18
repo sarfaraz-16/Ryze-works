@@ -19,8 +19,9 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { RETAINER_PLANS, STANDALONE_CATEGORIES, ESTIMATOR_ADDONS, WORKING_FRAMEWORK_PHASES, FRAMEWORK_STEPS, INCLUSIONS_LIST, EXCLUSIONS_LIST, COMMERCIAL_TERMS, PERFORMANCE_DISCLAIMER, type EstimatorAddon, type RetainerPlan } from "@/data/pricingData";
+import { RETAINER_PLANS, STANDALONE_CATEGORIES, ESTIMATOR_ADDONS, WORKING_FRAMEWORK_PHASES, FRAMEWORK_STEPS, INCLUSIONS_LIST, EXCLUSIONS_LIST, COMMERCIAL_TERMS, PERFORMANCE_DISCLAIMER, type EstimatorAddon, type RetainerPlan, type StandalonePackage } from "@/data/pricingData";
 import { ScrollStack } from "@/components/ui/ScrollStack";
+import { MobileSingleCardStage } from "@/components/ui/MobileSingleCardStage";
 import {
   PricingStackSection,
   RetainerComparisonMatrix,
@@ -31,6 +32,14 @@ import {
   usePricingEstimator,
   type RetainerTierId,
 } from "@/lib/pricingEstimator";
+
+const PRICING_SECTIONS = [
+  { id: "retainers", shortLabel: "01 · Retainers", label: "01 · Monthly Retainers" },
+  { id: "comparison", shortLabel: "02 · Compare", label: "02 · Retainer Comparison" },
+  { id: "standalone", shortLabel: "03 · Stand-Alone", label: "03 · Stand-Alone Packages" },
+  { id: "addons", shortLabel: "04 · Add-Ons", label: "04 · Modular Add-Ons" },
+  { id: "framework", shortLabel: "05 · Process & Terms", label: "05 · Process & Terms" },
+] as const;
 
 export function PricingCatalogueClient() {
   const {
@@ -44,7 +53,9 @@ export function PricingCatalogueClient() {
     clearAll,
   } = usePricingEstimator();
 
-  // Catalogue filter state
+  // Catalogue filter & mobile dropdown state
+  const [mobileJumpOpen, setMobileJumpOpen] = useState(false);
+  const [activeJumpId, setActiveJumpId] = useState<string>("retainers");
   const [activeStandaloneTab, setActiveStandaloneTab] =
     useState<string>("video-editing");
   const [showMoreAddons, setShowMoreAddons] = useState(false);
@@ -205,38 +216,87 @@ export function PricingCatalogueClient() {
             build your custom scope, then review your itemized estimate in one click.
           </p>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href="#retainers"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-bold tracking-wider uppercase text-white bg-gradient-to-r from-[#7042FF] to-[#8C64FF] hover:brightness-110 shadow-[0_0_24px_rgba(112,66,255,0.35)] transition-all"
-            >
-              <span>01 · Retainers</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-            <a
-              href="#comparison"
-              className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-semibold tracking-wider uppercase text-zinc-200 bg-white/[0.04] border border-white/10 hover:border-white/20 transition-all"
-            >
-              <span>02 · Compare</span>
-            </a>
-            <a
-              href="#standalone"
-              className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-semibold tracking-wider uppercase text-zinc-200 bg-white/[0.04] border border-white/10 hover:border-white/20 transition-all"
-            >
-              <span>03 · Stand-Alone</span>
-            </a>
-            <a
-              href="#addons"
-              className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-semibold tracking-wider uppercase text-zinc-300 bg-white/[0.02] border border-white/10 hover:border-white/20 transition-all"
-            >
-              <span>04 · Add-Ons</span>
-            </a>
-            <a
-              href="#framework"
-              className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-semibold tracking-wider uppercase text-zinc-300 bg-white/[0.02] border border-white/10 hover:border-white/20 transition-all"
-            >
-              <span>05 · Process &amp; Terms</span>
-            </a>
+          {/* Mobile Compact Section Dropdown (< md) */}
+          <div className="md:hidden space-y-2.5">
+            <div className="flex items-center gap-2.5">
+              <div className="relative flex-1 min-w-0">
+                <button
+                  type="button"
+                  onClick={() => setMobileJumpOpen((prev) => !prev)}
+                  aria-expanded={mobileJumpOpen}
+                  aria-label="Jump to pricing section"
+                  className="w-full flex items-center justify-between gap-2 px-4 py-3 rounded-xl text-xs font-bold tracking-wider uppercase text-white bg-gradient-to-r from-[#7042FF]/85 to-[#4318D1]/95 border border-[#C4A5FF]/45 shadow-[0_0_24px_rgba(112,66,255,0.28)] cursor-pointer"
+                >
+                  <span className="truncate">
+                    {PRICING_SECTIONS.find((s) => s.id === activeJumpId)?.label}
+                  </span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-[#E9D5FF] shrink-0 transition-transform duration-200 ${
+                      mobileJumpOpen ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {mobileJumpOpen && (
+                  <div className="absolute left-0 right-0 mt-2 rounded-xl border border-[#C4A5FF]/35 bg-[#110B24]/98 backdrop-blur-2xl shadow-[0_18px_50px_rgba(8,4,23,0.92)] overflow-hidden z-30 divide-y divide-white/[0.06]">
+                    {PRICING_SECTIONS.map((sec) => {
+                      const isCurrent = activeJumpId === sec.id;
+                      return (
+                        <button
+                          key={sec.id}
+                          type="button"
+                          onClick={() => {
+                            setActiveJumpId(sec.id);
+                            setMobileJumpOpen(false);
+                            document
+                              .getElementById(sec.id)
+                              ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                          }}
+                          className={`w-full flex items-center justify-between px-4 py-3 text-left text-xs font-semibold tracking-wider uppercase transition-colors cursor-pointer ${
+                            isCurrent
+                              ? "bg-[#7042FF]/30 text-white"
+                              : "text-zinc-300 hover:bg-white/[0.05] hover:text-white"
+                          }`}
+                        >
+                          <span>{sec.label}</span>
+                          {isCurrent && (
+                            <Check className="w-3.5 h-3.5 text-[#C4A5FF] shrink-0" />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {estimate.itemCount > 0 && (
+                <Link
+                  href="/pricing/estimate"
+                  className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-3 rounded-xl text-xs font-bold tracking-wider uppercase text-[#C4A5FF] bg-[#7042FF]/15 border border-[#C4A5FF]/40 hover:bg-[#7042FF] hover:text-white transition-all"
+                >
+                  <span>Estimate ({estimate.itemCount})</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              )}
+            </div>
+          </div>
+
+          {/* Desktop Horizontal Section Pills (>= md) */}
+          <div className="hidden md:flex flex-wrap items-center gap-3">
+            {PRICING_SECTIONS.map((sec, idx) => (
+              <a
+                key={sec.id}
+                href={`#${sec.id}`}
+                className={
+                  idx === 0
+                    ? "inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-bold tracking-wider uppercase text-white bg-gradient-to-r from-[#7042FF] to-[#8C64FF] hover:brightness-110 shadow-[0_0_24px_rgba(112,66,255,0.35)] transition-all"
+                    : "inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-semibold tracking-wider uppercase text-zinc-200 bg-white/[0.04] border border-white/10 hover:border-white/20 transition-all"
+                }
+              >
+                <span>{sec.shortLabel}</span>
+                {idx === 0 && <ArrowRight className="w-4 h-4" />}
+              </a>
+            ))}
             {estimate.itemCount > 0 && (
               <Link
                 href="/pricing/estimate"
@@ -485,7 +545,10 @@ export function PricingCatalogueClient() {
             }}
             tone="lavender"
           >
-            <RetainerComparisonMatrix />
+            <RetainerComparisonMatrix
+              selectedRetainerId={state.retainerId}
+              onSelectTier={selectRetainer}
+            />
             <p className="text-[11px] text-zinc-400">
               *Retargeting campaigns in Ryze Performance are included where
               applicable based on pixel/audience readiness. Recommended client ad
@@ -508,15 +571,75 @@ export function PricingCatalogueClient() {
             }
           >
 
+          {/* Mobile Carousel matching Home "Our 10 Services" (< md) */}
+          <div className="md:hidden">
+            <MobileSingleCardStage
+              items={STANDALONE_CATEGORIES}
+              getKey={(cat) => cat.id}
+              getAriaLabel={(cat, idx) =>
+                `Go to category ${idx + 1}: ${cat.title}`
+              }
+              statusPrefix="CATEGORY"
+              nextLabel="Next Category"
+              regionLabel="Stand-alone package categories carousel"
+              dotsAriaLabel="Stand-alone category position"
+              containerClassName="flex flex-col gap-3.5"
+              minStageHeightClass="min-h-[300px]"
+              renderCardContent={(cat, idx) => {
+                const num = String(idx + 1).padStart(2, "0");
+                return (
+                  <div className="space-y-3.5">
+                    <div className="flex items-start justify-between gap-2 border-b border-white/10 pb-3">
+                      <div className="min-w-0">
+                        <span className="inline-block font-mono text-[10px] font-bold tracking-[0.16em] uppercase text-[#C4A5FF] mb-1">
+                          {num} · STAND-ALONE BUNDLES
+                        </span>
+                        <h3 className="text-lg font-extrabold font-heading text-white leading-tight">
+                          {cat.title}
+                        </h3>
+                        <p className="text-[11.5px] text-zinc-300 mt-1 leading-snug">
+                          {cat.subtitle}
+                        </p>
+                      </div>
+                      <span className="px-2 py-0.5 rounded-full bg-[#7042FF]/25 border border-[#C4A5FF]/40 text-[10px] font-mono font-bold text-[#E9D5FF] shrink-0">
+                        {cat.packages.length} packs
+                      </span>
+                    </div>
+
+                    <div className="space-y-3">
+                      {cat.packages.map((pkg, pkgIdx) => (
+                        <StandalonePackageCard
+                          key={pkg.id}
+                          pkg={pkg}
+                          index={pkgIdx}
+                          isAdded={state.standaloneIds.includes(pkg.id)}
+                          onToggle={toggleStandalone}
+                        />
+                      ))}
+                    </div>
+
+                    {cat.notes && (
+                      <p className="text-[11px] text-zinc-400 pt-2 border-t border-white/10 leading-snug">
+                        Note: {cat.notes}
+                      </p>
+                    )}
+                  </div>
+                );
+              }}
+            />
+          </div>
+
+          {/* Desktop Category Tabs + Grid (>= md) */}
+          <div className="hidden md:block space-y-6">
           <div className="flex flex-wrap gap-2">
             {STANDALONE_CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
                 type="button"
                 onClick={() => setActiveStandaloneTab(cat.id)}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${activeStandaloneTab === cat.id
-                  ? "bg-[#7042FF] border-[#7042FF] text-white shadow-[0_0_20px_rgba(112,66,255,0.3)]"
-                  : "bg-white/[0.04] border-white/10 text-zinc-300 hover:border-white/25"
+                className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${activeStandaloneTab === cat.id
+                  ? "bg-[#7042FF] border-[#C4A5FF]/60 text-white shadow-[0_0_20px_rgba(112,66,255,0.4)]"
+                  : "bg-[#120B29]/80 border-[#C4A5FF]/25 text-zinc-200 hover:border-[#C4A5FF]/50 hover:text-white"
                   }`}
               >
                 {cat.title}
@@ -535,69 +658,15 @@ export function PricingCatalogueClient() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4">
-              {activeCategoryObj.packages.map((pkg) => {
-                const isAdded = state.standaloneIds.includes(pkg.id);
-
-                return (
-                  <div
-                    key={pkg.id}
-                    className={`flex flex-col justify-between rounded-xl border p-5 transition-colors ${isAdded
-                      ? "bg-[#7042FF]/15 border-[#C4A5FF]/60"
-                      : "bg-black/35 border-white/10 hover:border-[#C4A5FF]/40"
-                      }`}
-                  >
-                    <div>
-                      <div className="flex items-start justify-between gap-2">
-                        <h4 className="text-sm font-bold text-white">
-                          {pkg.name}
-                        </h4>
-                        <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-white/[0.06] text-zinc-300 shrink-0">
-                          {pkg.billing === "monthly" ? "Monthly" : "One-Time"}
-                        </span>
-                      </div>
-                      <p className="text-2xl font-bold text-[#C4A5FF] mt-2">
-                        {pkg.priceDisplay}
-                        {pkg.billing === "monthly" && (
-                          <span className="text-xs font-normal text-zinc-400">
-                            {" "}
-                            / mo
-                          </span>
-                        )}
-                        {pkg.isOnwards && !pkg.maxPrice && (
-                          <span className="text-xs font-normal text-zinc-400">
-                            {" "}
-                            onwards
-                          </span>
-                        )}
-                      </p>
-                      <p className="text-xs text-zinc-300 mt-2.5 leading-relaxed">
-                        {pkg.summary}
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => toggleStandalone(pkg.id)}
-                      className={`mt-5 w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg text-xs font-bold uppercase tracking-wider border transition-all cursor-pointer ${isAdded
-                        ? "bg-emerald-500/20 border-emerald-400/50 text-emerald-200 hover:bg-red-500/15 hover:border-red-400/40 hover:text-red-200"
-                        : "bg-white/[0.05] border-white/10 text-white hover:bg-[#7042FF] hover:border-[#7042FF]"
-                        }`}
-                    >
-                      {isAdded ? (
-                        <>
-                          <Check className="w-3.5 h-3.5" />
-                          <span>Added (Tap to Remove)</span>
-                        </>
-                      ) : (
-                        <>
-                          <Plus className="w-3.5 h-3.5" />
-                          <span>Add to Estimate</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                );
-              })}
+              {activeCategoryObj.packages.map((pkg, pkgIdx) => (
+                <StandalonePackageCard
+                  key={pkg.id}
+                  pkg={pkg}
+                  index={pkgIdx}
+                  isAdded={state.standaloneIds.includes(pkg.id)}
+                  onToggle={toggleStandalone}
+                />
+              ))}
             </div>
 
             {activeCategoryObj.notes && (
@@ -605,6 +674,7 @@ export function PricingCatalogueClient() {
                 Note: {activeCategoryObj.notes}
               </p>
             )}
+          </div>
           </div>
           </PricingStackSection>
 
@@ -667,22 +737,50 @@ export function PricingCatalogueClient() {
             </div>
 
             {/* Expandable "More Add-Ons" Section */}
-            <div className="pt-3 border-t border-white/10">
+            <div className="pt-4 border-t border-white/10">
               <button
                 type="button"
                 onClick={() => setShowMoreAddons((prev) => !prev)}
-                className="w-full flex items-center justify-between px-4 py-3.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-[#C4A5FF]/40 text-xs font-semibold text-white transition-all cursor-pointer"
+                aria-expanded={showMoreAddons}
+                className="w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl text-left transition-all cursor-pointer"
+                style={{
+                  background: showMoreAddons
+                    ? "linear-gradient(90deg, rgba(112, 66, 255, 0.36) 0%, rgba(42, 22, 92, 0.72) 100%)"
+                    : "linear-gradient(90deg, rgba(112, 66, 255, 0.18) 0%, rgba(20, 14, 46, 0.78) 100%)",
+                  border: "1px solid rgba(196, 165, 255, 0.45)",
+                  boxShadow: "inset 3px 0 0 #C4A5FF",
+                }}
               >
-                <span>
-                  More Add-Ons ({moreAddons.length} items: Menu Card, Brochure,
-                  Packaging, Photo/Event Shoots, Full-Day Shoot, Click-to-WhatsApp,
-                  Meta Lead Form, Web &amp; SEO)
-                </span>
-                {showMoreAddons ? (
-                  <ChevronUp className="w-4 h-4 text-[#C4A5FF] shrink-0 ml-2" />
-                ) : (
-                  <ChevronDown className="w-4 h-4 text-[#C4A5FF] shrink-0 ml-2" />
-                )}
+                <div className="min-w-0">
+                  <span className="block text-sm sm:text-[15px] font-extrabold text-white tracking-tight">
+                    More Add-Ons &amp; Specialist Services
+                  </span>
+                  <span className="block text-[11px] sm:text-xs font-medium text-[#E9D5FF]/85 mt-0.5 leading-snug">
+                    Menu Card, Brochure, Packaging, Photo/Event Shoots, Full-Day
+                    Shoot, Click-to-WhatsApp, Meta Lead Form, Web &amp; SEO
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <span
+                    className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-extrabold tracking-wider uppercase"
+                    style={
+                      showMoreAddons
+                        ? { backgroundColor: "#C4A5FF", color: "#080417" }
+                        : {
+                            backgroundColor: "rgba(112, 66, 255, 0.3)",
+                            border: "1px solid rgba(196, 165, 255, 0.45)",
+                            color: "#E9D5FF",
+                          }
+                    }
+                  >
+                    {showMoreAddons ? "HIDE" : `${moreAddons.length} EXTRAS`}
+                  </span>
+                  {showMoreAddons ? (
+                    <ChevronUp className="w-4 h-4 text-white shrink-0" />
+                  ) : (
+                    <ChevronDown className="w-4 h-4 text-[#C4A5FF] shrink-0" />
+                  )}
+                </div>
               </button>
 
               {showMoreAddons && (
@@ -1024,6 +1122,177 @@ function CatalogueAddonRow({
           </button>
         </div>
       )}
+    </div>
+  );
+}
+
+const FEATURED_STANDALONE_IDS = new Set([
+  "video-pro",
+  "campaign-bundle",
+  "smm-growth",
+  "ads-lead-gen",
+  "complete-identity",
+  "ryze-prod-signature",
+]);
+
+function StandalonePackageCard({
+  pkg,
+  index,
+  isAdded,
+  onToggle,
+}: {
+  pkg: StandalonePackage;
+  index: number;
+  isAdded: boolean;
+  onToggle: (id: string) => void;
+}) {
+  const isFeatured = FEATURED_STANDALONE_IDS.has(pkg.id);
+  const packNum = String(index + 1).padStart(2, "0");
+  const summaryItems = pkg.summary.split(" · ").filter(Boolean);
+
+  return (
+    <div
+      className="flex flex-col justify-between rounded-2xl p-4 sm:p-5 transition-all"
+      style={{
+        background: isAdded
+          ? "linear-gradient(155deg, rgba(16, 58, 48, 0.94) 0%, rgba(10, 22, 34, 0.98) 100%)"
+          : isFeatured
+          ? "linear-gradient(155deg, rgba(72, 34, 148, 0.92) 0%, rgba(26, 14, 64, 0.96) 100%)"
+          : "linear-gradient(160deg, rgba(28, 18, 60, 0.92) 0%, rgba(12, 8, 30, 0.96) 100%)",
+        border: isAdded
+          ? "1px solid rgba(52, 211, 153, 0.65)"
+          : isFeatured
+          ? "1px solid rgba(196, 165, 255, 0.65)"
+          : "1px solid rgba(167, 139, 250, 0.3)",
+        boxShadow: isAdded
+          ? "inset 3px 0 0 #34D399, 0 10px 28px rgba(16, 185, 129, 0.16)"
+          : isFeatured
+          ? "inset 3px 0 0 #C4A5FF, 0 12px 32px rgba(112, 66, 255, 0.25)"
+          : "inset 0 1px 0 rgba(255, 255, 255, 0.08)",
+      }}
+    >
+      <div>
+        {/* Index + Badges Row */}
+        <div className="flex items-center justify-between gap-2 mb-2.5">
+          <div className="flex items-center gap-2">
+            <span
+              className="px-2 py-0.5 rounded-md font-mono text-[10px] font-bold tracking-wider tabular-nums"
+              style={{
+                backgroundColor: isFeatured
+                  ? "rgba(196, 165, 255, 0.24)"
+                  : "rgba(112, 66, 255, 0.24)",
+                color: "#E9D5FF",
+                border: "1px solid rgba(196, 165, 255, 0.32)",
+              }}
+            >
+              {packNum}
+            </span>
+            {isFeatured && !isAdded && (
+              <span
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9.5px] font-mono font-extrabold uppercase tracking-wider"
+                style={{
+                  backgroundColor: "#C4A5FF",
+                  color: "#080417",
+                }}
+              >
+                <Sparkles className="w-2.5 h-2.5" />
+                Popular
+              </span>
+            )}
+            {isAdded && (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-[9.5px] font-mono font-extrabold uppercase tracking-wider text-emerald-200">
+                <Check className="w-2.5 h-2.5" />
+                Added
+              </span>
+            )}
+          </div>
+
+          <span
+            className="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider shrink-0"
+            style={
+              pkg.billing === "monthly"
+                ? {
+                    backgroundColor: "rgba(112, 66, 255, 0.32)",
+                    color: "#E9D5FF",
+                    border: "1px solid rgba(196, 165, 255, 0.42)",
+                  }
+                : {
+                    backgroundColor: "rgba(255, 255, 255, 0.08)",
+                    color: "#E4E4E7",
+                    border: "1px solid rgba(255, 255, 255, 0.16)",
+                  }
+            }
+          >
+            {pkg.billing === "monthly" ? "Monthly" : "One-Time"}
+          </span>
+        </div>
+
+        {/* Bold Package Name */}
+        <h4 className="font-sans text-[16px] sm:text-[17px] font-extrabold text-white tracking-tight leading-snug">
+          {pkg.name}
+        </h4>
+
+        {/* Prominent Pricing */}
+        <div className="mt-2 flex items-baseline gap-1.5 flex-wrap">
+          <span
+            className="font-sans text-[23px] sm:text-[26px] font-extrabold tabular-nums tracking-tight leading-none"
+            style={{ color: isAdded ? "#A7F3D0" : "#E9D5FF" }}
+          >
+            {pkg.priceDisplay}
+          </span>
+          {pkg.billing === "monthly" && (
+            <span className="text-xs font-semibold text-[#C4A5FF]">/ mo</span>
+          )}
+          {pkg.isOnwards && !pkg.maxPrice && (
+            <span className="text-xs font-semibold text-[#C4A5FF]">
+              onwards
+            </span>
+          )}
+        </div>
+
+        {/* Highlighted Deliverables Scope Box */}
+        <div
+          className="mt-3 rounded-xl px-3 py-2.5 space-y-1"
+          style={{
+            backgroundColor: "rgba(8, 4, 23, 0.52)",
+            border: "1px solid rgba(167, 139, 250, 0.22)",
+          }}
+        >
+          {summaryItems.map((part) => (
+            <div
+              key={part}
+              className="flex items-start gap-2 text-[12.5px] font-semibold text-zinc-100 leading-snug"
+            >
+              <Check className="w-3.5 h-3.5 text-[#C4A5FF] shrink-0 mt-0.5" />
+              <span>{part}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => onToggle(pkg.id)}
+        className={`mt-4 w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-extrabold uppercase tracking-wider border transition-all cursor-pointer ${
+          isAdded
+            ? "bg-emerald-500/20 border-emerald-400/50 text-emerald-200 hover:bg-red-500/15 hover:border-red-400/40 hover:text-red-200"
+            : isFeatured
+            ? "bg-gradient-to-r from-[#7042FF] to-[#8C64FF] border-[#C4A5FF]/50 text-white shadow-[0_0_20px_rgba(112,66,255,0.4)] hover:brightness-110"
+            : "bg-white/[0.07] border-white/15 text-white hover:bg-[#7042FF] hover:border-[#7042FF]"
+        }`}
+      >
+        {isAdded ? (
+          <>
+            <Check className="w-3.5 h-3.5" />
+            <span>Added (Tap to Remove)</span>
+          </>
+        ) : (
+          <>
+            <Plus className="w-3.5 h-3.5" />
+            <span>Add to Estimate</span>
+          </>
+        )}
+      </button>
     </div>
   );
 }
