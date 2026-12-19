@@ -34,6 +34,7 @@ import {
 import { ClientLogoMark } from '@/components/ui/ClientLogoMark';
 import { ProjectMockup } from '@/components/ui/ProjectMockup';
 import { ItalicSweepScrollText } from '@/components/ui/ItalicSweepScrollText';
+import { GlassCard } from '@/components/ui/GlassCard';
 import { MobileStackedDeck } from '@/components/ui/MobileStackedDeck';
 import { MobileSingleCardStage } from '@/components/ui/MobileSingleCardStage';
 
@@ -365,7 +366,16 @@ export function MobileHomeExperience() {
         </div>
 
         {/* Selected Advantage Readout */}
-        <article className="rounded-[14px] bg-[linear-gradient(180deg,rgba(167,139,250,0.06)_0%,rgba(14,9,32,0.9)_100%)] border border-[#2B2347] p-4 flex flex-col gap-1.5">
+        <GlassCard
+          as="article"
+          radius={16}
+          rimWidth={5}
+          blur={8}
+          refraction={0}
+          interactive={false}
+          tint="rgba(14, 9, 32, 0.62)"
+          contentClassName="gap-1.5"
+        >
           <div className="flex items-center gap-2">
             <span className="font-mono text-[10px] font-semibold uppercase tracking-[1.2px] text-[#C4A5FF]">
               PILLAR {activeAdv.num}
@@ -373,10 +383,10 @@ export function MobileHomeExperience() {
             <span className="text-zinc-600">·</span>
             <h3 className="text-[13px] font-semibold text-[#F5F3FF]">{activeAdv.title}</h3>
           </div>
-          <p className="text-[13px] leading-[19px] text-[#9E98B3] text-pretty">
+          <p className="text-[13px] leading-[19px] text-[#B5AECB] text-pretty">
             {activeAdv.desc}
           </p>
-        </article>
+        </GlassCard>
       </section>
 
       {/* 6. Single-Card Right-to-Left Target Sectors Stage ("TARGET SECTORS") */}

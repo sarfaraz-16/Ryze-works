@@ -17,7 +17,6 @@ import {
   TrendingUp,
   Code2,
   Target,
-  Mail,
 } from 'lucide-react';
 import { ServiceRevealCard } from '@/components/ui/ServiceRevealCard';
 import {
@@ -32,6 +31,8 @@ import {
 import { ClientLogoMark } from '@/components/ui/ClientLogoMark';
 import { ProjectRevealCard } from '@/components/projects/ProjectRevealCard';
 import { ItalicSweepScrollText } from '@/components/ui/ItalicSweepScrollText';
+import { GlassCard } from '@/components/ui/GlassCard';
+import { CaseStudyTicket } from '@/components/sections/CaseStudyTicket';
 
 export function DesktopHomeExperience() {
   const [activeSectorIdx, setActiveSectorIdx] = useState(0);
@@ -197,21 +198,21 @@ export function DesktopHomeExperience() {
       <section id="about" className="py-20 border-b border-[#1D1733] bg-transparent">
         <div className="max-w-[1280px] mx-auto px-8 lg:px-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-5 flex flex-col gap-5">
-            <span className="inline-flex items-center self-start px-3.5 py-1.5 rounded-full bg-[#18132E]/90 border border-[#2B2347] font-mono text-[11px] leading-[16px] tracking-[1.4px] font-medium uppercase text-[#C4A5FF]">
+            <span className="inline-flex items-center self-start px-4 py-1.5 rounded-full bg-[#18132E]/90 border border-[#C4A5FF]/20 font-mono text-[11px] leading-[16px] tracking-[1.6px] font-medium uppercase text-[#D8C6FF] shadow-[inset_0_1px_0_rgba(196,165,255,0.16)]">
               {'// WHAT RYZEWORKS DOES'}
             </span>
-            <h2 className="font-display text-[32px] lg:text-[40px] leading-[38px] lg:leading-[46px] tracking-[-0.8px] font-bold text-[#F5F3FF] text-balance">
+            <h2 className="font-display text-[36px] lg:text-[46px] leading-[1.08] tracking-[-0.03em] font-extrabold text-[#FFFFFF] max-w-[460px]">
               Ryzeworks is a creative partner for businesses ready to{' '}
               <span className="text-[#C4A5FF]">build a distinctive brand</span> and grow with
               purpose.
             </h2>
             <div className="w-10 h-[2px] rounded-full bg-[#7042FF]" aria-hidden="true" />
-            <p className="text-[14px] leading-[22px] text-[#9E98B3] text-pretty">
+            <p className="text-[14px] lg:text-[14.5px] leading-[23px] text-[#C6C0DA] max-w-[450px] text-pretty">
               Ryzeworks is a creative branding and marketing company that helps businesses build
               distinctive brands and turn their market presence into measurable business
               opportunities.
             </p>
-            <p className="text-[14px] leading-[22px] text-[#9E98B3] text-pretty">
+            <p className="text-[14px] lg:text-[14.5px] leading-[23px] text-[#C6C0DA] max-w-[450px] text-pretty">
               We combine strategic brand development, creative direction, content strategy,
               cinematic visual production and performance-driven marketing to shape how brands
               look, communicate, connect with their audiences and convert attention into enquiries
@@ -219,7 +220,7 @@ export function DesktopHomeExperience() {
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2.5 self-start mt-1 px-6 py-2.5 rounded-full border border-[#C4A5FF]/55 bg-[#0D0A19]/90 text-[#F5F3FF] text-[13px] leading-[18px] font-medium hover:border-[#C4A5FF] hover:bg-[#18132E] shadow-[0_0_24px_-8px_rgba(167,139,250,0.45)] transition-colors duration-150"
+              className="inline-flex items-center gap-3 self-start mt-1.5 px-7 py-3 rounded-full border border-[#C4A5FF]/45 bg-[#0D0A19]/90 text-[#F5F3FF] text-[13.5px] leading-[18px] font-medium hover:border-[#C4A5FF] hover:bg-[#18132E] shadow-[0_0_24px_-6px_rgba(167,139,250,0.48)] transition-colors duration-150"
             >
               <span>Grow Your Brand</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#C4A5FF]" aria-hidden="true" />
@@ -228,23 +229,30 @@ export function DesktopHomeExperience() {
 
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
             {orderedDiffs.map((diff) => (
-              <article
+              <GlassCard
                 key={diff.num}
-                className="p-6 rounded-[16px] bg-[linear-gradient(180deg,rgba(167,139,250,0.06)_0%,rgba(14,9,32,0.88)_100%)] border border-[#2B2347] hover:border-[#C4A5FF]/60 shadow-[inset_0_1px_0_0_rgba(167,139,250,0.18),0_16px_40px_-20px_rgba(0,0,0,0.75)] transition-colors duration-150 flex flex-col gap-3"
+                as="article"
+                radius={18}
+                rimWidth={8}
+                blur={9}
+                refraction={14}
+                tint="rgba(14, 9, 32, 0.56)"
+                className="h-full"
+                contentClassName="gap-3"
               >
                 <div className="flex items-center gap-3">
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#18132E] border border-[#2B2347] font-mono text-[11px] leading-[16px] tracking-[1.4px] font-medium text-[#C4A5FF] shrink-0">
+                  <span className="px-3 py-0.5 rounded-full bg-[#1A1433]/90 border border-[#C4A5FF]/25 font-mono text-[11px] leading-[16px] tracking-[1.2px] font-semibold text-[#E8DEFF] shrink-0">
                     {diff.num}
                   </span>
                   {renderDiffIcon(diff.num)}
                 </div>
-                <h3 className="text-[16px] leading-[22px] tracking-[-0.2px] font-semibold text-[#F5F3FF]">
+                <h3 className="text-[16.5px] leading-[22px] tracking-[-0.018em] font-semibold text-[#FFFFFF]">
                   {diff.title}
                 </h3>
-                <p className="text-[13px] leading-[20px] text-[#9E98B3]">
+                <p className="text-[13px] leading-[19.5px] text-[#BCB6D1] font-normal">
                   {diff.desc}
                 </p>
-              </article>
+              </GlassCard>
             ))}
           </div>
         </div>
@@ -436,81 +444,9 @@ export function DesktopHomeExperience() {
             </Link>
           </div>
 
-          {CASE_STUDIES.map((cs) => {
-            const steps = cs.execution.split('→').map((s) => s.trim().replace(/\.$/, ''));
-            return (
-              <div
-                key={cs.id}
-                data-cursor="VIEW"
-                className="rounded-[24px] border border-[#2B2347] bg-[#0D0A19]/88 grid grid-cols-1 lg:grid-cols-12 overflow-hidden hover:border-[#C4A5FF]/60 transition-colors"
-              >
-                {/* Left Featured Case Study */}
-                <div className="lg:col-span-8 p-8 flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-r border-[#2B2347]">
-                  <div className="flex flex-col items-start gap-4">
-                    <span className="px-3 py-1 rounded-full bg-[#18132E] border border-[#2B2347] text-[12px] leading-[18px] text-[#D99B4E]">
-                      {cs.client} • {cs.tag}
-                    </span>
-                    <div className="w-full flex flex-col md:flex-row md:items-center justify-between gap-4">
-                      <h3 className="text-[24px] leading-[32px] tracking-[-0.4px] font-semibold text-[#F5F3FF] max-w-xl text-balance">
-                        {cs.title}
-                      </h3>
-                      <Link
-                        href={`/case-studies/${cs.slug}`}
-                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-[#2B2347] bg-[#120E24] text-[#F5F3FF] text-[13px] leading-[18px] tracking-[0.4px] font-semibold hover:border-[#C4A5FF] transition-colors duration-150 shrink-0"
-                      >
-                        <span>VIEW CASE STUDY</span>
-                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </Link>
-                    </div>
-                    <p className="text-[14px] leading-[22px] text-[#9E98B3]">
-                      {cs.strategy}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 border-t border-[#1D1733] flex flex-wrap items-center gap-2 text-[12px] leading-[18px] text-[#9E98B3]">
-                    {steps.map((step, idx) => (
-                      <React.Fragment key={step}>
-                        <span>{step}</span>
-                        {idx < steps.length - 1 && (
-                          <ArrowRight className="w-3 h-3 text-[#C4A5FF]" aria-hidden="true" />
-                        )}
-                      </React.Fragment>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Right Challenge & Status */}
-                <div className="lg:col-span-4 flex flex-col">
-                  <div className="p-6 border-b border-[#2B2347] flex items-start gap-4 flex-1">
-                    <span className="p-2 rounded-[6px] bg-[#18132E] border border-[#2B2347] text-[#D99B4E] shrink-0">
-                      <Mail className="w-5 h-5" aria-hidden="true" />
-                    </span>
-                    <div className="flex flex-col gap-1">
-                      <span className="font-mono text-[11px] leading-[16px] tracking-[1.4px] font-medium uppercase text-[#D99B4E]">
-                        THE CHALLENGE
-                      </span>
-                      <p className="text-[12px] leading-[18px] tracking-[0.1px] text-[#9E98B3]">
-                        {cs.challenge}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="p-6 flex items-start gap-4 flex-1">
-                    <span className="p-2 rounded-[6px] bg-[#18132E] border border-[#2B2347] text-[#D99B4E] shrink-0">
-                      <BarChart3 className="w-5 h-5" aria-hidden="true" />
-                    </span>
-                    <div className="flex flex-col gap-1">
-                      <span className="font-mono text-[11px] leading-[16px] tracking-[1.4px] font-medium uppercase text-[#D99B4E]">
-                        ENGAGEMENT STATUS
-                      </span>
-                      <p className="text-[12px] leading-[18px] tracking-[0.1px] text-[#9E98B3]">
-                        {cs.results}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+          {CASE_STUDIES.map((cs, idx) => (
+            <CaseStudyTicket key={cs.id} caseStudy={cs} index={idx} />
+          ))}
         </div>
       </section>
     </div>
