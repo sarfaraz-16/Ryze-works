@@ -281,7 +281,40 @@ export function DesktopHomeExperience() {
         </div>
       </section>
 
-      {/* 5. Target Sectors Interactive Showcase */}
+      {/* 5. Selected Projects */}
+      <section id="work" className="py-20 border-b border-[#1D1733] bg-transparent">
+        <div className="max-w-[1280px] mx-auto px-8 lg:px-20 flex flex-col gap-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="flex flex-col gap-2">
+              <span className="font-mono text-[11px] leading-[16px] tracking-[1.4px] font-medium uppercase text-[#C4A5FF]">
+                {'// SELECTED PROJECTS'}
+              </span>
+              <p className="text-[20px] leading-[28px] tracking-[-0.25px] font-semibold text-[#F5F3FF]">
+                Brand building, content strategy and visual storytelling in action.
+              </p>
+            </div>
+            <Link
+              href="/work"
+              className="inline-flex items-center gap-2 font-mono text-[11px] leading-[16px] tracking-[1.4px] font-medium uppercase text-[#C4A5FF] hover:text-[#F5F3FF] transition-colors duration-150 shrink-0"
+            >
+              <span>VIEW ALL PROJECTS</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+            {FEATURED_PROJECTS.map((project) => (
+              <ProjectRevealCard
+                key={project.id}
+                project={project}
+                variant="home-desktop"
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Target Sectors Interactive Showcase */}
       <section className="py-20 border-b border-[#1D1733] bg-transparent">
         <div className="max-w-[1280px] mx-auto px-8 lg:px-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-5 flex flex-col gap-6">
@@ -370,39 +403,6 @@ export function DesktopHomeExperience() {
                 </Link>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Selected Projects */}
-      <section id="work" className="py-20 border-b border-[#1D1733] bg-transparent">
-        <div className="max-w-[1280px] mx-auto px-8 lg:px-20 flex flex-col gap-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="flex flex-col gap-2">
-              <span className="font-mono text-[11px] leading-[16px] tracking-[1.4px] font-medium uppercase text-[#C4A5FF]">
-                {'// SELECTED PROJECTS'}
-              </span>
-              <p className="text-[20px] leading-[28px] tracking-[-0.25px] font-semibold text-[#F5F3FF]">
-                Brand building, content strategy and visual storytelling in action.
-              </p>
-            </div>
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-2 font-mono text-[11px] leading-[16px] tracking-[1.4px] font-medium uppercase text-[#C4A5FF] hover:text-[#F5F3FF] transition-colors duration-150 shrink-0"
-            >
-              <span>VIEW ALL PROJECTS</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
-            {FEATURED_PROJECTS.map((project) => (
-              <ProjectRevealCard
-                key={project.id}
-                project={project}
-                variant="home-desktop"
-              />
-            ))}
           </div>
         </div>
       </section>

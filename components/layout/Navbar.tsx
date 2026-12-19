@@ -1,22 +1,29 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
-import { Button } from "@/components/ui/Button";
+import { usePathname, useRouter } from "next/navigation";
 import { Dock, DockIcon, DockItem, DockLabel } from "@/components/ui/Dock";
+import MeniscusTabBar, { type MeniscusItem } from "@/components/ui/MeniscusTabBar";
+import {
+  FloatingActionMenu,
+  type FloatingMenuItem,
+} from "@/components/ui/FloatingActionMenu";
 import {
   ArrowRight,
   BookOpen,
   Briefcase,
   Calculator,
+  FolderOpen,
   Home,
   Info,
   Layers,
   Lightbulb,
   Mail,
   Menu,
+  Sparkles,
+  Tag,
   Users,
   X,
 } from "lucide-react";
@@ -25,6 +32,157 @@ export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const pathname = usePathname();
+  const router = useRouter();
+  const isPricingRoute = Boolean(pathname?.startsWith("/pricing"));
+
+  const mobileTabs = useMemo<Array<MeniscusItem & { href?: string }>>(
+    () => [
+      {
+        label: "Home",
+        href: "/",
+        accent: "#7C3AED",
+        icon: (
+          <>
+            <path d="M3.5 10.6 12 3.9l8.5 6.7" />
+            <path d="M5.7 9.2v9.1a1.6 1.6 0 0 0 1.6 1.6h9.4a1.6 1.6 0 0 0 1.6-1.6V9.2" />
+            <path d="M9.9 19.9v-4.8a1.2 1.2 0 0 1 1.2-1.2h1.8a1.2 1.2 0 0 1 1.2 1.2v4.8" />
+          </>
+        ),
+      },
+      {
+        label: "Work",
+        href: "/work",
+        accent: "#8B5CF6",
+        icon: (
+          <>
+            <rect x="3.5" y="7.5" width="17" height="12.5" rx="2" />
+            <path d="M8.5 7.5V5.7A1.7 1.7 0 0 1 10.2 4h3.6a1.7 1.7 0 0 1 1.7 1.7v1.8" />
+            <path d="M3.5 12.2h17" />
+          </>
+        ),
+      },
+      {
+        label: "Start",
+        href: "/contact",
+        accent: "#7042FF",
+        icon: (
+          <>
+            <circle cx="12" cy="12" r="8.2" />
+            <path d="M12 8.4v7.2M8.4 12h7.2" />
+          </>
+        ),
+      },
+      {
+        label: "Services",
+        href: "/services",
+        accent: "#8B5CF6",
+        icon: (
+          <>
+            <path d="m12 3.5 8 4.2-8 4.2-8-4.2 8-4.2Z" />
+            <path d="m4 12 8 4.2 8-4.2" />
+            <path d="m4 16.3 8 4.2 8-4.2" />
+          </>
+        ),
+      },
+      {
+        id: "menu-tab",
+        label: mobileMenuOpen ? "Close" : "Menu",
+        accent: "#9D6BFF",
+        icon: mobileMenuOpen ? (
+          <path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5" />
+        ) : (
+          <path d="M4.5 7h15M4.5 12h15M4.5 17h15" />
+        ),
+      },
+    ],
+    [mobileMenuOpen]
+  );
+
+  const floatingMenuItems = useMemo<FloatingMenuItem[]>(() => {
+    const secondary: FloatingMenuItem[] = [
+      {
+        label: "Pricing",
+        href: "/pricing",
+        icon: <Tag className="w-4 h-4" />,
+        isActive: Boolean(pathname?.startsWith("/pricing")),
+      },
+      {
+        label: "Case Studies",
+        href: "/case-studies",
+        icon: <FolderOpen className="w-4 h-4" />,
+        isActive: Boolean(pathname?.startsWith("/case-studies")),
+      },
+      {
+        label: "Insights",
+        href: "/insights",
+        icon: <BookOpen className="w-4 h-4" />,
+        isActive: Boolean(pathname?.startsWith("/insights")),
+      },
+      {
+        label: "Careers",
+        href: "/careers",
+        icon: <Briefcase className="w-4 h-4" />,
+        isActive: Boolean(pathname?.startsWith("/careers")),
+      },
+      {
+        label: "About",
+        href: "/about",
+        icon: <Sparkles className="w-4 h-4" />,
+        isActive: Boolean(pathname?.startsWith("/about")),
+      },
+      {
+        label: "Contact",
+        href: "/contact",
+        icon: <Mail className="w-4 h-4" />,
+        isActive: Boolean(pathname?.startsWith("/contact")),
+      },
+    ];
+
+    if (!isPricingRoute) return secondary;
+
+    return [
+      {
+        label: "Home",
+        href: "/",
+        icon: <Home className="w-4 h-4" />,
+        isActive: pathname === "/",
+      },
+      {
+        label: "Work",
+        href: "/work",
+        icon: <Briefcase className="w-4 h-4" />,
+        isActive: Boolean(pathname?.startsWith("/work") || pathname?.startsWith("/projects")),
+      },
+      {
+        label: "Services",
+        href: "/services",
+        icon: <Layers className="w-4 h-4" />,
+        isActive: Boolean(pathname?.startsWith("/services")),
+      },
+      ...secondary,
+    ];
+  }, [isPricingRoute, pathname]);
+
+  const activeMobileTabIndex = useMemo(() => {
+    if (mobileMenuOpen) return 4;
+    if (!pathname || pathname === "/") return 0;
+    if (pathname.startsWith("/work") || pathname.startsWith("/projects")) return 1;
+    if (pathname.startsWith("/contact") || pathname.startsWith("/start-a-project")) return 2;
+    if (pathname.startsWith("/services")) return 3;
+    return 4;
+  }, [mobileMenuOpen, pathname]);
+
+  const handleMobileTabChange = (idx: number) => {
+    if (idx === 4) {
+      setMobileMenuOpen((prev) => !prev);
+      return;
+    }
+    const target = mobileTabs[idx];
+    setMobileMenuOpen(false);
+    if (target?.href && pathname !== target.href) {
+      router.push(target.href);
+    }
+  };
 
   const navLinks = [
     { label: "HOME", href: "/", icon: Home },
@@ -112,10 +270,10 @@ export const Navbar: React.FC = () => {
           </Link>
         </div>
 
-        {/* Mobile menu trigger */}
+        {/* Mobile menu trigger (kept visible on /pricing where bottom Estimate bar owns the bottom edge) */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden p-2 text-zinc-300 hover:text-white"
+          className={`${isPricingRoute ? "lg:hidden" : "hidden"} p-2 text-zinc-300 hover:text-white`}
           aria-label="Toggle menu"
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -123,40 +281,30 @@ export const Navbar: React.FC = () => {
       </div>
     </header>
 
-      {/* Mobile drawer */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-[#080417] border-b border-white/10 px-6 pt-24 pb-6 lg:hidden overflow-y-auto">
-          <nav className="flex flex-col gap-4">
-            {navLinks.map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`text-xs font-mono tracking-widest py-2 transition-colors flex items-center gap-3 relative ${
-                    isActive
-                      ? "text-white font-semibold"
-                      : "text-zinc-400 hover:text-zinc-200"
-                  }`}
-                >
-                  {isActive ? (
-                    <span className="w-1.5 h-1.5 rounded-full bg-violet-400 shadow-[0_0_8px_rgba(167,139,250,0.9)] shrink-0" />
-                  ) : (
-                    <span className="w-1.5 h-1.5 shrink-0" />
-                  )}
-                  {link.label}
-                </Link>
-              );
-            })}
-            <div className="pt-4 border-t border-white/10">
-              <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
-                <Button variant="primary" size="md" className="w-full">
-                  START A PROJECT
-                </Button>
-              </Link>
-            </div>
-          </nav>
+      {/* Staggered Floating Action Menu (Secondary routes popped above Menu/Close orb) */}
+      <FloatingActionMenu
+        isOpen={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+        items={floatingMenuItems}
+        anchor={isPricingRoute ? "top" : "bottom"}
+      />
+
+      {/* Mobile Floating Meniscus Liquid Dock (< lg, hidden on /pricing to avoid View Estimate overlap) */}
+      {!isPricingRoute && (
+        <div
+          className="lg:hidden fixed bottom-3 inset-x-3 z-50 flex justify-center pointer-events-none"
+          style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
+        >
+          <div className="pointer-events-auto w-full max-w-[460px]">
+            <MeniscusTabBar
+              items={mobileTabs}
+              value={activeMobileTabIndex}
+              onChange={handleMobileTabChange}
+              theme="dark"
+              height={74}
+              ariaLabel="Mobile navigation dock"
+            />
+          </div>
         </div>
       )}
     </>

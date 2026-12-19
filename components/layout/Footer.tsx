@@ -20,8 +20,11 @@ export const Footer: React.FC = () => {
 
   return (
     <div id="contact" className="w-full">
-      {/* Mobile Sleek Collapsible Luxury Footer (< md across all pages) */}
-      <footer className="md:hidden mt-auto border-t border-white/[0.08] bg-[#0E0920]/40 px-4 py-6 flex flex-col gap-4 text-zinc-400 select-none">
+      {/* Mobile Sleek Collapsible Luxury Footer (< md across all pages, pb-36 clears bottom dock + protruding orb) */}
+      <footer
+        className="md:hidden mt-auto border-t border-white/[0.08] bg-[#0E0920]/40 px-4 pt-6 pb-36 flex flex-col gap-4 text-zinc-400 select-none"
+        style={{ paddingBottom: "calc(9rem + env(safe-area-inset-bottom, 0px))" }}
+      >
         {/* Top Row: Brand + Pill Badge & Tagline */}
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between gap-2">
@@ -205,8 +208,8 @@ export const Footer: React.FC = () => {
         </div>
       </footer>
 
-      {/* Desktop Mega Footer (>= md, unchanged) */}
-      <footer className="hidden md:block border-t border-white/[0.08] bg-[#080417] pt-16 pb-12 text-zinc-400 select-none">
+      {/* Desktop Mega Footer (>= md, md:pb-36 clears tablet dock + protruding orb, lg:pb-12 untouched) */}
+      <footer className="hidden md:block border-t border-white/[0.08] bg-[#080417] pt-16 md:pb-36 lg:pb-12 text-zinc-400 select-none">
         <div className="max-w-7xl mx-auto px-6">
           {/* Multi-Column Grid */}
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-8 mb-16">
