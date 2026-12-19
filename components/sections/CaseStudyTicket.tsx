@@ -94,8 +94,12 @@ export function CaseStudyTicket({ caseStudy, index = 0 }: CaseStudyTicketProps) 
     return () => ro.disconnect();
   }, []);
 
+  const isCompact = dims.w < 720;
   const clipD = useMemo(() => ticketClipPath(dims.w, dims.h), [dims.w, dims.h]);
-  const clipStyle = useMemo(() => `path('${clipD}')`, [clipD]);
+  const clipStyle = useMemo(
+    () => (isCompact ? undefined : `path('${clipD}')`),
+    [clipD, isCompact],
+  );
 
   const handlePointerMove = useCallback(
     (e: React.PointerEvent<HTMLDivElement>) => {
@@ -159,8 +163,14 @@ export function CaseStudyTicket({ caseStudy, index = 0 }: CaseStudyTicketProps) 
       >
         <div
           ref={sizeRef}
-          className="relative w-full overflow-hidden bg-[#090414]"
-          style={{ clipPath: clipStyle, WebkitClipPath: clipStyle }}
+          className={`relative w-full overflow-hidden bg-[#090414] ${
+            isCompact ? 'rounded-[20px] border border-[#C4A5FF]/45' : ''
+          }`}
+          style={
+            clipStyle
+              ? { clipPath: clipStyle, WebkitClipPath: clipStyle }
+              : undefined
+          }
         >
           {/* Animated WebGL2 Dithering Shader Texture */}
           <DitheringShaderBackdrop
@@ -177,39 +187,41 @@ export function CaseStudyTicket({ caseStudy, index = 0 }: CaseStudyTicketProps) 
             className="pointer-events-none absolute inset-0 bg-[linear-gradient(95deg,rgba(6,4,14,0.82)_0%,rgba(6,4,14,0.52)_55%,rgba(8,4,20,0.74)_100%)]"
           />
 
-          {/* Vertical dashed perforation seam aligned with top & bottom ticket notches */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute z-10"
-            style={{
-              left: `${PERF_RATIO * 100}%`,
-              top: NOTCH_RADIUS + 4,
-              bottom: NOTCH_RADIUS + 4,
-              width: 1.5,
-              transform: 'translateX(-50%)',
-              backgroundImage:
-                'repeating-linear-gradient(to bottom, rgba(245, 243, 255, 0.38) 0 6px, transparent 6px 13px)',
-            }}
-          />
+          {/* Vertical dashed perforation seam aligned with top & bottom ticket notches (desktop) */}
+          {!isCompact && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute z-10 hidden md:block"
+              style={{
+                left: `${PERF_RATIO * 100}%`,
+                top: NOTCH_RADIUS + 4,
+                bottom: NOTCH_RADIUS + 4,
+                width: 1.5,
+                transform: 'translateX(-50%)',
+                backgroundImage:
+                  'repeating-linear-gradient(to bottom, rgba(245, 243, 255, 0.38) 0 6px, transparent 6px 13px)',
+              }}
+            />
+          )}
 
-          {/* Main Ticket Content Grid matching top/bottom notch split */}
-          <div className="relative z-10 grid grid-cols-[65.4%_34.6%]">
+          {/* Main Ticket Content Grid */}
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-[65.4%_34.6%]">
             {/* Left Primary Story + Workflow */}
-            <div className="px-7 py-6 lg:px-9 lg:py-7 flex flex-col justify-between gap-5">
+            <div className="px-5 py-6 sm:px-7 lg:px-9 lg:py-7 flex flex-col justify-between gap-5">
               <div className="flex flex-col gap-3">
                 <span className="font-mono text-[10px] lg:text-[11px] leading-[16px] tracking-[1.6px] uppercase text-[#E2DCF5]/75">
                   {caseStudy.client.toUpperCase()} {'//'} {category.toUpperCase()} {'//'} CASE STUDY [ {status.toUpperCase()} ]
                 </span>
 
                 <h3
-                  className="text-[36px] lg:text-[48px] leading-[0.96] tracking-[0.015em] uppercase text-[#FFFFFF] drop-shadow-[0_2px_16px_rgba(0,0,0,0.6)]"
+                  className="text-[32px] sm:text-[36px] lg:text-[48px] leading-[0.96] tracking-[0.015em] uppercase text-[#FFFFFF] drop-shadow-[0_2px_16px_rgba(0,0,0,0.6)]"
                   style={{ fontFamily: "var(--font-condensed), 'Anton', sans-serif" }}
                 >
                   <span className="block">{caseStudy.client.toUpperCase()}</span>
                   <span className="block">{lineTwoTitle}</span>
                 </h3>
 
-                <p className="text-[16px] lg:text-[18px] leading-[24px] font-medium text-[#C4A5FF]">
+                <p className="text-[15px] sm:text-[16px] lg:text-[18px] leading-[22px] lg:leading-[24px] font-medium text-[#C4A5FF]">
                   {leadSubtitle}
                 </p>
 
@@ -241,7 +253,7 @@ export function CaseStudyTicket({ caseStudy, index = 0 }: CaseStudyTicketProps) 
             </div>
 
             {/* Right Challenge, Engagement Status + Vertical Production Stub */}
-            <div className="flex items-stretch">
+            <div className="flex flex-col md:flex-row md:items-stretch border-t border-dashed border-white/25 md:border-t-0">
               <div className="flex-1 px-5 py-6 lg:px-6 lg:py-7 flex flex-col justify-between gap-5">
                 <div className="flex items-start gap-3.5">
                   <span className="p-2 rounded-[7px] bg-[#18132E]/90 border border-[#D99B4E]/35 text-[#D99B4E] shrink-0 shadow-[0_0_16px_-6px_rgba(217,155,78,0.45)]">
@@ -272,8 +284,26 @@ export function CaseStudyTicket({ caseStudy, index = 0 }: CaseStudyTicketProps) 
                 </div>
               </div>
 
-              {/* Vertical Ticket Stub */}
-              <div className="relative w-[44px] lg:w-[54px] shrink-0 flex items-center justify-center pr-2 lg:pr-3 select-none">
+              {/* Mobile Horizontal Stub Strip */}
+              <div className="md:hidden px-5 py-3 border-t border-white/[0.10] flex items-center justify-between">
+                <span
+                  className="text-[16px] leading-none tracking-[0.04em] uppercase text-[#F5F3FF]/95"
+                  style={{ fontFamily: "var(--font-condensed), 'Anton', sans-serif" }}
+                >
+                  CASE STUDY {'//'} {ticketNum} PRODUCTION
+                </span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="w-4 h-4 text-[#C4A5FF]/55"
+                  fill="currentColor"
+                >
+                  <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2Z" />
+                </svg>
+              </div>
+
+              {/* Vertical Ticket Stub (Desktop) */}
+              <div className="hidden md:flex relative w-[44px] lg:w-[54px] shrink-0 items-center justify-center pr-2 lg:pr-3 select-none">
                 <span
                   className="text-[17px] lg:text-[21px] leading-none tracking-[0.04em] uppercase text-[#F5F3FF]/95 whitespace-nowrap drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
                   style={{
@@ -299,19 +329,21 @@ export function CaseStudyTicket({ caseStudy, index = 0 }: CaseStudyTicketProps) 
           </div>
 
           {/* Crisp SVG Border Tracing Rounded Corners & Curved Top/Bottom Notches */}
-          <svg
-            aria-hidden="true"
-            viewBox={`0 0 ${dims.w} ${dims.h}`}
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-0 h-full w-full z-20"
-          >
-            <path
-              d={clipD}
-              fill="none"
-              className="stroke-[#C4A5FF]/45 transition-colors duration-200 group-hover:stroke-[#C4A5FF]/85"
-              strokeWidth={1.6}
-            />
-          </svg>
+          {!isCompact && (
+            <svg
+              aria-hidden="true"
+              viewBox={`0 0 ${dims.w} ${dims.h}`}
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-0 h-full w-full z-20 hidden md:block"
+            >
+              <path
+                d={clipD}
+                fill="none"
+                className="stroke-[#C4A5FF]/45 transition-colors duration-200 group-hover:stroke-[#C4A5FF]/85"
+                strokeWidth={1.6}
+              />
+            </svg>
+          )}
         </div>
 
         {/* Dynamic pointer-tracked specular glare clipped to ticket silhouette */}
