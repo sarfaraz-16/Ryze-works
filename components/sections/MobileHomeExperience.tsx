@@ -33,6 +33,7 @@ import {
 } from '@/data/siteData';
 import { ClientLogoMark } from '@/components/ui/ClientLogoMark';
 import { ProjectMockup } from '@/components/ui/ProjectMockup';
+import { ItalicSweepScrollText } from '@/components/ui/ItalicSweepScrollText';
 import { MobileStackedDeck } from '@/components/ui/MobileStackedDeck';
 import { MobileSingleCardStage } from '@/components/ui/MobileSingleCardStage';
 
@@ -115,10 +116,17 @@ export function MobileHomeExperience() {
           <span className="font-mono text-[10px] leading-[14px] tracking-[1.3px] font-semibold uppercase text-[#C4A5FF]">
             RYZEWORKS · A UNIT OF AINTRIX GLOBAL
           </span>
-          <h2 className="font-display text-[26px] leading-[32px] tracking-[-0.5px] font-bold text-[#F5F3FF] text-balance">
-            Let&apos;s Turn Your Brand Into Your{' '}
-            <span className="text-[#C4A5FF]">Competitive Edge.</span>
-          </h2>
+          <ItalicSweepScrollText
+            text={"Let's Turn [] Your Brand\nInto Your *Competitive Edge.*"}
+            textClassName="text-[26px] leading-[1.16] tracking-[-0.02em] font-medium"
+            range={[0.02, 0.42, 0.84, 0.98]}
+            autoPlay={7.5}
+            rise={0.52}
+            lift={0.26}
+            exit
+            sweep
+            glyphLoop
+          />
           <p className="text-[13px] leading-[19px] text-[#9E98B3] text-pretty max-w-[300px]">
             {SITE_CONTACT.positioning}
           </p>

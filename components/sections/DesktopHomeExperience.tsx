@@ -31,6 +31,7 @@ import {
 } from '@/data/siteData';
 import { ClientLogoMark } from '@/components/ui/ClientLogoMark';
 import { ProjectRevealCard } from '@/components/projects/ProjectRevealCard';
+import { ItalicSweepScrollText } from '@/components/ui/ItalicSweepScrollText';
 
 export function DesktopHomeExperience() {
   const [activeSectorIdx, setActiveSectorIdx] = useState(0);
@@ -127,10 +128,17 @@ export function DesktopHomeExperience() {
               RYZEWORKS • A UNIT OF AINTRIX GLOBAL
             </span>
 
-            <h2 className="font-display text-[28px] lg:text-[36px] leading-[34px] lg:leading-[44px] tracking-[-0.6px] font-semibold text-[#F5F3FF]">
-              Let&apos;s Turn Your Brand Into Your{' '}
-              <span className="text-[#C4A5FF]">Competitive Edge.</span>
-            </h2>
+            <ItalicSweepScrollText
+              text={"Let's Turn Your [] Brand\nInto Your [] *Competitive Edge.*"}
+              textClassName="text-[36px] lg:text-[48px] leading-[1.08] tracking-[-0.022em] font-medium"
+              range={[0.02, 0.42, 0.84, 0.98]}
+              autoPlay={7.5}
+              rise={0.56}
+              lift={0.28}
+              exit
+              sweep
+              glyphLoop
+            />
 
             <p className="text-[14px] lg:text-[15px] leading-[22px] text-[#9E98B3] max-w-2xl text-pretty">
               {SITE_CONTACT.positioning}
