@@ -1,6 +1,7 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
@@ -196,23 +197,35 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
           {/* Luminous Discipline Emblem Badge */}
           <div className="relative rounded-3xl bg-[#0B0813]/60 backdrop-blur-xl border border-white/10 p-6 sm:p-8 flex flex-col items-center justify-center text-center shadow-2xl shadow-black/60 min-w-[280px] shrink-0 overflow-hidden group">
+            {service.bgImage && (
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+                <Image
+                  src={service.bgImage}
+                  alt=""
+                  fill
+                  sizes="320px"
+                  className="object-cover object-center opacity-25 group-hover:opacity-40 group-hover:scale-105 transition-all duration-500"
+                />
+                <div className="absolute inset-0 bg-[#0B0813]/70" />
+              </div>
+            )}
             <div
-              className="absolute inset-0 pointer-events-none rounded-3xl opacity-70 group-hover:opacity-100 transition-opacity duration-500"
+              className="absolute inset-0 pointer-events-none rounded-3xl opacity-70 group-hover:opacity-100 transition-opacity duration-500 z-[1]"
               style={{
                 background: `radial-gradient(circle at 50% 50%, ${glowColor} 0%, transparent 70%)`,
               }}
             />
-            <div className="w-20 h-20 rounded-full border border-white/10 flex items-center justify-center relative mb-4">
+            <div className="relative z-10 w-20 h-20 rounded-full border border-white/10 flex items-center justify-center mb-4">
               <div className="absolute inset-2 rounded-full border border-violet-500/30 animate-pulse" />
               <IconComponent className="w-9 h-9 text-[#B896FF]" />
             </div>
-            <div className="font-mono text-[10px] tracking-widest uppercase text-[#B896FF] font-semibold mb-1">
+            <div className="relative z-10 font-mono text-[10px] tracking-widest uppercase text-[#B896FF] font-semibold mb-1">
               {service.category || service.group}
             </div>
-            <div className="text-xs text-zinc-300 font-medium mb-3">
+            <div className="relative z-10 text-xs text-zinc-300 font-medium mb-3">
               Ryzeworks Creative &amp; Strategy Practice
             </div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[10px] font-mono text-emerald-400">
+            <div className="relative z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-[10px] font-mono text-emerald-400">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping shrink-0" />
               <span>SERVICE AVAILABLE</span>
             </div>

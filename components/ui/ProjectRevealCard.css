@@ -1,0 +1,98 @@
+.project-reveal-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #0b0813;
+  perspective: 1000px;
+  transition:
+    transform 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    border-color 0.35s ease,
+    box-shadow 0.45s ease;
+}
+
+.project-reveal-card__cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition:
+    transform 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    opacity 0.4s ease;
+}
+
+.project-reveal-card__content {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #0b0813;
+  transform-origin: bottom;
+  transform: rotateX(-90deg);
+  opacity: 0;
+  pointer-events: none;
+  backface-visibility: hidden;
+  transition:
+    transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    opacity 0.35s ease;
+}
+
+.project-reveal-card[data-revealed="true"],
+.project-reveal-card:focus-within {
+  border-color: #8b5cf6;
+  box-shadow:
+    0 0 0 1px rgba(139, 92, 246, 0.5),
+    0 0 36px -6px rgba(124, 58, 237, 0.6);
+}
+
+.project-reveal-card[data-revealed="true"] .project-reveal-card__cover,
+.project-reveal-card:focus-within .project-reveal-card__cover {
+  transform: scale(0.95);
+  opacity: 0;
+}
+
+.project-reveal-card[data-revealed="true"] .project-reveal-card__content,
+.project-reveal-card:focus-within .project-reveal-card__content {
+  transform: rotateX(0deg);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-reveal-card:hover {
+    transform: translateY(-2px);
+    border-color: #8b5cf6;
+    box-shadow:
+      0 0 0 1px rgba(139, 92, 246, 0.5),
+      0 0 36px -6px rgba(124, 58, 237, 0.6);
+  }
+
+  .project-reveal-card:hover .project-reveal-card__cover {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+
+  .project-reveal-card:hover .project-reveal-card__content {
+    transform: rotateX(0deg);
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-reveal-card,
+  .project-reveal-card__cover,
+  .project-reveal-card__content {
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+  }
+
+  .project-reveal-card__content {
+    transform: rotateX(0deg);
+  }
+
+  .project-reveal-card[data-revealed="true"] .project-reveal-card__cover,
+  .project-reveal-card:focus-within .project-reveal-card__cover,
+  .project-reveal-card:hover .project-reveal-card__cover {
+    transform: none;
+  }
+}

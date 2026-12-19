@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { ServiceRevealCard } from '@/components/ui/ServiceRevealCard';
 import {
   ArrowRight,
   BarChart3,
@@ -206,73 +207,21 @@ export function MobileHomeExperience() {
         <MobileSingleCardStage
           items={SERVICES_DATA}
           getKey={(s) => s.slug}
-          getHref={(s) => `/services/${s.slug}`}
           getAriaLabel={(s, idx) => `Go to service ${idx + 1}: ${s.name}`}
           isHighlighted={(s) => s.num === '03'}
           statusPrefix="SERVICE"
           nextLabel="Next Service"
           regionLabel="Our 10 services carousel"
           dotsAriaLabel="Service card position"
-          minStageHeightClass="min-h-[248px]"
-          renderCardContent={(service) => {
-            const num = service.num || '01';
-            const cat = (service.category || service.group).toUpperCase();
-            const isBrandHighlight = num === '03';
-            return (
-              <>
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="font-mono text-[11px] font-semibold text-[#C4A5FF] tabular-nums shrink-0">
-                      {num}
-                    </span>
-                    <span
-                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full font-mono text-[10px] leading-[13px] uppercase truncate ${
-                        isBrandHighlight
-                          ? 'bg-[#C4A5FF] text-[#0E091A] font-semibold'
-                          : 'bg-[#18132E] border border-[#2B2347] text-[#9E98B3]'
-                      }`}
-                    >
-                      {cat}
-                    </span>
-                  </div>
-                  <span
-                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-                      isBrandHighlight
-                        ? 'bg-[#C4A5FF]'
-                        : 'bg-[#18132E] border border-[#2B2347]'
-                    }`}
-                  >
-                    {renderServiceIcon(num, isBrandHighlight)}
-                  </span>
-                </div>
-
-                <div className="flex flex-col gap-1">
-                  <h3 className="text-[16px] leading-[21px] tracking-[-0.15px] font-semibold text-[#F5F3FF]">
-                    {service.name}
-                  </h3>
-                  <p className="text-[12px] leading-[16px] italic font-medium text-[#C4A5FF]">
-                    {service.tagline}
-                  </p>
-                  <p className="text-[12px] leading-[17px] text-[#9E98B3] line-clamp-2 text-pretty">
-                    {service.description}
-                  </p>
-                </div>
-
-                <div className="pt-2 border-t border-white/[0.08] flex items-center justify-between gap-2">
-                  <span
-                    className={`text-[11px] leading-[14px] font-semibold ${
-                      isBrandHighlight ? 'text-[#C4A5FF]' : 'text-[#F5F3FF]'
-                    }`}
-                  >
-                    Explore Service
-                  </span>
-                  <span className="text-[#C4A5FF] text-[12px] font-semibold" aria-hidden="true">
-                    →
-                  </span>
-                </div>
-              </>
-            );
-          }}
+          minStageHeightClass="min-h-[344px]"
+          plainCardWrapper={true}
+          renderCardContent={(service, idx) => (
+            <ServiceRevealCard
+              service={service}
+              index={idx}
+              variant="compact"
+            />
+          )}
         />
       </section>
 

@@ -1,0 +1,100 @@
+.service-reveal-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: #0b0813;
+  transition:
+    transform 0.55s cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 0.35s ease,
+    box-shadow 0.45s ease;
+}
+
+.service-reveal-card--featured {
+  border-color: rgba(124, 58, 237, 0.5);
+  box-shadow: 0 20px 50px -22px rgba(112, 66, 255, 0.35);
+}
+
+.service-reveal-card__cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition:
+    transform 0.6s cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.service-reveal-card__content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%) rotate(-45deg) scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+  background-color: #0b0813;
+  transition:
+    transform 0.6s cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 0.42s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.service-reveal-card[data-revealed="true"],
+.service-reveal-card:focus-within {
+  border-color: #8b5cf6;
+  box-shadow:
+    0 0 0 1px rgba(139, 92, 246, 0.5),
+    0 0 34px -6px rgba(124, 58, 237, 0.6);
+}
+
+.service-reveal-card[data-revealed="true"] .service-reveal-card__cover,
+.service-reveal-card:focus-within .service-reveal-card__cover {
+  transform: scale(0.92) rotate(-8deg);
+  opacity: 0;
+}
+
+.service-reveal-card[data-revealed="true"] .service-reveal-card__content,
+.service-reveal-card:focus-within .service-reveal-card__content {
+  transform: translate(-50%, -50%) rotate(0deg) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-reveal-card:hover {
+    border-color: #8b5cf6;
+    box-shadow:
+      0 0 0 1px rgba(139, 92, 246, 0.5),
+      0 0 34px -6px rgba(124, 58, 237, 0.6);
+  }
+
+  .service-reveal-card:hover .service-reveal-card__cover {
+    transform: scale(0.92) rotate(-8deg);
+    opacity: 0;
+  }
+
+  .service-reveal-card:hover .service-reveal-card__content {
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-reveal-card,
+  .service-reveal-card__cover,
+  .service-reveal-card__content {
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+  }
+
+  .service-reveal-card__content {
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+  }
+
+  .service-reveal-card[data-revealed="true"] .service-reveal-card__cover,
+  .service-reveal-card:focus-within .service-reveal-card__cover,
+  .service-reveal-card:hover .service-reveal-card__cover {
+    transform: none;
+  }
+}

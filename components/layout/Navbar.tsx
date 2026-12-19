@@ -5,7 +5,21 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/Button";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { Dock, DockIcon, DockItem, DockLabel } from "@/components/ui/Dock";
+import {
+  ArrowRight,
+  BookOpen,
+  Briefcase,
+  Calculator,
+  Home,
+  Info,
+  Layers,
+  Lightbulb,
+  Mail,
+  Menu,
+  Users,
+  X,
+} from "lucide-react";
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -13,15 +27,15 @@ export const Navbar: React.FC = () => {
   const pathname = usePathname();
 
   const navLinks = [
-    { label: "HOME", href: "/" },
-    { label: "WORK", href: "/work" },
-    { label: "SERVICES", href: "/services" },
-    { label: "PRICING", href: "/pricing" },
-    { label: "CASE STUDIES", href: "/case-studies" },
-    { label: "INSIGHTS", href: "/insights" },
-    { label: "CAREERS", href: "/careers" },
-    { label: "ABOUT", href: "/about" },
-    { label: "CONTACT", href: "/contact" }
+    { label: "HOME", href: "/", icon: Home },
+    { label: "WORK", href: "/work", matchPrefix: "/projects", icon: Briefcase },
+    { label: "SERVICES", href: "/services", icon: Layers },
+    { label: "PRICING", href: "/pricing", icon: Calculator },
+    { label: "CASE STUDIES", href: "/case-studies", icon: BookOpen },
+    { label: "INSIGHTS", href: "/insights", icon: Lightbulb },
+    { label: "CAREERS", href: "/careers", icon: Users },
+    { label: "ABOUT", href: "/about", icon: Info },
+    { label: "CONTACT", href: "/contact", icon: Mail },
   ];
 
   return (
@@ -44,27 +58,47 @@ export const Navbar: React.FC = () => {
             <span>RYZEWORKS</span>
           </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-7 xl:gap-8">
-          {navLinks.map((link) => {
-            const isActive = pathname === link.href;
-            return (
-              <Link
-                key={link.label}
-                href={link.href}
-                className={`text-[11px] font-mono tracking-[0.14em] relative transition-colors duration-200 ${
-                  isActive
-                    ? "text-white font-semibold"
-                    : "text-zinc-400 hover:text-zinc-200"
-                }`}
-              >
-                {link.label}
-                {isActive && (
-                  <span className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#A388FF] shadow-[0_0_8px_rgba(163,136,255,0.9)]" />
-                )}
-              </Link>
-            );
-          })}
+        {/* Desktop Top Glass Magnetic Dock Navigation */}
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center">
+          <Dock baseWidth={36} magnification={50} distance={110}>
+            {navLinks.map((link) => {
+              const Icon = link.icon;
+              const isActive =
+                link.href === "/"
+                  ? pathname === "/"
+                  : pathname?.startsWith(link.href) ||
+                    (link.matchPrefix ? pathname?.startsWith(link.matchPrefix) : false);
+
+              return (
+                <DockItem
+                  key={link.label}
+                  className={`rounded-full border transition-colors duration-200 ${
+                    isActive
+                      ? "bg-[#7042FF]/30 border-[#C4A5FF]/60 text-[#F5F3FF] shadow-[0_0_16px_-4px_rgba(163,136,255,0.65)]"
+                      : "bg-[#16112B]/90 border-white/10 text-zinc-400 hover:text-[#F5F3FF] hover:border-[#C4A5FF]/40"
+                  }`}
+                >
+                  <DockLabel>{link.label}</DockLabel>
+                  <Link
+                    href={link.href}
+                    aria-label={link.label}
+                    aria-current={isActive ? "page" : undefined}
+                    className="w-full h-full rounded-full flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C4A5FF]"
+                  >
+                    <DockIcon>
+                      <Icon className="w-full h-full" strokeWidth={isActive ? 2.2 : 1.85} />
+                    </DockIcon>
+                  </Link>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#C4A5FF] shadow-[0_0_8px_rgba(196,165,255,0.95)]"
+                    />
+                  )}
+                </DockItem>
+              );
+            })}
+          </Dock>
         </nav>
 
         {/* Right CTA */}

@@ -12,6 +12,7 @@ export interface MobileSingleCardStageProps<T> {
   getAriaLabel: (item: T, idx: number) => string;
   getItemLabel?: (item: T) => string;
   isHighlighted?: (item: T, idx: number) => boolean;
+  renderCardBackdrop?: (item: T, idx: number) => React.ReactNode;
   renderCardContent: (item: T, idx: number) => React.ReactNode;
   statusPrefix: string;
   nextLabel: string;
@@ -19,6 +20,7 @@ export interface MobileSingleCardStageProps<T> {
   dotsAriaLabel: string;
   minStageHeightClass?: string;
   containerClassName?: string;
+  plainCardWrapper?: boolean;
   showBottomNav?: boolean;
   scrollAnchorId?: string;
 }
@@ -30,6 +32,7 @@ export function MobileSingleCardStage<T>({
   getAriaLabel,
   getItemLabel,
   isHighlighted,
+  renderCardBackdrop,
   renderCardContent,
   statusPrefix,
   nextLabel,
@@ -37,6 +40,7 @@ export function MobileSingleCardStage<T>({
   dotsAriaLabel,
   minStageHeightClass = 'min-h-[244px]',
   containerClassName = 'px-4 flex flex-col gap-3.5',
+  plainCardWrapper = false,
   showBottomNav = false,
   scrollAnchorId,
 }: MobileSingleCardStageProps<T>) {
@@ -81,11 +85,13 @@ export function MobileSingleCardStage<T>({
   const topNextText = nextItemTitle ? `Next: ${nextItemTitle}` : nextLabel;
   const highlighted = Boolean(isHighlighted?.(activeItem, activeIdx));
   const href = getHref?.(activeItem);
-  const cardClassName = `w-full rounded-2xl p-4 flex flex-col gap-2.5 transition-colors duration-150 border ${
-    highlighted
-      ? 'bg-[#18132E]/95 border-[#C4A5FF] shadow-[0_14px_34px_-12px_rgba(112,66,255,0.45)]'
-      : 'bg-[#0D0A19]/92 border-[#2B2347] hover:border-[#C4A5FF]/60 shadow-[0_12px_28px_-14px_rgba(0,0,0,0.75)]'
-  }`;
+  const cardClassName = plainCardWrapper
+    ? 'w-full'
+    : `relative overflow-hidden w-full rounded-2xl p-4 flex flex-col gap-2.5 transition-colors duration-150 border ${
+        highlighted
+          ? 'bg-[#18132E]/95 border-[#C4A5FF] shadow-[0_14px_34px_-12px_rgba(112,66,255,0.45)]'
+          : 'bg-[#0D0A19]/92 border-[#2B2347] hover:border-[#C4A5FF]/60 shadow-[0_12px_28px_-14px_rgba(0,0,0,0.75)]'
+      }`;
 
   return (
     <div className={containerClassName}>
@@ -172,10 +178,12 @@ export function MobileSingleCardStage<T>({
           >
             {href ? (
               <Link href={href} className={cardClassName}>
+                {renderCardBackdrop?.(activeItem, activeIdx)}
                 {renderCardContent(activeItem, activeIdx)}
               </Link>
             ) : (
               <div className={cardClassName}>
+                {renderCardBackdrop?.(activeItem, activeIdx)}
                 {renderCardContent(activeItem, activeIdx)}
               </div>
             )}

@@ -19,6 +19,7 @@ import {
   Target,
   Mail,
 } from 'lucide-react';
+import { ServiceRevealCard } from '@/components/ui/ServiceRevealCard';
 import {
   SERVICES_DATA,
   KEY_DIFFERENTIATORS,
@@ -29,16 +30,7 @@ import {
   SITE_CONTACT,
 } from '@/data/siteData';
 import { ClientLogoMark } from '@/components/ui/ClientLogoMark';
-
-const PROJECT_BADGE_COLORS: Record<string, string> = {
-  'narchuvai-foods': 'text-[#D99B4E]',
-  'sri-pragyaa': 'text-[#C4A5FF]',
-  'eththisai': 'text-[#4ADE80]',
-  'china-india-business-bridge': 'text-[#60A5FA]',
-  'nostic': 'text-orange-300',
-  'vazhiyoram': 'text-amber-300',
-  'happy-break': 'text-lime-300',
-};
+import { ProjectRevealCard } from '@/components/projects/ProjectRevealCard';
 
 export function DesktopHomeExperience() {
   const [activeSectorIdx, setActiveSectorIdx] = useState(0);
@@ -104,58 +96,15 @@ export function DesktopHomeExperience() {
   const orderedSectorIndices = [0, 3, 1, 4, 2, 5];
   const activeSector = TARGET_INDUSTRIES[activeSectorIdx] || TARGET_INDUSTRIES[0];
 
-  const renderServiceBentoCard = (service: (typeof SERVICES_DATA)[number], isFourColRow = false) => {
-    const isFeaturedBrandCard = service.num === '03';
+  const renderServiceBentoCard = (service: (typeof SERVICES_DATA)[number], _isFourColRow = false) => {
+    const idx = SERVICES_DATA.findIndex((s) => s.slug === service.slug);
     return (
-      <Link
+      <ServiceRevealCard
         key={service.slug}
-        href={`/services/${service.slug}`}
-        data-cursor="VIEW"
-        className={`group h-full p-6 rounded-[16px] bg-[linear-gradient(180deg,rgba(167,139,250,0.06)_0%,rgba(14,9,32,0.88)_100%)] border ${
-          isFeaturedBrandCard
-            ? 'border-[#6D47FF]/60 shadow-[inset_0_1px_0_0_rgba(196,165,255,0.3),0_20px_50px_-20px_rgba(112,66,255,0.28)]'
-            : 'border-[#2B2347] shadow-[inset_0_1px_0_0_rgba(167,139,250,0.22),0_20px_50px_-20px_rgba(0,0,0,0.8)]'
-        } hover:border-[#C4A5FF] transition-colors duration-150 flex flex-col justify-between gap-5`}
-      >
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 min-w-0">
-              <span className="px-2 py-0.5 rounded-full bg-[#18132E] border border-[#2B2347] font-mono text-[11px] leading-[16px] tracking-[1.4px] font-medium text-[#C4A5FF] shrink-0">
-                {service.num}
-              </span>
-              <span className="font-mono text-[11px] leading-[16px] tracking-[1.2px] font-medium uppercase text-[#9E98B3] truncate">
-                {(service.category || service.group).toUpperCase()}
-              </span>
-            </div>
-            {renderServiceIcon(service.num, isFourColRow ? 'sm' : 'lg')}
-          </div>
-
-          <h3
-            className={`${
-              isFourColRow
-                ? 'text-[16px] leading-[23px] tracking-[-0.1px]'
-                : 'text-[19px] leading-[26px] tracking-[-0.2px]'
-            } font-semibold ${
-              isFeaturedBrandCard ? 'text-[#C4A5FF]' : 'text-[#F5F3FF]'
-            } group-hover:text-[#C4A5FF] transition-colors`}
-          >
-            {service.name}
-          </h3>
-
-          <p className="text-[12px] leading-[18px] text-[#C4A5FF]/90 font-medium">
-            {service.tagline}
-          </p>
-
-          <p className="text-[12px] leading-[18px] tracking-[0.1px] text-[#9E98B3] line-clamp-2">
-            {service.description}
-          </p>
-        </div>
-
-        <div className="inline-flex items-center gap-1.5 text-[13px] leading-[18px] tracking-[0.4px] font-semibold text-[#F5F3FF] group-hover:text-[#C4A5FF] transition-colors duration-150 pt-1">
-          <span>Explore Service</span>
-          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
-        </div>
-      </Link>
+        service={service}
+        index={idx >= 0 ? idx : 0}
+        variant="compact"
+      />
     );
   };
 
@@ -447,46 +396,13 @@ export function DesktopHomeExperience() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
-            {FEATURED_PROJECTS.map((project) => {
-              const badgeColor = PROJECT_BADGE_COLORS[project.slug] || 'text-[#C4A5FF]';
-              const shortLabel = project.linkText.replace(/\s*→\s*$/, '');
-              return (
-                <Link
-                  key={project.id}
-                  href={`/projects/${project.slug}`}
-                  data-cursor="VIEW"
-                  className="group h-full p-6 rounded-[16px] bg-[#0D0A19]/88 border border-[#2B2347] hover:border-[#C4A5FF] transition-colors duration-150 flex flex-col justify-between gap-8"
-                >
-                  <div className="flex flex-col items-start gap-4">
-                    <span
-                      className={`inline-flex items-center px-3 py-1 rounded-full bg-[#18132E] border border-[#2B2347] text-[12px] leading-[18px] ${badgeColor}`}
-                    >
-                      {project.industry}
-                    </span>
-                    <div>
-                      <h3 className="text-[16px] leading-[24px] font-medium text-[#F5F3FF] group-hover:text-[#C4A5FF] transition-colors">
-                        {project.title}
-                      </h3>
-                      <p className="text-[12px] leading-[18px] tracking-[0.1px] text-[#9E98B3] mt-1">
-                        {project.category}
-                      </p>
-                      <p className="text-[12px] leading-[18px] text-[#9E98B3]/80 mt-2 line-clamp-2">
-                        {project.description}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-center justify-between gap-2 pt-2">
-                    <span className="text-[13px] leading-[18px] tracking-[0.4px] font-semibold text-[#F5F3FF] inline-flex items-center gap-1">
-                      <span>{shortLabel}</span>
-                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </span>
-                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-[#2B2347] bg-[#120E24] text-[#C4A5FF] group-hover:border-[#C4A5FF] transition-colors">
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
+            {FEATURED_PROJECTS.map((project) => (
+              <ProjectRevealCard
+                key={project.id}
+                project={project}
+                variant="home-desktop"
+              />
+            ))}
           </div>
         </div>
       </section>

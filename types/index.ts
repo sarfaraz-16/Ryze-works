@@ -17,6 +17,7 @@ export interface Service {
   process?: string[];
   ctaText?: string;
   ctaHref?: string;
+  bgImage?: string;
 }
 
 export interface Project {

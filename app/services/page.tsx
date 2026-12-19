@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
+import { ServiceRevealCard } from "@/components/ui/ServiceRevealCard";
 import { SERVICES_DATA, TARGET_INDUSTRIES } from "@/data/siteData";
 import { createClient } from "@/lib/supabase/server";
 import { Sparkles, ArrowRight, CheckCircle2 } from "lucide-react";
@@ -92,84 +93,14 @@ export default async function ServicesPage() {
             </span>
           </div>
 
-          {/* Mobile-only Compact Cards (< md) matching existing services palette & background */}
-          <div className="grid grid-cols-1 min-[440px]:grid-cols-2 gap-3 md:hidden">
+          {/* Interactive Service Reveal Cards (Mobile 1-col tap-to-reveal, Desktop 2-col hover/click) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             {services.map((item, idx) => (
-              <Link
+              <ServiceRevealCard
                 key={item.slug}
-                href={`/services/${item.slug}`}
-                className="group bg-[#0B0813]/85 border border-white/10 hover:border-violet-500/30 rounded-2xl p-3.5 flex flex-col justify-between transition-colors h-full"
-              >
-                <div>
-                  <span className="block font-mono text-[10px] text-violet-400 font-bold uppercase tracking-wider mb-1.5">
-                    {item.num || String(idx + 1).padStart(2, "0")} {"//"} {item.category || item.group}
-                  </span>
-                  <h3 className="text-[15px] leading-[19px] font-bold text-white group-hover:text-violet-200 transition-colors mb-1">
-                    {item.name}
-                  </h3>
-                  <p className="text-[11px] leading-[15px] text-violet-300 font-medium line-clamp-1 mb-1.5">
-                    {item.tagline}
-                  </p>
-                  <p className="text-[12px] leading-[16px] text-zinc-400 line-clamp-2 mb-3">
-                    {item.description}
-                  </p>
-                </div>
-
-                <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between text-[11px] font-semibold text-violet-400 group-hover:text-violet-300">
-                  <span>Explore Service</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          {/* Desktop Grid (>= md, untouched) */}
-          <div className="hidden md:grid md:grid-cols-2 gap-6">
-            {services.map((item, idx) => (
-              <div
-                key={item.slug}
-                className="bg-[#0B0813]/70 backdrop-blur-xl border border-white/10 hover:border-violet-500/30 rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-3 font-mono text-xs text-zinc-400">
-                    <span className="text-violet-400 font-bold">
-                      {item.num || String(idx + 1).padStart(2, "0")} {"//"} {item.category || item.group}
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-2">{item.name}</h3>
-                  <p className="text-xs text-violet-300 font-medium mb-3">{item.tagline}</p>
-                  <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-5">
-                    {item.description}
-                  </p>
-                  {item.deliverables && item.deliverables.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 mb-6">
-                      {item.deliverables.map((d) => (
-                        <span
-                          key={d}
-                          className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 text-zinc-300"
-                        >
-                          {d}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-                <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between">
-                  <Link
-                    href="/contact"
-                    className="text-xs text-zinc-400 hover:text-white transition-colors"
-                  >
-                    Discuss Your Project
-                  </Link>
-                  <Link
-                    href={`/services/${item.slug}`}
-                    className="text-xs font-semibold text-violet-400 hover:text-violet-300 flex items-center gap-1.5 transition-colors"
-                  >
-                    <span>Explore Service</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
+                service={item}
+                index={idx}
+              />
             ))}
           </div>
         </div>

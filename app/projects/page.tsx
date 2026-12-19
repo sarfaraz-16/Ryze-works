@@ -67,9 +67,28 @@ export default async function ProjectsPage() {
       {/* Hero Ambient Backlight */}
       <div className="absolute top-0 right-0 left-0 h-[600px] bg-[radial-gradient(ellipse_80%_60%_at_70%_-10%,rgba(112,66,255,0.28),rgba(8,4,23,0))] pointer-events-none" />
 
-      <section className="pt-36 pb-24 max-w-7xl mx-auto px-6 relative z-10">
-        {/* Header */}
-        <div className="max-w-3xl mb-12 sm:mb-16">
+      <section className="pt-24 pb-14 md:pt-36 md:pb-24 max-w-7xl mx-auto px-4 md:px-6 relative z-10">
+        {/* Mobile Compact Header (< md) */}
+        <div className="md:hidden mb-4">
+          <div className="text-[11px] font-mono text-[#B896FF] uppercase tracking-widest mb-1.5 font-medium flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-[#B896FF]" />
+            <span>Work</span>
+          </div>
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <h1 className="text-2xl font-bold leading-tight tracking-tight text-white">
+              Selected Projects
+            </h1>
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#C4A5FF]/20 border border-[#C4A5FF]/40 text-[11px] font-semibold text-[#DDD6FE]">
+              {projects.length} Cases
+            </span>
+          </div>
+          <p className="text-xs text-zinc-400 font-normal leading-relaxed mt-1.5">
+            Creative campaigns across film, visual design, and brand transformation.
+          </p>
+        </div>
+
+        {/* Desktop Header (>= md) */}
+        <div className="hidden md:block max-w-3xl mb-12 sm:mb-16">
           <div className="text-[11px] font-mono text-[#B896FF] uppercase tracking-widest mb-3 font-medium flex items-center gap-2">
             <Sparkles className="w-3.5 h-3.5 text-[#B896FF]" />
             FEATURED WORK &amp; CASE ARCHIVE
