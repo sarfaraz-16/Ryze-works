@@ -1,6 +1,8 @@
 import React from "react";
 import Link from "next/link";
 import { SITE_CONTACT } from "@/data/siteData";
+import { ClosingHeadlineType } from "@/components/sections/ClosingHeadlineType";
+import { StickerFlood } from "@/components/ui/StickerFlood";
 
 const CAPABILITY_ITEMS = [
   { label: "BRAND STRATEGY", textClass: "text-[#C4A5FF]", dotClass: "bg-[#C4A5FF] shadow-[0_0_8px_rgba(196,165,255,0.85)]" },
@@ -109,31 +111,31 @@ export const ClosingCTA: React.FC = () => {
         </div>
       </div>
 
-      {/* Static Closing CTA Banner matching _private/desktop ui */}
+      {/* Interactive Closing CTA Banner with midnight-violet gradient + sticker tide */}
       <section
         id="enquire"
-        className="relative overflow-hidden border-t border-b border-[#1D1733] bg-[#06040E]/85 py-16 sm:py-20 md:py-24"
+        className="relative overflow-hidden touch-pan-y border-t border-b border-[#34216B]/70 bg-[linear-gradient(180deg,#21124B_0%,#190D3B_52%,#11082B_100%)] min-h-[82svh] pt-28 pb-[320px] sm:min-h-0 sm:pt-20 sm:pb-64 md:pt-24 md:pb-72"
       >
-        {/* Static Violet 3D Wireframe Horizon Wave */}
+        {/* Subtle Luminous Violet Wireframe Horizon Wave */}
         <svg
           aria-hidden="true"
           viewBox="0 0 1440 360"
           preserveAspectRatio="xMidYMid slice"
           fill="none"
-          className="pointer-events-none absolute inset-0 w-full h-full opacity-90"
+          className="pointer-events-none absolute inset-0 w-full h-full opacity-35"
         >
           <defs>
             <linearGradient id="closing-wireframe-row" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#6D28D9" stopOpacity="0.45" />
-              <stop offset="25%" stopColor="#8B5CF6" stopOpacity="0.85" />
-              <stop offset="50%" stopColor="#C4A5FF" stopOpacity="0.95" />
-              <stop offset="75%" stopColor="#8B5CF6" stopOpacity="0.85" />
-              <stop offset="100%" stopColor="#6D28D9" stopOpacity="0.45" />
+              <stop offset="0%" stopColor="#6D28D9" stopOpacity="0.25" />
+              <stop offset="25%" stopColor="#8B5CF6" stopOpacity="0.55" />
+              <stop offset="50%" stopColor="#A78BFA" stopOpacity="0.7" />
+              <stop offset="75%" stopColor="#8B5CF6" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#6D28D9" stopOpacity="0.25" />
             </linearGradient>
             <linearGradient id="closing-wireframe-col" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#5B21B6" stopOpacity="0.15" />
-              <stop offset="55%" stopColor="#A78BFA" stopOpacity="0.7" />
-              <stop offset="100%" stopColor="#4C1D95" stopOpacity="0.2" />
+              <stop offset="0%" stopColor="#5B21B6" stopOpacity="0.1" />
+              <stop offset="55%" stopColor="#8B5CF6" stopOpacity="0.4" />
+              <stop offset="100%" stopColor="#4C1D95" stopOpacity="0.15" />
             </linearGradient>
           </defs>
 
@@ -158,36 +160,49 @@ export const ClosingCTA: React.FC = () => {
           ))}
         </svg>
 
-        {/* Soft edge fade + subtle readability vignette behind centered text */}
+        {/* Soft atmospheric violet glow behind centered CTA */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_62%_58%_at_50%_50%,rgba(6,4,14,0.48),transparent_82%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_56%_48%_at_50%_32%,rgba(124,58,237,0.22),transparent_78%)]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#06040E] via-transparent to-[#06040E]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#160A36]/60 to-transparent"
         />
+
+        {/* Interactive Sticker Flood Layer */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[2]"
+        >
+          <StickerFlood
+            look="stickers"
+            fill={0.34}
+            mobileFill={0.4}
+            size={0.095}
+            pourOriginY={0.66}
+            bindClosestSection
+          />
+        </div>
 
         {/* Centered CTA Content */}
         <div className="relative z-10 max-w-[1280px] mx-auto px-6 lg:px-20 flex flex-col items-center text-center gap-4 md:gap-5">
-          <span className="font-mono text-[10px] sm:text-[11px] leading-[16px] tracking-[1.4px] font-medium uppercase text-[#F5F3FF]">
+          <span className="font-mono text-[10px] sm:text-[11px] leading-[16px] tracking-[1.4px] font-medium uppercase text-[#D8CEFA]">
             VISION INTO INFLUENCE &bull; CREATIVITY INTO DISTINCTION
           </span>
 
-          <h2 className="font-display text-[26px] sm:text-[34px] md:text-[42px] leading-[1.12] tracking-[-0.5px] font-semibold uppercase text-[#F5F3FF] max-w-4xl text-balance">
-            LET&apos;S TURN YOUR BRAND INTO YOUR EDGE.
-          </h2>
+          <ClosingHeadlineType />
 
           <Link
             href="/contact"
-            className="mt-1 inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#C4A5FF] text-[#0E091A] text-[12px] leading-[16px] tracking-[0.6px] font-semibold uppercase hover:bg-[#EDE5FF] transition-colors duration-150"
+            className="mt-1 inline-flex items-center justify-center px-7 py-3 rounded-full bg-[linear-gradient(135deg,#7C3AED_0%,#6338F7_100%)] text-white text-[12px] leading-[16px] tracking-[0.8px] font-semibold uppercase shadow-[0_0_26px_rgba(124,58,237,0.55)] hover:brightness-110 transition-all duration-150"
           >
             ENQUIRE
           </Link>
 
           <a
             href={`mailto:${SITE_CONTACT.email}`}
-            className="mt-1 font-mono text-[11px] sm:text-[12px] leading-[16px] tracking-[1.4px] uppercase text-[#F5F3FF] hover:text-[#C4A5FF] hover:underline underline-offset-4 transition-colors"
+            className="mt-1 font-mono text-[11px] sm:text-[12px] leading-[16px] tracking-[1.4px] font-medium uppercase text-[#DDD6FE] hover:text-white hover:underline underline-offset-4 transition-colors"
           >
             {SITE_CONTACT.email.toUpperCase()}
           </a>

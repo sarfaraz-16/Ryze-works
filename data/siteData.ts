@@ -345,14 +345,14 @@ export const TRUSTED_CLIENTS: Array<{
     label: "Velve unisex salon",
     industry: "Beauty & Salon",
     logoStyle: "font-semibold tracking-wide",
-    logoUrl: "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/velve/logo.png",
+    logoUrl: "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/velve/logo.png",
   },
   {
     name: "Eththisai",
     label: "Eththisai",
     industry: "Community & Events",
     logoStyle: "font-bold tracking-tight",
-    logoUrl: "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/eththisai/logo.png",
+    logoUrl: "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/eththisai/logo.png",
   },
   { name: "Happy Break", label: "Happy Break", industry: "Food & Hospitality", logoStyle: "font-black tracking-normal" },
   { name: "Hair Mechanix", label: "Hair Mechanix", industry: "Beauty & Grooming", logoStyle: "font-mono uppercase tracking-wider" },
@@ -365,7 +365,7 @@ export const TRUSTED_CLIENTS: Array<{
     label: "Narchuvai foods",
     industry: "Food & Consumer Products",
     logoStyle: "font-serif font-bold tracking-normal",
-    logoUrl: "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/narchuvai/logo.png",
+    logoUrl: "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/narchuvai/logo.png",
   },
   { name: "Studio madras", label: "Studio madras", industry: "Architecture & Design", logoStyle: "font-mono tracking-widest uppercase" },
   { name: "Nostic", label: "Nostic Natural Fruit Ice Cream", industry: "Food & Consumer Products", logoStyle: "font-black tracking-wide uppercase" },
@@ -382,13 +382,13 @@ export const FEATURED_PROJECTS: Project[] = [
     industry: "Food & Consumer Products",
     description:
       "Ryzeworks partnered with Narchuvai to strengthen its digital brand presence by blending authentic Chettinad heritage with contemporary storytelling—communicating product authenticity, building consumer trust and driving demand.",
-    heroImage: "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/narchuvai/hero.webp",
+    heroImage: "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/narchuvai/hero.webp",
     gallery: [
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/narchuvai/hero.webp",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/narchuvai/poster-1.webp",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/narchuvai/poster-2.webp",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/narchuvai/reel-1.mp4",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/narchuvai/reel-2.mp4"
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/narchuvai/hero.webp",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/narchuvai/poster-1.webp",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/narchuvai/poster-2.webp",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/narchuvai/reel-1.mp4",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/narchuvai/reel-2.mp4"
     ],
     tags: [
       "Brand Strategy & Positioning",
@@ -413,10 +413,10 @@ export const FEATURED_PROJECTS: Project[] = [
     industry: "Education",
     description:
       "Communicating founder philosophy, academy identity and aspirant-focused CA and CMA coaching education through structured storytelling scripts and content planning.",
-    heroImage: "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/sri-pragyaa/hero.webp",
+    heroImage: "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/sri-pragyaa/hero.webp",
     gallery: [
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/sri-pragyaa/reel-1.mp4",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/sri-pragyaa/reel-2.mp4"
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/sri-pragyaa/reel-1.mp4",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/sri-pragyaa/reel-2.mp4"
     ],
     tags: ["Storytelling Scripts", "Content Planning", "Education Brand"],
     isFeatured: true,
@@ -431,15 +431,15 @@ export const FEATURED_PROJECTS: Project[] = [
     industry: "Community & Events",
     description:
       "Communicating a global Tamil community and event initiatives through cohesive social content and structured event communication planning.",
-    heroImage: "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/eththisai/hero.webp",
+    heroImage: "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/eththisai/hero.webp",
     gallery: [
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/eththisai/hero.webp",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/eththisai/carousel-02.webp",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/eththisai/carousel-03.webp",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/eththisai/carousel-04.webp",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/eththisai/poster-voice.webp",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/eththisai/poster-teachers-day.webp",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/eththisai/reel-1.mp4"
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/eththisai/hero.webp",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/eththisai/carousel-02.webp",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/eththisai/carousel-03.webp",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/eththisai/carousel-04.webp",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/eththisai/poster-voice.webp",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/eththisai/poster-teachers-day.webp",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/eththisai/reel-1.mp4"
     ],
     tags: ["Social Content", "Event Communication", "Community"],
     isFeatured: true,
@@ -454,11 +454,11 @@ export const FEATURED_PROJECTS: Project[] = [
     industry: "Business Community",
     description:
       "Communicating community value and cross-border business-related content through structured Reel, post and story planning.",
-    heroImage: "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/cibb/hero.webp",
+    heroImage: "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/cibb/hero.webp",
     gallery: [
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/cibb/reel-1.mp4",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/cibb/reel-2.mp4",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/cibb/reel-3.mp4"
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/cibb/reel-1.mp4",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/cibb/reel-2.mp4",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/cibb/reel-3.mp4"
     ],
     tags: ["Reel Planning", "Video Reels", "Content Strategy", "Business Community"],
     isFeatured: true,
@@ -473,13 +473,13 @@ export const FEATURED_PROJECTS: Project[] = [
     industry: "Food & Consumer Products",
     description:
       "Full creative ownership for Nostic Natural Fruit Ice Cream—turning real-life dessert moments and bold visual concepts into playful social posters and campaign storytelling.",
-    heroImage: "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/nostic/cover.webp",
+    heroImage: "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/nostic/cover.webp",
     gallery: [
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/nostic/cover.webp",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/nostic/slide-2.webp",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/nostic/slide-3.webp",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/nostic/slide-4.webp",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/nostic/slide-5.webp"
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/nostic/cover.webp",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/nostic/slide-2.webp",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/nostic/slide-3.webp",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/nostic/slide-4.webp",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/nostic/slide-5.webp"
     ],
     tags: ["Creative Direction", "Poster Design", "Campaign Strategy", "Visual Storytelling"],
     isFeatured: true,
@@ -494,14 +494,14 @@ export const FEATURED_PROJECTS: Project[] = [
     industry: "Food & Hospitality",
     description:
       "Strategy, design, and food direction under one roof for Vazhiyoram—crafted seasonal celebrations and dish-led campaign posters capturing Kerala culinary soul and flavour.",
-    heroImage: "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/vazhiyoram/cover.webp",
+    heroImage: "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/vazhiyoram/cover.webp",
     gallery: [
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/vazhiyoram/cover.webp",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/vazhiyoram/slide-1.webp",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/vazhiyoram/slide-2.webp",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/vazhiyoram/slide-3.webp",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/vazhiyoram/slide-4.webp",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/vazhiyoram/last-slide.webp"
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/vazhiyoram/cover.webp",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/vazhiyoram/slide-1.webp",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/vazhiyoram/slide-2.webp",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/vazhiyoram/slide-3.webp",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/vazhiyoram/slide-4.webp",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/vazhiyoram/last-slide.webp"
     ],
     tags: ["Creative Direction", "Food Direction", "Poster Design", "Seasonal Campaigns"],
     isFeatured: true,
@@ -516,13 +516,13 @@ export const FEATURED_PROJECTS: Project[] = [
     industry: "Food & Hospitality",
     description:
       "Visual launch storytelling, editorial print concepts, menu design, and social campaign posters crafted for Happy Break—introducing Chennai's fresh, wholesome breakfast bowls with clean visual wit and appetite appeal.",
-    heroImage: "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/happy-break/hero.webp",
+    heroImage: "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/happy-break/hero.webp",
     gallery: [
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/happy-break/hero.webp",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/happy-break/poster-newspaper.webp",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/happy-break/poster-menu.webp",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/happy-break/poster-sweet-corn.webp",
-      "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/happy-break/poster-xoxo.webp"
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/happy-break/hero.webp",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/happy-break/poster-newspaper.webp",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/happy-break/poster-menu.webp",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/happy-break/poster-sweet-corn.webp",
+      "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/happy-break/poster-xoxo.webp"
     ],
     tags: ["Brand Launch Creatives", "Poster Design", "Menu Design", "Visual Storytelling", "Social Media Assets"],
     isFeatured: true,
@@ -546,7 +546,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     results:
       "Draft narrative for a project in progress — verified campaign performance metrics will be published upon completion.",
     accentColor: "from-amber-950/50 via-purple-950/30 to-slate-950/80",
-    image: "https://zdwtsynzqnvwxtfbedng.supabase.co/storage/v1/object/public/media/narchuvai/hero.webp",
+    image: "https://diyoninzfyssssgtypos.supabase.co/storage/v1/object/public/media/narchuvai/hero.webp",
     tag: "Food & Consumer Products · In Progress"
   }
 ];

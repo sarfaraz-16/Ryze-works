@@ -248,3 +248,9 @@ CREATE POLICY "Admins full access articles" ON articles
 
 CREATE POLICY "Admins full access leads" ON leads
   FOR ALL TO authenticated USING (auth.jwt() ->> 'role' = 'admin');
+
+-- 12. GRANTS FOR SUPABASE API ROLES
+GRANT USAGE ON SCHEMA public TO postgres, anon, authenticated, service_role;
+GRANT ALL ON ALL TABLES IN SCHEMA public TO postgres, anon, authenticated, service_role;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO postgres, anon, authenticated, service_role;
+GRANT ALL ON ALL ROUTINES IN SCHEMA public TO postgres, anon, authenticated, service_role;
