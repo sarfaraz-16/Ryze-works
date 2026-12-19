@@ -43,6 +43,8 @@ export function MobileSingleCardStage<T>({
   const [activeIdx, setActiveIdx] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const touchStartXRef = useRef<number>(0);
+  const touchStartYRef = useRef<number>(0);
+  const touchActiveRef = useRef<boolean>(false);
 
   const total = items.length;
   const activeItem = items[activeIdx];
@@ -55,13 +57,19 @@ export function MobileSingleCardStage<T>({
     if (nextIdx === activeIdx) return;
     setDirection(dir ?? (targetIdx > activeIdx ? 1 : -1));
     setActiveIdx(nextIdx);
-    if (shouldScrollToTop && scrollAnchorId) {
+    if (scrollAnchorId) {
       const el = document.getElementById(scrollAnchorId);
-      const stackY = el?.closest('[data-stack-y]')?.getAttribute('data-stack-y');
-      if (stackY) {
-        window.scrollTo({ top: Number(stackY), behavior: 'smooth' });
-      } else {
-        el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const stackYAttr = el?.closest('[data-stack-y]')?.getAttribute('data-stack-y');
+      const stackY = stackYAttr ? Number(stackYAttr) : null;
+      const shouldRealign =
+        shouldScrollToTop || (stackY !== null && window.scrollY > stackY + 80);
+
+      if (shouldRealign) {
+        if (stackY !== null && !Number.isNaN(stackY)) {
+          window.scrollTo({ top: stackY, behavior: 'smooth' });
+        } else {
+          el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       }
     }
   };
@@ -109,33 +117,57 @@ export function MobileSingleCardStage<T>({
         role="region"
         aria-label={regionLabel}
         onTouchStart={(e) => {
-          if (e.touches && e.touches[0]) {
-            touchStartXRef.current = e.touches[0].clientX;
+          if (e.touches.length !== 1) {
+            touchActiveRef.current = false;
+            return;
+          }
+          if (e.target instanceof HTMLElement && e.target.closest('button, a')) {
+            touchActiveRef.current = false;
+            return;
+          }
+          touchStartXRef.current = e.touches[0].clientX;
+          touchStartYRef.current = e.touches[0].clientY;
+          touchActiveRef.current = true;
+        }}
+        onTouchMove={(e) => {
+          if (!touchActiveRef.current || e.touches.length !== 1) return;
+          const dx = e.touches[0].clientX - touchStartXRef.current;
+          const dy = e.touches[0].clientY - touchStartYRef.current;
+          if (Math.abs(dy) > 16 && Math.abs(dy) >= Math.abs(dx)) {
+            touchActiveRef.current = false;
           }
         }}
+        onTouchCancel={() => {
+          touchActiveRef.current = false;
+        }}
         onTouchEnd={(e) => {
-          if (!e.changedTouches || !e.changedTouches[0]) return;
+          if (!touchActiveRef.current || !e.changedTouches || !e.changedTouches[0]) {
+            touchActiveRef.current = false;
+            return;
+          }
+          touchActiveRef.current = false;
           const deltaX = e.changedTouches[0].clientX - touchStartXRef.current;
-          if (Math.abs(deltaX) > 36) {
+          const deltaY = e.changedTouches[0].clientY - touchStartYRef.current;
+          if (Math.abs(deltaX) >= 56 && Math.abs(deltaX) > Math.abs(deltaY) * 1.6) {
             if (deltaX < 0) goToIndex(activeIdx + 1, 1);
             else goToIndex(activeIdx - 1, -1);
           }
         }}
         className={`relative w-full ${minStageHeightClass} overflow-hidden`}
       >
-        <AnimatePresence initial={false} mode="popLayout" custom={direction}>
+        <AnimatePresence initial={false} mode="wait" custom={direction}>
           <motion.div
             key={getKey(activeItem)}
             custom={direction}
             variants={{
-              enter: (dir: 1 | -1) => ({ x: dir > 0 ? '100%' : '-100%', opacity: 0 }),
-              center: { x: '0%', opacity: 1 },
-              exit: (dir: 1 | -1) => ({ x: dir > 0 ? '-100%' : '100%', opacity: 0 }),
+              enter: (dir: 1 | -1) => ({ x: dir > 0 ? 48 : -48, opacity: 0 }),
+              center: { x: 0, opacity: 1 },
+              exit: (dir: 1 | -1) => ({ x: dir > 0 ? -48 : 48, opacity: 0 }),
             }}
             initial="enter"
             animate="center"
             exit="exit"
-            transition={{ duration: 0.26, ease: [0.2, 0, 0, 1] }}
+            transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
             className="w-full"
           >
             {href ? (
