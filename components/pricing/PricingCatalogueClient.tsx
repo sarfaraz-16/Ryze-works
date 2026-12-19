@@ -248,9 +248,20 @@ export function PricingCatalogueClient() {
                           onClick={() => {
                             setActiveJumpId(sec.id);
                             setMobileJumpOpen(false);
-                            document
-                              .getElementById(sec.id)
-                              ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                            const el = document.getElementById(sec.id);
+                            const slot = el?.closest("[data-stack-y]");
+                            const stackY = slot?.getAttribute("data-stack-y");
+                            if (stackY) {
+                              window.scrollTo({
+                                top: Number(stackY),
+                                behavior: "smooth",
+                              });
+                            } else {
+                              el?.scrollIntoView({
+                                behavior: "smooth",
+                                block: "start",
+                              });
+                            }
                           }}
                           className={`w-full flex items-center justify-between px-4 py-3 text-left text-xs font-semibold tracking-wider uppercase transition-colors cursor-pointer ${
                             isCurrent
@@ -309,13 +320,14 @@ export function PricingCatalogueClient() {
           </div>
         </section>
 
-        {/* FIVE SEPARATE RYZEWORKS SCROLL STACKS (01 -> 05) */}
+        {/* FIVE SEPARATE RYZEWORKS SCROLL STACKS (01 -> 05) — Active on Mobile & Desktop */}
         <ScrollStack
           useWindowScroll
           smoothScroll={false}
-          stackPosition={96}
-          itemStackDistance={14}
-          itemDistance={44}
+          minDesktopWidth={0}
+          stackPosition={92}
+          itemStackDistance={12}
+          itemDistance={36}
           bottomClearance={96}
           itemScale={0.02}
           dimAmount={0.38}

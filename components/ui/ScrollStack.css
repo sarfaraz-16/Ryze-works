@@ -18,10 +18,8 @@
   position: relative;
 }
 
-@media (min-width: 1024px) {
-  .scroll-stack--active .scroll-stack__slot {
-    position: sticky;
-  }
+.scroll-stack--active .scroll-stack__slot {
+  position: sticky;
 }
 
 .scroll-stack-card {

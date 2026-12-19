@@ -56,7 +56,13 @@ export function MobileSingleCardStage<T>({
     setDirection(dir ?? (targetIdx > activeIdx ? 1 : -1));
     setActiveIdx(nextIdx);
     if (shouldScrollToTop && scrollAnchorId) {
-      document.getElementById(scrollAnchorId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const el = document.getElementById(scrollAnchorId);
+      const stackY = el?.closest('[data-stack-y]')?.getAttribute('data-stack-y');
+      if (stackY) {
+        window.scrollTo({ top: Number(stackY), behavior: 'smooth' });
+      } else {
+        el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
   };
 

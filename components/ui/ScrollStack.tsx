@@ -112,14 +112,14 @@ interface RuntimeSettings {
 /**
  * Sticky scroll-stacking container adapted for Ryzeworks' TypeScript + Next.js
  * architecture: automatically clamps tall cards so bottom CTAs remain visible
- * before the next stack overlaps, and disables sticky pinning below desktop widths.
+ * before the next stack overlaps, working seamlessly on both mobile and desktop.
  */
 export const ScrollStack: React.FC<ScrollStackProps> = ({
   children,
   className = "",
-  itemDistance = 44,
-  itemStackDistance = 14,
-  stackPosition = 96,
+  itemDistance = 36,
+  itemStackDistance = 12,
+  stackPosition = 92,
   bottomClearance = 88,
   itemScale = 0.02,
   baseScale = 0.9,
@@ -131,7 +131,7 @@ export const ScrollStack: React.FC<ScrollStackProps> = ({
   smoothScroll = false,
   snap = false,
   useWindowScroll = true,
-  minDesktopWidth = 1024,
+  minDesktopWidth = 0,
   onStackComplete,
 }) => {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -292,6 +292,10 @@ export const ScrollStack: React.FC<ScrollStackProps> = ({
         inner.getBoundingClientRect().top - viewTop + readScroll() + padTop;
       points = heights.map((height, i) => {
         const point = flow - stackTop - i * offset;
+        slots[i]?.setAttribute(
+          "data-stack-y",
+          String(Math.max(0, Math.round(point)))
+        );
         flow += height + settings.itemDistance;
         return point;
       });

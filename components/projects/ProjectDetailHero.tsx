@@ -51,7 +51,7 @@ export const ProjectDetailHero: React.FC<ProjectDetailHeroProps> = ({
   };
 
   return (
-    <div className="relative rounded-3xl overflow-hidden min-h-[380px] sm:min-h-[440px] border border-white/10 bg-black/40 backdrop-blur-md shadow-2xl shadow-black/90 flex items-center justify-center p-6 sm:p-12 select-none">
+    <div className="relative rounded-3xl overflow-hidden min-h-[380px] sm:min-h-[440px] border border-white/10 bg-black/40 backdrop-blur-md shadow-2xl shadow-black/90 flex flex-col md:flex-row items-center justify-between md:justify-center gap-5 md:gap-0 p-5 sm:p-8 md:p-12 md:pt-16 md:pb-16 select-none">
       {/* Dynamic Radial Spotlight */}
       <div
         className="absolute inset-0 pointer-events-none opacity-85 transition-opacity duration-500"
@@ -63,8 +63,13 @@ export const ProjectDetailHero: React.FC<ProjectDetailHeroProps> = ({
       {/* Subtle Background Grid */}
       <div className="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none opacity-60" />
 
+      {/* Top Left Watermark Tag */}
+      <div className="relative z-10 self-start max-w-full truncate md:absolute md:top-6 md:left-6 font-mono text-[10px] uppercase tracking-widest text-zinc-400/90 bg-white/[0.04] backdrop-blur-md px-3 py-1 rounded-full border border-white/10 pointer-events-none">
+        {client} {"//"} {industry}
+      </div>
+
       {hasRemoteHero ? (
-        <div className="relative z-10 flex flex-col md:flex-row items-center gap-8 max-w-4xl w-full justify-center py-4">
+        <div className="relative z-10 flex flex-col md:flex-row items-center gap-5 md:gap-8 max-w-4xl w-full justify-center py-1 md:py-4">
           <div className="rounded-2xl overflow-hidden border border-white/15 bg-[#0B0813]/90 p-2.5 shadow-2xl shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -73,7 +78,7 @@ export const ProjectDetailHero: React.FC<ProjectDetailHeroProps> = ({
               className="max-h-[340px] sm:max-h-[390px] w-auto rounded-xl object-contain"
             />
           </div>
-          <div className="bg-[#0B0813]/85 border border-white/12 rounded-2xl p-6 sm:p-7 max-w-sm text-left shadow-2xl">
+          <div className="bg-[#0B0813]/85 border border-white/12 rounded-2xl p-6 sm:p-7 w-full max-w-sm text-left shadow-2xl">
             <div className="w-12 h-12 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center mb-4">
               {renderIcon()}
             </div>
@@ -97,13 +102,8 @@ export const ProjectDetailHero: React.FC<ProjectDetailHeroProps> = ({
         </div>
       )}
 
-      {/* Top Left Watermark Tag */}
-      <div className="absolute top-6 left-6 font-mono text-[10px] uppercase tracking-widest text-zinc-400/80 bg-white/[0.04] backdrop-blur-md px-3 py-1 rounded-full border border-white/10 pointer-events-none">
-        {client} {"//"} {industry}
-      </div>
-
       {/* Bottom Right Scope Tag */}
-      <div className="absolute bottom-6 right-6 font-mono text-[9px] uppercase tracking-widest text-violet-300 bg-violet-950/70 backdrop-blur-md px-3 py-1 rounded-full border border-violet-500/30 pointer-events-none">
+      <div className="relative z-10 self-end md:absolute md:bottom-6 md:right-6 font-mono text-[9px] uppercase tracking-widest text-violet-300 bg-violet-950/70 backdrop-blur-md px-3 py-1 rounded-full border border-violet-500/30 pointer-events-none">
         PORTFOLIO ARCHIVE {"//"} RYZEWORKS
       </div>
     </div>
